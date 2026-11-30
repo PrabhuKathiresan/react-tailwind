@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.4 (2026-11-30)</small>
+
+* Merge pull request #52 from PrabhuKathiresan/fix/selectbox-panel-height-after-search ([4cf26312f60d76b537490b8354a4cf226ff9ba49](https://github.com/PrabhuKathiresan/react-tailwind/commit/4cf26312f60d76b537490b8354a4cf226ff9ba49)), closes [#52](https://github.com/PrabhuKathiresan/react-tailwind/issues/52)
+* fix(SelectBox): let the panel grow or flip when its content changes after opening ([907a3f2a051b476b29740568a29f2cc3e8107431](https://github.com/PrabhuKathiresan/react-tailwind/commit/907a3f2a051b476b29740568a29f2cc3e8107431))
+
 ## <small>1.22.3 (2026-11-27)</small>
 
 * Merge pull request #51 from PrabhuKathiresan/fix/drawer-safe-area-edges ([3769b32255e0958a46b1b45f42666f848971fb1d](https://github.com/PrabhuKathiresan/react-tailwind/commit/3769b32255e0958a46b1b45f42666f848971fb1d)), closes [#51](https://github.com/PrabhuKathiresan/react-tailwind/issues/51)
