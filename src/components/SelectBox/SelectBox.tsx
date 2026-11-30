@@ -154,7 +154,6 @@ export const SelectBox = forwardRef(
       }
       return options
     }, [groups, options])
-
     const shouldShowTypeToSearch = async && !query && !optionsLoading && allOptions.length === 0
     const currentSize = sizeClasses[size] || sizeClasses.md
 
@@ -389,6 +388,17 @@ export const SelectBox = forwardRef(
     // so Enter (a barcode scanner's, say) can't pick one of them.
     const [settledQuery, setSettledQuery] = useState('')
     const searchPending = async && query !== settledQuery
+
+    // The anchored panel's max-height is set by the anchor's size step, which runs after its flip
+    // step and leaves the cap on the element. So once the panel opens below the field at a small
+    // size (a spinner while searching), the results that follow are measured at that cap, never
+    // overflow, never flip above, and scroll in the small box. Clearing the cap when the content
+    // changes lets the next position measure the panel's real height and flip it if it must.
+    const panelRef = useRef<HTMLElement | null>(null)
+    const panelContent = `${optionsLoading || searchPending}:${filteredOptions.length}:${filteredGroups?.length ?? 0}`
+    useLayoutEffect(() => {
+      panelRef.current?.style.removeProperty('max-height')
+    }, [panelContent])
 
     const handleSearch = useCallback(async (searchString: string) => {
       try {
@@ -736,6 +746,7 @@ export const SelectBox = forwardRef(
             )}
 
             <ComboboxOptions
+              ref={panelRef}
               anchor={{ to: 'bottom start', gap: 5, padding: 8, offset: fieldAnchor?.offset ?? 0 }}
               as="div"
               modal={modalDropdown}
