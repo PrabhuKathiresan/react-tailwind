@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.5 (2026-12-03)</small>
+
+* Merge pull request #53 from PrabhuKathiresan/fix/list-row-disclosure-align ([99bc1144f5682d6af396fdd0ca794b621b753051](https://github.com/PrabhuKathiresan/react-tailwind/commit/99bc1144f5682d6af396fdd0ca794b621b753051)), closes [#53](https://github.com/PrabhuKathiresan/react-tailwind/issues/53)
+* fix(ListRow): align the disclosure chevron with the first line ([aa77b45479f4420367825ca9dc1ba2691a375c69](https://github.com/PrabhuKathiresan/react-tailwind/commit/aa77b45479f4420367825ca9dc1ba2691a375c69))
+* fix(ListRow): keep the trailing value beside the disclosure chevron ([38ef5366ac264602b67fb3405d9fcf1a4b76fc69](https://github.com/PrabhuKathiresan/react-tailwind/commit/38ef5366ac264602b67fb3405d9fcf1a4b76fc69))
+
 ## <small>1.22.4 (2026-11-30)</small>
 
 * Merge pull request #52 from PrabhuKathiresan/fix/selectbox-panel-height-after-search ([4cf26312f60d76b537490b8354a4cf226ff9ba49](https://github.com/PrabhuKathiresan/react-tailwind/commit/4cf26312f60d76b537490b8354a4cf226ff9ba49)), closes [#52](https://github.com/PrabhuKathiresan/react-tailwind/issues/52)
