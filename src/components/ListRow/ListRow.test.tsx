@@ -52,6 +52,20 @@ describe('ListRow', () => {
     expect(container.querySelector('button svg[aria-hidden="true"]')).toBeInTheDocument()
   })
 
+  it('puts the chevron on the first line, beside the trailing value', () => {
+    renderRow({
+      onOpen: jest.fn(),
+      disclosure: true,
+      trailing: '24 Pieces',
+      meta: 'Exp 31 Dec 2026',
+      trailingMeta: 'MRP ₹48.00',
+    })
+    // Value and chevron together at the line's end, not spread across it.
+    const end = screen.getByText('24 Pieces').parentElement!
+    expect(end).toHaveClass('ml-auto')
+    expect(end.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument()
+  })
+
   it('becomes a checkbox in selection mode', () => {
     const onToggle = jest.fn()
     renderRow({
