@@ -61,16 +61,22 @@ export const ListRow = ({
           </TextContent>
           {titleAdornment}
         </div>
-        {trailing && (
-          <TextContent
-            strong
-            className={buildClassName('shrink-0 tabular-nums', muted && 'line-through')}
-          >
-            {trailing}
-          </TextContent>
+        {/* The value and the chevron keep together at the end of the line: as two separate items
+            the line's spacing pulled the value into the middle. */}
+        {(trailing || disclosure) && (
+          <div className="ml-auto flex shrink-0 items-center gap-3">
+            {trailing && (
+              <TextContent
+                strong
+                className={buildClassName('shrink-0 tabular-nums', muted && 'line-through')}
+              >
+                {trailing}
+              </TextContent>
+            )}
+            {/* On the first line, beside the value: centred on a two-line row it sat apart from it. */}
+            {disclosure && <ChevronRightIcon />}
+          </div>
         )}
-        {/* On the first line, beside the trailing value: centred on a two-line row it sat apart from it. */}
-        {disclosure && <ChevronRightIcon />}
       </div>
       {(meta || trailingMeta) && (
         <div className="flex items-start justify-between gap-3">

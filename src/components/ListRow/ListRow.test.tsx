@@ -60,8 +60,10 @@ describe('ListRow', () => {
       meta: 'Exp 31 Dec 2026',
       trailingMeta: 'MRP ₹48.00',
     })
-    const firstLine = screen.getByText('24 Pieces').parentElement!
-    expect(firstLine.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument()
+    // Value and chevron together at the line's end, not spread across it.
+    const end = screen.getByText('24 Pieces').parentElement!
+    expect(end).toHaveClass('ml-auto')
+    expect(end.querySelector('svg[aria-hidden="true"]')).toBeInTheDocument()
   })
 
   it('becomes a checkbox in selection mode', () => {
