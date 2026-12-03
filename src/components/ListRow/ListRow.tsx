@@ -69,6 +69,8 @@ export const ListRow = ({
             {trailing}
           </TextContent>
         )}
+        {/* On the first line, beside the trailing value: centred on a two-line row it sat apart from it. */}
+        {disclosure && <ChevronRightIcon />}
       </div>
       {(meta || trailingMeta) && (
         <div className="flex items-start justify-between gap-3">
@@ -78,18 +80,12 @@ export const ListRow = ({
             </BodyText>
           )}
           {trailingMeta && <div className="ml-auto shrink-0">{trailingMeta}</div>}
+          {/* The chevron's width, so the second line's value stays under the first's. */}
+          {disclosure && <span aria-hidden="true" className="size-5 shrink-0" />}
         </div>
       )}
       {footer}
     </>
-  )
-  const body = disclosure ? (
-    <div className="flex items-center gap-2">
-      <div className="min-w-0 flex-1 space-y-1">{content}</div>
-      <ChevronRightIcon />
-    </div>
-  ) : (
-    content
   )
   // With nothing beside it, the content runs to the page's own gutter.
   const contentClass = buildClassName(
@@ -134,7 +130,7 @@ export const ListRow = ({
     renderLink({
       href,
       className: buildClassName(contentClass, 'pl-4', pressable),
-      children: body,
+      children: content,
       'data-muted': muted || undefined,
     })
   ) : onOpen ? (
@@ -145,11 +141,11 @@ export const ListRow = ({
       className={buildClassName(contentClass, 'pl-4 text-left', pressable)}
       data-muted={muted || undefined}
     >
-      {body}
+      {content}
     </button>
   ) : (
     <div className={buildClassName(contentClass, 'pl-4')} data-muted={muted || undefined}>
-      {body}
+      {content}
     </div>
   )
 
