@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented here.
 
+## 1.24.0 (2026-12-12)
+
+* Merge pull request #63 from PrabhuKathiresan/chore/google-site-verification ([b9c75f5bcf7d008be2f966b728e6b01cd9559226](https://github.com/PrabhuKathiresan/react-tailwind/commit/b9c75f5bcf7d008be2f966b728e6b01cd9559226)), closes [#63](https://github.com/PrabhuKathiresan/react-tailwind/issues/63)
+* Merge pull request #64 from PrabhuKathiresan/feat/list-view-skeleton ([f1c1bfc13716435d6679fb631f9879c37f394f5d](https://github.com/PrabhuKathiresan/react-tailwind/commit/f1c1bfc13716435d6679fb631f9879c37f394f5d)), closes [#64](https://github.com/PrabhuKathiresan/react-tailwind/issues/64)
+* feat(ListView): show placeholder rows while loading ([58c28585e1fb5129957412e9f9ea49344291a956](https://github.com/PrabhuKathiresan/react-tailwind/commit/58c28585e1fb5129957412e9f9ea49344291a956))
+* chore(docs): verify the site with Google Search Console ([7995abad1603bc0e3a6287a759e128d8963ca59d](https://github.com/PrabhuKathiresan/react-tailwind/commit/7995abad1603bc0e3a6287a759e128d8963ca59d))
+
 ## <small>1.23.2 (2026-12-12)</small>
 
 * Merge pull request #62 from PrabhuKathiresan/fix/server-rendering-and-docs-real-urls ([64d972820c353c5106263b3876d5d1deb2b8ac5a](https://github.com/PrabhuKathiresan/react-tailwind/commit/64d972820c353c5106263b3876d5d1deb2b8ac5a)), closes [#62](https://github.com/PrabhuKathiresan/react-tailwind/issues/62)
