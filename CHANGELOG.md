@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.7 (2026-12-12)</small>
+
+* Merge pull request #55 from PrabhuKathiresan/docs/product-and-design-context ([ddcf02428f7346a60b5cff242ed26b758a74bcfd](https://github.com/PrabhuKathiresan/react-tailwind/commit/ddcf02428f7346a60b5cff242ed26b758a74bcfd)), closes [#55](https://github.com/PrabhuKathiresan/react-tailwind/issues/55)
+* Merge pull request #56 from PrabhuKathiresan/fix/tabs-focus-and-dark-contrast ([87fbf39791d7cb98f778ab288a7f2689c7796ec6](https://github.com/PrabhuKathiresan/react-tailwind/commit/87fbf39791d7cb98f778ab288a7f2689c7796ec6)), closes [#56](https://github.com/PrabhuKathiresan/react-tailwind/issues/56)
+* docs: add product and design system context ([5ca55223e8b54c2f1c18229ef9fa980b2657004e](https://github.com/PrabhuKathiresan/react-tailwind/commit/5ca55223e8b54c2f1c18229ef9fa980b2657004e))
+* docs(site): readable prop names in dark mode ([652c7bd031eae60705c8f6233bb53fb6954bf07b](https://github.com/PrabhuKathiresan/react-tailwind/commit/652c7bd031eae60705c8f6233bb53fb6954bf07b))
+* fix(a11y): show keyboard focus on Tabs, Chip and RangeSlider ([6edf4e00f57a5cc3b46260e84e1b65705e42e3b1](https://github.com/PrabhuKathiresan/react-tailwind/commit/6edf4e00f57a5cc3b46260e84e1b65705e42e3b1))
+* fix(theme): meet 4.5:1 on dark fills and filled toasts ([7859b9881c4cf457a03046ff0d6924de678c4efc](https://github.com/PrabhuKathiresan/react-tailwind/commit/7859b9881c4cf457a03046ff0d6924de678c4efc))
+
 ## <small>1.22.6 (2026-12-12)</small>
 
 * Merge pull request #54 from PrabhuKathiresan/fix/empty-state-title-center ([2ca4fd02969c60fe02c5bcbd5b57b2a3e8bb84b7](https://github.com/PrabhuKathiresan/react-tailwind/commit/2ca4fd02969c60fe02c5bcbd5b57b2a3e8bb84b7)), closes [#54](https://github.com/PrabhuKathiresan/react-tailwind/issues/54)
