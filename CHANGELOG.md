@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented here.
 
+## 1.23.0 (2026-12-12)
+
+* Merge pull request #60 from PrabhuKathiresan/feat/deprecate-segmented-control ([fedd5a0777d2dee3c510c7bbb4ccf7cce3805438](https://github.com/PrabhuKathiresan/react-tailwind/commit/fedd5a0777d2dee3c510c7bbb4ccf7cce3805438)), closes [#60](https://github.com/PrabhuKathiresan/react-tailwind/issues/60)
+* docs(site): make deprecated components stand out ([f5883c8f60974a0f7e17dcfde8ee9a38bfb1d02d](https://github.com/PrabhuKathiresan/react-tailwind/commit/f5883c8f60974a0f7e17dcfde8ee9a38bfb1d02d))
+* docs(site): show ButtonGroup as a toolbar ([ea6851145e2b5e6bf0ee764e0c5152130fd1d1f6](https://github.com/PrabhuKathiresan/react-tailwind/commit/ea6851145e2b5e6bf0ee764e0c5152130fd1d1f6))
+* docs(site): when to use RadioSwitch, and how to move to it ([4cc2d51e4bc149df3758661f4763ee12c05ceb2c](https://github.com/PrabhuKathiresan/react-tailwind/commit/4cc2d51e4bc149df3758661f4763ee12c05ceb2c))
+* feat(ButtonGroup): buttons that are on look pressed in ([76673b967b3243f66794605302201a882a104d03](https://github.com/PrabhuKathiresan/react-tailwind/commit/76673b967b3243f66794605302201a882a104d03))
+* feat(RadioSwitch): icons on options ([9ddf5a34b781974af4551300268e8de60b758b7f](https://github.com/PrabhuKathiresan/react-tailwind/commit/9ddf5a34b781974af4551300268e8de60b758b7f))
+* feat(SegmentedControl): deprecate in favour of RadioSwitch ([fad8c02b46b1cb051a2ed0520a09a4acfc6e3da3](https://github.com/PrabhuKathiresan/react-tailwind/commit/fad8c02b46b1cb051a2ed0520a09a4acfc6e3da3))
+* perf(RadioSwitch): lighter slide ([1b5889e3a376c98b8ca19f994e511e791dcef4dd](https://github.com/PrabhuKathiresan/react-tailwind/commit/1b5889e3a376c98b8ca19f994e511e791dcef4dd))
+* fix(RadioSwitch): keep the slide running and the label readable ([e60dacbeaebdf7eb79305b5046b040de322220ff](https://github.com/PrabhuKathiresan/react-tailwind/commit/e60dacbeaebdf7eb79305b5046b040de322220ff))
+
 ## <small>1.22.10 (2026-12-12)</small>
 
 * Merge pull request #59 from PrabhuKathiresan/fix/quiet-dark-status-tints ([67eee7bb93f512b4f0958ef4094a3611e43574ce](https://github.com/PrabhuKathiresan/react-tailwind/commit/67eee7bb93f512b4f0958ef4094a3611e43574ce)), closes [#59](https://github.com/PrabhuKathiresan/react-tailwind/issues/59)
