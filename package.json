@@ -1,6 +1,6 @@
 {
   "name": "@pk-design/react-tailwind",
-  "version": "1.23.1",
+  "version": "1.23.2",
   "description": "Typed React components for Tailwind CSS v4, from tap-friendly lists to full data tables.",
   "homepage": "https://prabhukathiresan.github.io/react-tailwind/",
   "main": "dist/react-tailwind.cjs.js",

@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.23.2 (2026-12-12)</small>
+
+* Merge pull request #62 from PrabhuKathiresan/fix/server-rendering-and-docs-real-urls ([64d972820c353c5106263b3876d5d1deb2b8ac5a](https://github.com/PrabhuKathiresan/react-tailwind/commit/64d972820c353c5106263b3876d5d1deb2b8ac5a)), closes [#62](https://github.com/PrabhuKathiresan/react-tailwind/issues/62)
+* docs(site): give every page its own address ([f0ae65b92619fc8ecd34244462f7b56043c8ee11](https://github.com/PrabhuKathiresan/react-tailwind/commit/f0ae65b92619fc8ecd34244462f7b56043c8ee11))
+* fix(Dropdown): keep dividers visible in a menu that scrolls ([f9797f88910bb77f07b82c8d91dc6a716269f197](https://github.com/PrabhuKathiresan/react-tailwind/commit/f9797f88910bb77f07b82c8d91dc6a716269f197))
+* fix(ListView): render on a server ([7ed05863ecfee87aac86bd9ca60fdfb7ec24f5b4](https://github.com/PrabhuKathiresan/react-tailwind/commit/7ed05863ecfee87aac86bd9ca60fdfb7ec24f5b4))
+
 ## <small>1.23.1 (2026-12-12)</small>
 
 * Merge pull request #61 from PrabhuKathiresan/docs/site-refresh ([274781cee74a54cbe45393a090ed2889a37654a8](https://github.com/PrabhuKathiresan/react-tailwind/commit/274781cee74a54cbe45393a090ed2889a37654a8)), closes [#61](https://github.com/PrabhuKathiresan/react-tailwind/issues/61)
