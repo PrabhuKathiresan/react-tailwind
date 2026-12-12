@@ -71,7 +71,7 @@ const variantStyleMap: Record<ToastVariant, Record<ToastType, string>> = {
       'backdrop-blur-md bg-white/85 dark:bg-gray-900/85 border border-emerald-500/30 text-gray-900 dark:text-gray-100 shadow-xl',
     error:
       'backdrop-blur-md bg-white/85 dark:bg-gray-900/85 border border-rose-500/30 text-gray-900 dark:text-gray-100 shadow-xl',
-    info: 'backdrop-blur-md bg-white/85 dark:bg-gray-900/85 border border-blue-500/30 text-gray-900 dark:text-gray-100 shadow-xl',
+    info: 'backdrop-blur-md bg-white/85 dark:bg-gray-900/85 border border-info/30 text-gray-900 dark:text-gray-100 shadow-xl',
     warning:
       'backdrop-blur-md bg-white/85 dark:bg-gray-900/85 border border-amber-500/30 text-gray-900 dark:text-gray-100 shadow-xl',
   },

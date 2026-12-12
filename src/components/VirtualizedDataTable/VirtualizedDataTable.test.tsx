@@ -129,7 +129,7 @@ describe('VirtualizedDataTable', () => {
     ]
     render(<VirtualizedDataTable items={items} columns={cols} />)
     const headerGrid = screen.getAllByRole('columnheader')[0].parentElement!
-    expect(headerGrid.style.gridTemplateColumns).toBe('10% 1fr')
+    expect(headerGrid.style.gridTemplateColumns).toBe('10% minmax(10rem, 1fr)')
   })
 
   test('appends px to numeric width values', () => {
@@ -140,6 +140,28 @@ describe('VirtualizedDataTable', () => {
     render(<VirtualizedDataTable items={items} columns={cols} />)
     const headerGrid = screen.getAllByRole('columnheader')[0].parentElement!
     expect(headerGrid.style.gridTemplateColumns).toBe('60px 120px')
+  })
+
+  test('flexible columns get a fixed minimum, so header and rows line up', () => {
+    const cols = [
+      { name: 'id', label: 'ID', width: 60 },
+      { name: 'name', label: 'Name' },
+    ]
+    render(<VirtualizedDataTable items={items} columns={cols} />)
+    const expected = '60px minmax(10rem, 1fr)'
+    const headerGrid = screen.getAllByRole('columnheader')[0].parentElement!
+    expect(headerGrid.style.gridTemplateColumns).toBe(expected)
+    expect(screen.getAllByRole('row')[0].style.gridTemplateColumns).toBe(expected)
+  })
+
+  test('header follows sideways scrolling after the table has finished loading', () => {
+    const { rerender } = render(<VirtualizedDataTable items={[]} columns={columns} loading />)
+    rerender(<VirtualizedDataTable items={items} columns={columns} />)
+    const headerScroller = screen.getAllByRole('columnheader')[0].parentElement!.parentElement!
+    const list = screen.getByTestId('mock-list')
+    list.scrollLeft = 80
+    fireEvent.scroll(list)
+    expect(headerScroller.scrollLeft).toBe(80)
   })
 
   // ── onRowClick ────────────────────────────────────────────────────────

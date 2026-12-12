@@ -416,7 +416,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
         {hasLeftGroup && (
           <span
             className={buildClassName(
-              'absolute left-0 top-0 h-full flex items-center justify-center text-gray-400 dark:text-gray-500',
+              'absolute left-0 top-0 h-full flex items-center justify-center text-muted',
               currentSize.group,
             )}
           >
@@ -437,14 +437,14 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                 </Badge>
               ))
             ) : (
-              <span className="text-gray-400 dark:text-gray-500">{placeholder}</span>
+              <span className="text-muted">{placeholder}</span>
             )
           ) : normalizedSelected ? (
             <span className="text-gray-900 dark:text-white font-normal truncate">
               {getDisplayValue(normalizedSelected as T)}
             </span>
           ) : (
-            <span className="text-gray-400 dark:text-gray-500">{placeholder}</span>
+            <span className="text-muted">{placeholder}</span>
           )}
         </div>
 
@@ -566,7 +566,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                     data-autofocus={autoFocusSearch || undefined}
                     enterKeyHint="search"
                     // 16px text: iOS zooms the page into any field with smaller text.
-                    className="w-full pl-9 pr-10 py-2 text-base bg-surface-raised border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full pl-9 pr-10 py-2 text-base bg-surface-raised border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-focus-ring"
                     data-testid="mobile-picker-search-input"
                   />
                   <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
@@ -592,7 +592,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
             {/* Quick Choice Chips Row */}
             {quickOptions && quickOptions.length > 0 && (
               <div className="px-3 py-2 bg-surface-muted border-b border-line-muted shrink-0">
-                <div className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-1.5 px-1">
+                <div className="text-[11px] font-semibold text-muted uppercase tracking-wider mb-1.5 px-1">
                   {quickOptionsTitle}
                 </div>
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -606,7 +606,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                         className={buildClassName(
                           'px-3 py-1 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer border',
                           isSelected
-                            ? 'bg-blue-600 text-white border-blue-600'
+                            ? 'bg-primary text-white border-primary'
                             : 'bg-surface-raised text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700',
                         )}
                       >
@@ -624,7 +624,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                 <button
                   type="button"
                   onClick={handleToggleSelectAll}
-                  className="font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                  className="font-semibold text-primary-fg hover:underline cursor-pointer"
                 >
                   {isAllSelected ? 'Deselect All' : 'Select All'}
                 </button>
@@ -656,7 +656,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                   <button
                     type="button"
                     onClick={() => handleCommitFreeText(query)}
-                    className="w-full text-left flex items-center justify-between p-3.5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 font-medium hover:bg-blue-100/80 cursor-pointer"
+                    className="w-full text-left flex items-center justify-between p-3.5 rounded-2xl bg-primary-subtle text-primary-fg font-medium hover:bg-primary-subtle/70 cursor-pointer"
                     data-testid="mobile-picker-freetext-item"
                   >
                     <span className="text-sm font-medium">Use "{query.trim()}"</span>
@@ -677,7 +677,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
               ) : filteredGroups ? (
                 filteredGroups.map((grp, gIdx) => (
                   <div key={gIdx} className="pt-2">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 px-3 py-1.5 select-none">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-muted px-3 py-1.5 select-none">
                       {grp.group}
                     </div>
                     <div className="space-y-1">
@@ -697,7 +697,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                             className={buildClassName(
                               'w-full flex items-center justify-between p-3.5 rounded-2xl transition-colors cursor-pointer select-none',
                               isSelected
-                                ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold'
+                                ? 'bg-primary-subtle text-primary-fg font-semibold'
                                 : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/70',
                               optDisabled && 'opacity-50 pointer-events-none',
                             )}
@@ -709,13 +709,18 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                                   : getDisplayValue(option)}
                               </div>
                               {optDesc && (
-                                <div className="text-xs text-gray-400 font-normal truncate mt-0.5">
+                                <div
+                                  className={buildClassName(
+                                    'text-xs font-normal truncate mt-0.5',
+                                    isSelected ? 'text-primary-fg/75' : 'text-muted',
+                                  )}
+                                >
                                   {optDesc}
                                 </div>
                               )}
                             </div>
                             {isSelected && (
-                              <CheckIcon className="size-5 stroke-blue-600 dark:stroke-blue-400 shrink-0" />
+                              <CheckIcon className="size-5 stroke-primary-fg shrink-0" />
                             )}
                           </div>
                         )
@@ -738,7 +743,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                       className={buildClassName(
                         'w-full flex items-center justify-between p-3.5 rounded-2xl transition-colors cursor-pointer select-none',
                         isSelected
-                          ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold'
+                          ? 'bg-primary-subtle text-primary-fg font-semibold'
                           : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/70',
                         optDisabled && 'opacity-50 pointer-events-none',
                       )}
@@ -750,14 +755,17 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                             : getDisplayValue(option)}
                         </div>
                         {optDesc && (
-                          <div className="text-xs text-gray-400 font-normal truncate mt-0.5">
+                          <div
+                            className={buildClassName(
+                              'text-xs font-normal truncate mt-0.5',
+                              isSelected ? 'text-primary-fg/75' : 'text-muted',
+                            )}
+                          >
                             {optDesc}
                           </div>
                         )}
                       </div>
-                      {isSelected && (
-                        <CheckIcon className="size-5 stroke-blue-600 dark:stroke-blue-400 shrink-0" />
-                      )}
+                      {isSelected && <CheckIcon className="size-5 stroke-primary-fg shrink-0" />}
                     </div>
                   )
                 })
@@ -781,7 +789,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                   onClick={() => handleAddAndSelect(query.trim())}
                   className="w-full flex items-center gap-2.5 p-3.5 rounded-2xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
                 >
-                  <CirclePlusIcon className="size-5 text-blue-600 dark:text-blue-400" />
+                  <CirclePlusIcon className="size-5 text-primary-fg" />
                   <span className="text-sm font-medium">
                     {addNewText} "{query.trim()}"
                   </span>

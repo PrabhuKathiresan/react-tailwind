@@ -4,7 +4,7 @@ import { buildClassName } from '../../utils/build-classname'
 
 const themeClasses: Record<SwipeableActionTheme, string> = {
   danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800',
+  primary: 'bg-primary text-white hover:bg-primary-hover',
   success: 'bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800',
   warning: 'bg-amber-500 text-white hover:bg-amber-600 active:bg-amber-700',
   info: 'bg-cyan-600 text-white hover:bg-cyan-700 active:bg-cyan-800',

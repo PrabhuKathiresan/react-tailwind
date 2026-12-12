@@ -101,7 +101,7 @@ const SegmentedControlBase = forwardRef<HTMLDivElement, SegmentedControlProps>((
               fullWidth ? 'min-w-0 flex-1 px-1.5' : '',
               isOptionDisabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
               isSelected
-                ? 'bg-white text-primary dark:bg-gray-700 dark:text-blue-400 shadow-xs font-semibold'
+                ? 'bg-white text-primary dark:bg-gray-700 dark:text-primary-fg shadow-xs font-semibold'
                 : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100',
             )}
             data-testid={`segmented-option-${option.value}`}

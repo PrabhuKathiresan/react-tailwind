@@ -173,7 +173,7 @@ export const DetailedInformation = forwardRef<HTMLDivElement, DetailedInformatio
                       <span>{detail.label}</span>
                       {detail.helpText && (
                         <span
-                          className="text-xs text-gray-400 font-normal cursor-help"
+                          className="text-xs text-muted font-normal cursor-help"
                           title={detail.helpText}
                         >
                           (?)

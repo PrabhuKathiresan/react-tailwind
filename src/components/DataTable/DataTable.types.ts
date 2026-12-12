@@ -69,7 +69,7 @@ export interface DataTableColumn<T = any> {
   /** Custom cell renderer (highest priority) */
   render?: (item: T) => ReactNode
 
-  /** Optional fixed width (px, %, rem) */
+  /** Column width (px, %, rem or fr). VirtualizedDataTable gives fr and unset widths a 10rem minimum. */
   width?: string | number
 
   /** Enables sorting when true */

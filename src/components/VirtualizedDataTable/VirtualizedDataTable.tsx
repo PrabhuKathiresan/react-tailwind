@@ -20,10 +20,12 @@ const DENSITY_CELL_CLASS: Record<DataTableDensity, string> = {
   spacious: 'px-4 py-4',
 }
 
+// Every row is its own grid, so a flexible column needs a fixed minimum: a bare `1fr` grows to fit
+// that row's text, and the rows and header stop lining up.
 const columnWidth = (col: DataTableColumn): string => {
-  if (!col.width) return '1fr'
-  if (typeof col.width === 'number') return `${col.width}px`
-  return col.width
+  const width = col.width || '1fr'
+  if (typeof width === 'number') return `${width}px`
+  return /^[\d.]+fr$/.test(width) ? `minmax(10rem, ${width})` : width
 }
 
 export function VirtualizedDataTable<T extends Record<string, any> = Record<string, any>>({
@@ -79,6 +81,8 @@ export function VirtualizedDataTable<T extends Record<string, any> = Record<stri
 
   const skeletonRows = Math.max(1, Math.floor(maxHeight / rowHeight))
 
+  const hasRows = !loading && items.length > 0
+
   useEffect(() => {
     const el = outerRef.current
     if (!el) return
@@ -87,7 +91,8 @@ export function VirtualizedDataTable<T extends Record<string, any> = Record<stri
     }
     el.addEventListener('scroll', handler)
     return () => el.removeEventListener('scroll', handler)
-  }, [])
+    // The list isn't there while loading or empty, so attach again once it is.
+  }, [hasRows])
 
   const handleSort = useCallback(
     (column: DataTableColumn) => {

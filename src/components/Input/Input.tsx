@@ -180,7 +180,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
           {hasLeftGroup && (
             <span
               className={buildClassName(
-                'absolute top-0 h-full flex items-center justify-center text-gray-400 dark:text-gray-500',
+                'absolute top-0 h-full flex items-center justify-center text-muted',
                 currentSize.group,
               )}
             >
@@ -237,7 +237,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
           {hasRightGroup && (
             <span
               className={buildClassName(
-                'absolute end-0 top-0 h-full flex items-center justify-center text-gray-400 dark:text-gray-500',
+                'absolute end-0 top-0 h-full flex items-center justify-center text-muted',
                 currentSize.group,
                 showCalendarIcon && 'pointer-events-none [@supports(-moz-appearance:none)]:hidden',
               )}
@@ -292,9 +292,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
             <span
               className={buildClassName(
                 'text-[11px] font-medium shrink-0 ml-auto',
-                maxLength && charLength >= maxLength
-                  ? 'text-red-500 font-semibold'
-                  : 'text-gray-400 dark:text-gray-500',
+                maxLength && charLength >= maxLength ? 'text-red-500 font-semibold' : 'text-muted',
               )}
             >
               {charLength}

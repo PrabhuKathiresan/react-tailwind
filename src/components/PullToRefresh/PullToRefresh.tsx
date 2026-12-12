@@ -240,10 +240,7 @@ export function PullToRefresh({
                 ))
               : (pullingContent ?? (
                   <>
-                    <PullArrowIcon
-                      progress={progress}
-                      className="size-4 text-primary dark:text-blue-400"
-                    />
+                    <PullArrowIcon progress={progress} className="size-4 text-primary-fg" />
                     <span>{isReady ? releaseLabel : pullLabel}</span>
                   </>
                 ))}

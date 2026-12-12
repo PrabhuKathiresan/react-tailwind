@@ -95,7 +95,7 @@ export function ActionSheet({
                     (isDanger
                       ? 'hover:bg-red-50 dark:hover:bg-red-950/40 text-red-600 dark:text-red-400 font-semibold'
                       : isPrimary
-                        ? 'hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold'
+                        ? 'hover:bg-primary-subtle text-primary-fg font-semibold'
                         : sheet
                           ? 'hover:bg-white dark:hover:bg-gray-800 text-gray-800 dark:text-gray-200 font-medium'
                           : 'hover:bg-surface-sunken text-fg font-medium'),
@@ -109,7 +109,7 @@ export function ActionSheet({
                       isDanger
                         ? 'text-red-500 dark:text-red-400'
                         : isPrimary
-                          ? 'text-blue-500 dark:text-blue-400'
+                          ? 'text-primary-fg'
                           : 'text-gray-500 dark:text-gray-400 group-hover:text-gray-700 dark:group-hover:text-gray-200',
                     )}
                   >
@@ -119,7 +119,7 @@ export function ActionSheet({
                 <div className="min-w-0 flex-1">
                   <div className="text-sm truncate">{action.label}</div>
                   {action.description && (
-                    <div className="text-xs text-gray-400 dark:text-gray-500 truncate font-normal mt-0.5">
+                    <div className="text-xs text-muted truncate font-normal mt-0.5">
                       {action.description}
                     </div>
                   )}

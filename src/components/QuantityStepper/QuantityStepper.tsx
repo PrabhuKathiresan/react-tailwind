@@ -163,11 +163,7 @@ export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps
           <MinusIcon className={ICON_SIZE_CLASS[size]} />
         </button>
 
-        {prefix && (
-          <span className="pl-1 text-gray-400 dark:text-gray-400 select-none text-xs shrink-0">
-            {prefix}
-          </span>
-        )}
+        {prefix && <span className="pl-1 text-muted select-none text-xs shrink-0">{prefix}</span>}
 
         {/* Number Input */}
         <input
@@ -193,11 +189,7 @@ export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps
           {...restProps}
         />
 
-        {suffix && (
-          <span className="pr-1 text-gray-500 dark:text-gray-400 select-none text-xs shrink-0">
-            {suffix}
-          </span>
-        )}
+        {suffix && <span className="pr-1 text-muted select-none text-xs shrink-0">{suffix}</span>}
 
         {/* Increment Button */}
         <button

@@ -110,7 +110,7 @@ export const ListRow = ({
       <div
         className={buildClassName(
           'flex min-h-16 items-center',
-          selection.selected && 'bg-blue-50 dark:bg-blue-950/30',
+          selection.selected && 'bg-primary-subtle',
         )}
         data-selected={selection.selected || undefined}
       >

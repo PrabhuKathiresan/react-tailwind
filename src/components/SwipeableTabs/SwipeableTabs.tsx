@@ -122,7 +122,7 @@ export function SwipeableTabs({
                 {item.icon && <span className="text-sm">{item.icon}</span>}
                 <span>{item.label}</span>
                 {item.badge !== undefined && (
-                  <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold">
+                  <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-primary-subtle text-primary-fg font-bold">
                     {item.badge}
                   </span>
                 )}
@@ -141,7 +141,7 @@ export function SwipeableTabs({
                   'flex items-center justify-center gap-1.5 py-1.5 px-3.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap',
                   item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
                   isActive
-                    ? 'bg-blue-600 text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'bg-surface-sunken text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700',
                 )}
                 data-testid={`swipeable-tab-btn-${item.id}`}
@@ -168,7 +168,7 @@ export function SwipeableTabs({
                 'flex items-center justify-center gap-1.5 py-2.5 px-4 text-xs font-semibold transition-all duration-150 cursor-pointer relative whitespace-nowrap border-b-2 -mb-px',
                 item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
                 isActive
-                  ? 'border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400'
+                  ? 'border-primary text-primary-fg'
                   : 'border-transparent text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white',
               )}
               data-testid={`swipeable-tab-btn-${item.id}`}
@@ -176,7 +176,7 @@ export function SwipeableTabs({
               {item.icon && <span className="text-sm">{item.icon}</span>}
               <span>{item.label}</span>
               {item.badge !== undefined && (
-                <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 font-bold">
+                <span className="px-1.5 py-0.5 text-[10px] rounded-full bg-primary-subtle text-primary-fg font-bold">
                   {item.badge}
                 </span>
               )}

@@ -82,7 +82,7 @@ export const StickyActionBar = forwardRef<HTMLDivElement, StickyActionBarProps>(
                 >
                   <div>{summaryContent}</div>
                   <span className="sr-only">{`, show ${drawerTitle}`}</span>
-                  <ChevronUpIcon className="size-4 text-primary dark:text-blue-400 shrink-0" />
+                  <ChevronUpIcon className="size-4 text-primary-fg shrink-0" />
                 </button>
               ) : (
                 <div>{summaryContent}</div>

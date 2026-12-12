@@ -155,7 +155,7 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
                       <li
                         key={`${pageItem}-${idx}`}
                         data-testid={`page-${pageItem}`}
-                        className="px-2 py-1 text-gray-400"
+                        className="px-2 py-1 text-muted"
                       >
                         &hellip;
                       </li>

@@ -93,7 +93,7 @@ export const VirtualizedRow = ({
             key={col.name}
             role="cell"
             className={buildClassName(
-              'whitespace-nowrap border-r last:border-r-0 border-line',
+              'truncate border-r last:border-r-0 border-line',
               densityCellClass,
               col.align === 'center' && 'text-center',
               col.align === 'right' && 'text-right',

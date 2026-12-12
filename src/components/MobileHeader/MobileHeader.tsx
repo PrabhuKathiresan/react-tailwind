@@ -142,7 +142,7 @@ export function MobileHeader({
                 }}
                 autoFocus
                 // 16px text: iOS zooms the page into any field with smaller text.
-                className="w-full pl-9 pr-8 py-2 text-base bg-surface-sunken text-gray-900 dark:text-white rounded-full border border-transparent focus:border-blue-500 focus:outline-hidden transition-all"
+                className="w-full pl-9 pr-8 py-2 text-base bg-surface-sunken text-gray-900 dark:text-white placeholder:text-subtle rounded-full border border-transparent focus:border-focus-ring focus:outline-hidden transition-all"
                 data-testid="mobile-header-search-input"
               />
               {searchValue && (
@@ -159,7 +159,7 @@ export function MobileHeader({
             <button
               type="button"
               onClick={closeSearch}
-              className="text-xs font-semibold text-blue-600 dark:text-blue-400 px-2 py-1.5 rounded-lg hover:bg-blue-50 dark:hover:bg-blue-950/40 cursor-pointer"
+              className="text-xs font-semibold text-primary-fg px-2 py-1.5 rounded-lg hover:bg-primary-subtle cursor-pointer"
             >
               Cancel
             </button>
@@ -186,7 +186,7 @@ export function MobileHeader({
                     // 40px-tall touch target hanging into the row padding: the chevron
                     // sits on the content edge, with no right padding, so the title
                     // follows ~10px after it.
-                    className="flex min-h-10 min-w-8 items-center justify-start gap-0.5 pl-2.5 pr-0 sm:pr-2 -ml-2.5 text-blue-600 dark:text-blue-400 hover:text-blue-700 rounded-xl transition-colors cursor-pointer"
+                    className="flex min-h-10 min-w-8 items-center justify-start gap-0.5 pl-2.5 pr-0 sm:pr-2 -ml-2.5 text-primary-fg rounded-xl transition-colors cursor-pointer"
                     data-testid="mobile-header-back-btn"
                   >
                     <ChevronLeftIcon />
@@ -251,7 +251,7 @@ export function MobileHeader({
               {visibleActions.map((action: MobileHeaderAction) => {
                 const badgeColor = {
                   danger: 'bg-red-500 text-white',
-                  info: 'bg-blue-500 text-white',
+                  info: 'bg-info text-white',
                   success: 'bg-emerald-500 text-white',
                 }[action.badgeVariant || 'danger']
 

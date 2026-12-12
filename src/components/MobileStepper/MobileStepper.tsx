@@ -93,9 +93,9 @@ export function MobileStepper({
                     className={buildClassName(
                       'h-2 transition-all duration-300 rounded-full',
                       isActive
-                        ? 'w-5 bg-blue-600 dark:bg-blue-400'
+                        ? 'w-5 bg-primary'
                         : isCompleted
-                          ? 'w-2 bg-blue-300 dark:bg-blue-800'
+                          ? 'w-2 bg-primary/40'
                           : 'w-2 bg-gray-200 dark:bg-gray-700',
                     )}
                     data-testid={`mobile-stepper-dot-${index}`}
@@ -111,7 +111,7 @@ export function MobileStepper({
               data-testid="mobile-stepper-progress"
             >
               <div
-                className="bg-blue-600 dark:bg-blue-400 h-full transition-all duration-300 rounded-full"
+                className="bg-primary h-full transition-all duration-300 rounded-full"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>

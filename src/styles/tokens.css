@@ -127,7 +127,7 @@
   --ui-focus-ring: #3b82f6;
 
   --ui-text: #f3f4f6; /* gray-100 */
-  --ui-text-muted: #9ca3af; /* gray-400 */
+  --ui-text-muted: #a7aeba; /* just above gray-400: 4.5:1 on a field */
   --ui-text-subtle: #d1d5db; /* gray-300 */
   --ui-text-danger: #f87171; /* red-400 */
 

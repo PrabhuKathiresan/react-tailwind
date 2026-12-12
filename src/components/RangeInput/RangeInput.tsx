@@ -118,13 +118,9 @@ export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>((props, 
             onMouseLeave={() => setHovering(false)}
             {...inputProps}
             style={{
-              background: `linear-gradient(to right, ${hasError ? '#ef4444' : '#2563eb'} 0%, ${
-                hasError ? '#ef4444' : '#2563eb'
-              } ${percent}%, ${
-                document.documentElement.classList.contains('dark') ? '#374151' : '#e5e7eb'
-              } ${percent}%, ${
-                document.documentElement.classList.contains('dark') ? '#374151' : '#e5e7eb'
-              } 100%)`,
+              background: `linear-gradient(to right, var(${
+                hasError ? '--ui-danger' : '--ui-primary'
+              }) ${percent}%, var(--ui-border) ${percent}%)`,
             }}
             className={buildClassName(
               'w-full rounded-lg appearance-none cursor-pointer transition-all',
@@ -134,7 +130,7 @@ export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>((props, 
               '[&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:shadow-md',
               hasError
                 ? '[&::-webkit-slider-thumb]:border-red-600 [&::-moz-range-thumb]:border-red-600'
-                : '[&::-webkit-slider-thumb]:border-blue-600 [&::-moz-range-thumb]:border-blue-600',
+                : '[&::-webkit-slider-thumb]:border-primary [&::-moz-range-thumb]:border-primary',
               '[&::-moz-range-thumb]:appearance-none [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:shadow-md',
               className,
             )}
@@ -152,9 +148,7 @@ export const RangeInput = forwardRef<HTMLInputElement, RangeInputProps>((props, 
                     style={{ left: `${markPercent}%` }}
                   >
                     <span className="w-1 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full" />
-                    <span className="text-[10px] font-medium text-gray-400 dark:text-gray-500 mt-0.5">
-                      {m.label}
-                    </span>
+                    <span className="text-[10px] font-medium text-muted mt-0.5">{m.label}</span>
                   </div>
                 )
               })}
