@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.9 (2026-12-12)</small>
+
+* Merge pull request #58 from PrabhuKathiresan/fix/design-review-small-fixes ([14e3c7a4789d37af544f8f35d26a8b6aa8f82d64](https://github.com/PrabhuKathiresan/react-tailwind/commit/14e3c7a4789d37af544f8f35d26a8b6aa8f82d64)), closes [#58](https://github.com/PrabhuKathiresan/react-tailwind/issues/58)
+* fix(mobile): keep long switch labels and sticky bar buttons in view ([8bf2f8b356fbd7ffe38678c1216cf138af0d6b2c](https://github.com/PrabhuKathiresan/react-tailwind/commit/8bf2f8b356fbd7ffe38678c1216cf138af0d6b2c))
+* fix(theme): make faint controls and badges readable ([ffd4ce51737c8822b55eedd1e3298a53644f8514](https://github.com/PrabhuKathiresan/react-tailwind/commit/ffd4ce51737c8822b55eedd1e3298a53644f8514))
+
 ## <small>1.22.8 (2026-12-12)</small>
 
 * Merge pull request #57 from PrabhuKathiresan/fix/design-review-top-four ([9c5fc0aa0fcb0b73191904e6d0ca49a2ded1853e](https://github.com/PrabhuKathiresan/react-tailwind/commit/9c5fc0aa0fcb0b73191904e6d0ca49a2ded1853e)), closes [#57](https://github.com/PrabhuKathiresan/react-tailwind/issues/57)
