@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { RadioSwitch } from '@pk-design/react-tailwind'
+import { LayoutGridIcon, ListIcon } from 'lucide-react'
 import { DocsPageLayout } from '../../components/DocsPageLayout'
 
 export default function RadioSwitchDocsPage() {
   const [basic, setBasic] = useState('Option A')
+  const [view, setView] = useState('grid')
   const [plan, setPlan] = useState('basic')
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
 
@@ -75,6 +77,38 @@ const [selected, setSelected] = useState("Option A")
 />`,
     },
     {
+      title: 'Icons and Full Width',
+      description:
+        'Give an option an `icon`, and stretch the switch with `wrapperClass="w-full"`. The `secondary` theme is quieter, for a switch that sits beside a primary button.',
+      render: (
+        <div className="max-w-md">
+          <RadioSwitch
+            label="View"
+            theme="secondary"
+            wrapperClass="w-full"
+            selected={view}
+            onChange={setView}
+            items={[
+              { label: 'Grid', value: 'grid', icon: <LayoutGridIcon className="size-4" /> },
+              { label: 'List', value: 'list', icon: <ListIcon className="size-4" /> },
+            ]}
+          />
+        </div>
+      ),
+      code: `
+<RadioSwitch
+  label="View"
+  theme="secondary"
+  wrapperClass="w-full"
+  selected={view}
+  onChange={setView}
+  items={[
+    { label: 'Grid', value: 'grid', icon: <LayoutGridIcon className="size-4" /> },
+    { label: 'List', value: 'list', icon: <ListIcon className="size-4" /> },
+  ]}
+/>`,
+    },
+    {
       title: 'Typed Values, Labelling and Forms',
       description:
         'The switch is generic over its option values, so `onChange` receives your own union and a typed setter fits directly. Name it with `label`, or with `aria-labelledby` when a visible heading names it; give it a `name` to submit the choice with a form.',
@@ -113,7 +147,7 @@ const [theme, setTheme] = useState<Theme>('light')
   return (
     <DocsPageLayout
       component="RadioSwitch"
-      description="A small set of mutually exclusive options as one pill, with a highlight that slides to the chosen option (and stays put on first paint and resize; no motion with reduced motion). Supports size variants, color themes, subtext descriptions, and disabled items. A radio group for assistive tech: one Tab stop, the arrow keys, Home and End choose and move focus together, and disabled options are skipped."
+      description="Use it to choose one value from two to four short options, e.g. cash or card, or grid or list. For longer options use RadioGroup, to switch between panels use Tabs, and for toolbar buttons use ButtonGroup. A small set of mutually exclusive options as one pill, with a highlight that slides to the chosen option (and stays put on first paint and resize; no motion with reduced motion). Supports size variants, color themes, subtext descriptions, and disabled items. A radio group for assistive tech: one Tab stop, the arrow keys, Home and End choose and move focus together, and disabled options are skipped."
       examples={examples}
     />
   )

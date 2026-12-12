@@ -140,7 +140,7 @@ const [discount, setDiscount] = useState<Discount>('percent')
   return (
     <DocsPageLayout
       component="SegmentedControl"
-      description="Linear set of two or more options functioning as a view toggle or tab alternative. Supports keyboard navigation (Arrow keys), responsive sizes, icons, and full-width containers."
+      description='Deprecated: use RadioSwitch, which does the same job. Rename options to items and value to selected, and replace fullWidth with wrapperClass="w-full"; theme="secondary" gives a similar quiet highlight. Existing uses keep working.'
       playground={{
         render: (props) => (
           <SegmentedControl
