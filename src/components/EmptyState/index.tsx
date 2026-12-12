@@ -21,7 +21,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
     <div className={buildClassName('w-full flex justify-center px-4 pt-16', className)}>
       <div className="max-w-md flex flex-col items-center gap-4">
         <FolderPlusIcon className="size-8 text-fg" />
-        <HeadingText.SubTitle>{title}</HeadingText.SubTitle>
+        <HeadingText.SubTitle className="text-center">{title}</HeadingText.SubTitle>
         {description && (
           <BodyText as="p" className="text-center" muted small>
             {description}
