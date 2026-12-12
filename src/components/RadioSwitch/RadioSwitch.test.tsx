@@ -223,6 +223,22 @@ describe('RadioSwitch', () => {
     expect(screen.getByRole('radio', { name: 'Goods' })).not.toHaveClass('text-info-fg')
   })
 
+  test('shows an icon without changing what the option is called', () => {
+    render(
+      <RadioSwitch
+        label="View"
+        items={[
+          { label: 'Grid', value: 'grid', icon: <svg data-testid="grid-icon" /> },
+          { label: 'List', value: 'list' },
+        ]}
+        selected="grid"
+        onChange={jest.fn()}
+      />,
+    )
+    const grid = screen.getByRole('radio', { name: 'Grid' })
+    expect(grid).toContainElement(screen.getByTestId('grid-icon'))
+  })
+
   test('keeps its layering to itself (isolate), so it never paints over a sticky header', () => {
     render(<RadioSwitch label="Type" items={['A', 'B']} selected="A" onChange={jest.fn()} />)
     expect(screen.getByRole('radiogroup')).toHaveClass('isolate')

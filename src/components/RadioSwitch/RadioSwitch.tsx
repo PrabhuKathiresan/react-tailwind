@@ -87,6 +87,17 @@ export const RadioSwitch = <T extends string = string>({
   const getValue = (i: RadioSwitchItem<T>): T => (typeof i === 'string' ? i : i.value)
   const getDescription = (i: RadioSwitchItem<T>) =>
     typeof i === 'string' ? '' : (i.description ?? '')
+  const labelContent = (i: RadioSwitchItem<T>) =>
+    typeof i === 'string' || !i.icon ? (
+      getLabel(i)
+    ) : (
+      <span className="inline-flex max-w-full items-center justify-center gap-1.5">
+        <span aria-hidden="true" className="inline-flex shrink-0">
+          {i.icon}
+        </span>
+        <span className="min-w-0 break-words">{i.label}</span>
+      </span>
+    )
   const isItemDisabled = (i: RadioSwitchItem<T>) =>
     disabled || (typeof i === 'string' ? false : Boolean(i.disabled))
 
@@ -263,7 +274,7 @@ export const RadioSwitch = <T extends string = string>({
                 )}
               >
                 <span className="font-semibold leading-tight text-center max-w-full break-words">
-                  {getLabel(item)}
+                  {labelContent(item)}
                 </span>
                 <span
                   className={buildClassName(
@@ -281,7 +292,7 @@ export const RadioSwitch = <T extends string = string>({
                   contentClass,
                 )}
               >
-                {getLabel(item)}
+                {labelContent(item)}
               </span>
             )}
           </button>
