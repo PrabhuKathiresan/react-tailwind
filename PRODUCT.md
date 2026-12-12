@@ -38,7 +38,7 @@ Mobile and desktop in one consistent set: touch-first components (such as `Actio
 ## Evidence on Hand
 
 - Live documentation and demos: https://prabhukathiresan.github.io/react-tailwind/
-- The docs home page (`my-ui-pages/src/pages/Home.tsx`) states figures for component count, bundle size, tree-shaking and test count. These were not verified when this file was written; check them before reusing them.
+- The docs home page (`my-ui-pages/src/pages/Home.tsx`) states a component count (computed from the docs menu), gzipped sizes for Button and DataTable (peer dependencies excluded) and a rounded test count. Sizes and tests were measured in December 2026; measure again before changing them.
 - No testimonials, case studies or adoption figures are on hand. Do not invent them.
 
 ## Product Principles

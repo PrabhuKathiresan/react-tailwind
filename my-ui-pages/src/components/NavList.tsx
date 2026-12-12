@@ -21,9 +21,7 @@ export default function NavList() {
     <div className="p-4 space-y-6">
       {navSections.map((section) => (
         <div key={section.title} className="space-y-2">
-          <h3 className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 px-3">
-            {section.title}
-          </h3>
+          <h3 className="text-sm font-semibold text-fg px-3">{section.title}</h3>
           <ul className="space-y-0.5">
             {section.items.map((item) => {
               const isActive = location.pathname === item.path
@@ -32,12 +30,13 @@ export default function NavList() {
                   <Link
                     ref={isActive ? activeRef : null}
                     to={item.path}
+                    aria-current={isActive ? 'page' : undefined}
                     className={buildClassName(
-                      'flex items-center justify-between gap-2 px-3 py-2 text-xs rounded-xl font-medium transition-all duration-150',
+                      'flex items-center justify-between gap-2 px-3 py-1.5 text-sm rounded-md transition-colors duration-150 pointer-coarse:py-2.5',
                       isActive
-                        ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold shadow-xs'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/60',
-                      item.replacedBy && !isActive && 'text-muted dark:text-muted',
+                        ? 'bg-primary-subtle text-primary-fg font-medium'
+                        : 'text-subtle hover:text-fg hover:bg-surface-sunken',
+                      item.replacedBy && !isActive && 'text-muted',
                     )}
                   >
                     {item.label}
