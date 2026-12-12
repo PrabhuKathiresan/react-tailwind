@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.10 (2026-12-12)</small>
+
+* Merge pull request #59 from PrabhuKathiresan/fix/quiet-dark-status-tints ([67eee7bb93f512b4f0958ef4094a3611e43574ce](https://github.com/PrabhuKathiresan/react-tailwind/commit/67eee7bb93f512b4f0958ef4094a3611e43574ce)), closes [#59](https://github.com/PrabhuKathiresan/react-tailwind/issues/59)
+* fix(theme): quieter status tints in dark mode ([c91b35e8a28940bdc076b6d70b6e291950a90d8d](https://github.com/PrabhuKathiresan/react-tailwind/commit/c91b35e8a28940bdc076b6d70b6e291950a90d8d))
+
 ## <small>1.22.9 (2026-12-12)</small>
 
 * Merge pull request #58 from PrabhuKathiresan/fix/design-review-small-fixes ([14e3c7a4789d37af544f8f35d26a8b6aa8f82d64](https://github.com/PrabhuKathiresan/react-tailwind/commit/14e3c7a4789d37af544f8f35d26a8b6aa8f82d64)), closes [#58](https://github.com/PrabhuKathiresan/react-tailwind/issues/58)
