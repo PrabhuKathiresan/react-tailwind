@@ -88,15 +88,16 @@
 
 /* ─── Dark mode overrides ───────────────────────────────────────────────────── */
 .dark {
-  --ui-primary: #3b82f6;
-  --ui-primary-hover: #2563eb;
+  /* White text needs 4.5:1 on these fills, and they need 3:1 on a raised surface */
+  --ui-primary: #2c6cee;
+  --ui-primary-hover: #1d4ed8;
   --ui-primary-ring: #3b82f6;
   --ui-primary-light: #172554; /* blue-950: a tint, quieter than blue-900 */
   --ui-primary-text: #93c5fd;
   --ui-primary-disabled: #1e40af;
 
-  --ui-danger: #ef4444;
-  --ui-danger-hover: #dc2626;
+  --ui-danger: #dc2626;
+  --ui-danger-hover: #b91c1c;
   --ui-danger-ring: #ef4444;
   --ui-danger-light: #7f1d1d;
   --ui-danger-text: #fca5a5;
@@ -112,7 +113,7 @@
   --ui-warning-light: #78350f;
   --ui-warning-text: #fcd34d;
 
-  --ui-info: #3b82f6;
+  --ui-info: #2c6cee;
   --ui-info-ring: #3b82f6;
   --ui-info-light: #172554;
   --ui-info-text: #93c5fd;

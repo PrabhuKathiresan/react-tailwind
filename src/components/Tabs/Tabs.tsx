@@ -89,7 +89,8 @@ function buildTabClass({
   tabClass?: string
 }) {
   const base = buildClassName(
-    'inline-flex items-center gap-1.5 text-sm font-medium transition focus:outline-none focus-visible:outline-none focus:ring-0 select-none',
+    'inline-flex items-center gap-1.5 text-sm font-medium transition select-none',
+    'focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus-ring',
     'disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none',
     stretch && !isVertical && 'flex-1 justify-center',
   )

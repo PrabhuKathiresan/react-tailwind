@@ -54,6 +54,22 @@ describe('<Tabs />', () => {
     expect(screen.getByText('Content 2')).toBeVisible()
   })
 
+  test.each(['underline', 'segmented', 'solid'] as const)(
+    'shows a focus outline on keyboard focus (%s)',
+    (variant) => {
+      render(<Tabs tabs={tabs} variant={variant} />)
+
+      screen.getAllByRole('tab').forEach((tab) => {
+        expect(tab).toHaveClass(
+          'focus-visible:outline-2',
+          'focus-visible:outline-solid',
+          'focus-visible:outline-focus-ring',
+        )
+        expect(tab).not.toHaveClass('focus-visible:outline-none')
+      })
+    },
+  )
+
   describe('controlled mode', () => {
     test('respects selectedIndex and calls onChange on click', async () => {
       const user = userEvent.setup()

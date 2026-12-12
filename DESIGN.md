@@ -206,10 +206,10 @@ Applied by a `.dark` class. Layers get lighter as they rise.
 | `fg`             | #f3f4f6    |
 | `subtle`         | #d1d5db    |
 | `muted`          | #9ca3af    |
-| `primary`        | #3b82f6    |
+| `primary`        | #2c6cee    |
 | `primary-fg`     | #93c5fd    |
 | `primary-subtle` | #172554    |
-| `danger`         | #ef4444    |
+| `danger`         | #dc2626    |
 | `success`        | #22c55e    |
 | `warning`        | #f59e0b    |
 

@@ -37,7 +37,7 @@ export const PropsTable: React.FC<{ propsData?: PropItem[] }> = ({ propsData }) 
             {propsData.map((p) => (
               <TableRow key={p.name} hoverable>
                 <TableCell className="align-top">
-                  <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 text-[var(--ui-primary)] px-1.5 py-0.5 rounded whitespace-nowrap">
+                  <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 text-primary-fg px-1.5 py-0.5 rounded whitespace-nowrap">
                     {p.name}
                   </code>
                 </TableCell>
