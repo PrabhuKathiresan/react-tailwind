@@ -99,18 +99,18 @@
   --ui-danger: #dc2626;
   --ui-danger-hover: #b91c1c;
   --ui-danger-ring: #ef4444;
-  --ui-danger-light: #7f1d1d;
+  --ui-danger-light: #450a0a; /* red-950: status tints sit as quietly as info */
   --ui-danger-text: #fca5a5;
   --ui-danger-disabled: #991b1b;
 
   --ui-success: #22c55e;
   --ui-success-ring: #22c55e;
-  --ui-success-light: #14532d;
+  --ui-success-light: #052e16; /* green-950 */
   --ui-success-text: #86efac;
 
   --ui-warning: #f59e0b;
   --ui-warning-ring: #f59e0b;
-  --ui-warning-light: #78350f;
+  --ui-warning-light: #451a03; /* amber-950 */
   --ui-warning-text: #fcd34d;
 
   --ui-info: #2c6cee;

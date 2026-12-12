@@ -45,6 +45,15 @@ describe.each([
     expect(contrast('#111827', tokens[`--ui-${name}`])).toBeGreaterThanOrEqual(4.5)
   })
 
+  it.each(['primary', 'danger', 'success', 'warning', 'info'])(
+    '%s text on its own tint meets 4.5:1',
+    (name) => {
+      expect(
+        contrast(tokens[`--ui-${name}-text`], tokens[`--ui-${name}-light`]),
+      ).toBeGreaterThanOrEqual(4.5)
+    },
+  )
+
   it.each(['canvas', 'surface', 'surface-raised', 'surface-muted', 'field'])(
     'muted text on %s meets 4.5:1',
     (name) => {
