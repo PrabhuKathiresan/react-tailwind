@@ -1,0 +1,704 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T08:52:12+00:00",
+  "title": "Design System: @pk-design/react-tailwind",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Toolbox Blue",
+        "canonical": "#2563eb",
+        "dark": "#3b82f6",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Primary Hover",
+        "canonical": "#1d4ed8",
+        "dark": "#2563eb",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "primary-fg": {
+        "role": "primary",
+        "displayName": "Primary Fg",
+        "canonical": "#1d4ed8",
+        "dark": "#93c5fd",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "primary-subtle": {
+        "role": "primary",
+        "displayName": "Blue Tint",
+        "canonical": "#eff6ff",
+        "dark": "#172554",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Stop Red",
+        "canonical": "#dc2626",
+        "dark": "#ef4444",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)"
+        ]
+      },
+      "danger-hover": {
+        "role": "status",
+        "displayName": "Danger Hover",
+        "canonical": "#b91c1c",
+        "dark": "#dc2626",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)"
+        ]
+      },
+      "danger-fg": {
+        "role": "status",
+        "displayName": "Danger Fg",
+        "canonical": "#991b1b",
+        "dark": "#fca5a5",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)"
+        ]
+      },
+      "danger-subtle": {
+        "role": "status",
+        "displayName": "Danger Subtle",
+        "canonical": "#fef2f2",
+        "dark": "#7f1d1d",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)"
+        ]
+      },
+      "success": {
+        "role": "status",
+        "displayName": "Go Green",
+        "canonical": "#16a34a",
+        "dark": "#22c55e",
+        "tonalRamp": [
+          "oklch(26.6% 0.065 152.934)",
+          "oklch(39.3% 0.095 152.535)",
+          "oklch(44.8% 0.119 151.328)",
+          "oklch(52.7% 0.154 150.069)",
+          "oklch(62.7% 0.194 149.214)",
+          "oklch(72.3% 0.219 149.579)",
+          "oklch(87.1% 0.15 154.449)",
+          "oklch(96.2% 0.044 156.743)"
+        ]
+      },
+      "success-fg": {
+        "role": "status",
+        "displayName": "Success Fg",
+        "canonical": "#15803d",
+        "dark": "#86efac",
+        "tonalRamp": [
+          "oklch(26.6% 0.065 152.934)",
+          "oklch(39.3% 0.095 152.535)",
+          "oklch(44.8% 0.119 151.328)",
+          "oklch(52.7% 0.154 150.069)",
+          "oklch(62.7% 0.194 149.214)",
+          "oklch(72.3% 0.219 149.579)",
+          "oklch(87.1% 0.15 154.449)",
+          "oklch(96.2% 0.044 156.743)"
+        ]
+      },
+      "success-subtle": {
+        "role": "status",
+        "displayName": "Success Subtle",
+        "canonical": "#f0fdf4",
+        "dark": "#14532d",
+        "tonalRamp": [
+          "oklch(26.6% 0.065 152.934)",
+          "oklch(39.3% 0.095 152.535)",
+          "oklch(44.8% 0.119 151.328)",
+          "oklch(52.7% 0.154 150.069)",
+          "oklch(62.7% 0.194 149.214)",
+          "oklch(72.3% 0.219 149.579)",
+          "oklch(87.1% 0.15 154.449)",
+          "oklch(96.2% 0.044 156.743)"
+        ]
+      },
+      "warning": {
+        "role": "status",
+        "displayName": "Caution Amber",
+        "canonical": "#d97706",
+        "dark": "#f59e0b",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(47.3% 0.137 46.201)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(76.9% 0.188 70.08)",
+          "oklch(87.9% 0.169 91.605)",
+          "oklch(96.2% 0.059 95.617)"
+        ]
+      },
+      "warning-fg": {
+        "role": "status",
+        "displayName": "Warning Fg",
+        "canonical": "#92400e",
+        "dark": "#fcd34d",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(47.3% 0.137 46.201)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(76.9% 0.188 70.08)",
+          "oklch(87.9% 0.169 91.605)",
+          "oklch(96.2% 0.059 95.617)"
+        ]
+      },
+      "warning-subtle": {
+        "role": "status",
+        "displayName": "Warning Subtle",
+        "canonical": "#fffbeb",
+        "dark": "#78350f",
+        "tonalRamp": [
+          "oklch(27.9% 0.077 45.635)",
+          "oklch(41.4% 0.112 45.904)",
+          "oklch(47.3% 0.137 46.201)",
+          "oklch(55.5% 0.163 48.998)",
+          "oklch(66.6% 0.179 58.318)",
+          "oklch(76.9% 0.188 70.08)",
+          "oklch(87.9% 0.169 91.605)",
+          "oklch(96.2% 0.059 95.617)"
+        ]
+      },
+      "info": {
+        "role": "status",
+        "displayName": "Info",
+        "canonical": "#2563eb",
+        "dark": "#3b82f6",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "info-fg": {
+        "role": "status",
+        "displayName": "Info Fg",
+        "canonical": "#1d4ed8",
+        "dark": "#93c5fd",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "info-subtle": {
+        "role": "status",
+        "displayName": "Info Subtle",
+        "canonical": "#eff6ff",
+        "dark": "#172554",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "focus-ring": {
+        "role": "primary",
+        "displayName": "Focus Ring",
+        "canonical": "#2563eb",
+        "dark": "#3b82f6",
+        "tonalRamp": [
+          "oklch(28.2% 0.091 267.935)",
+          "oklch(37.9% 0.146 265.522)",
+          "oklch(42.4% 0.199 265.638)",
+          "oklch(48.8% 0.243 264.376)",
+          "oklch(54.6% 0.245 262.881)",
+          "oklch(62.3% 0.214 259.815)",
+          "oklch(80.9% 0.105 251.813)",
+          "oklch(93.2% 0.032 255.585)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111827",
+        "dark": "#f3f4f6",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#4b5563",
+        "dark": "#d1d5db",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#6b7280",
+        "dark": "#9ca3af",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "error": {
+        "role": "status",
+        "displayName": "Error",
+        "canonical": "#b91c1c",
+        "dark": "#f87171",
+        "tonalRamp": [
+          "oklch(25.8% 0.092 26.042)",
+          "oklch(39.6% 0.141 25.723)",
+          "oklch(44.4% 0.177 26.899)",
+          "oklch(50.5% 0.213 27.518)",
+          "oklch(57.7% 0.245 27.325)",
+          "oklch(63.7% 0.237 25.331)",
+          "oklch(80.8% 0.114 19.571)",
+          "oklch(93.6% 0.032 17.717)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e5e7eb",
+        "dark": "#374151",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "line-muted": {
+        "role": "neutral",
+        "displayName": "Faint Hairline",
+        "canonical": "#f3f4f6",
+        "dark": "#374151",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#f9fafb",
+        "dark": "#030712",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "dark": "#111827",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised Surface",
+        "canonical": "#ffffff",
+        "dark": "#1f2937",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "surface-muted": {
+        "role": "neutral",
+        "displayName": "Muted Surface",
+        "canonical": "#f9fafb",
+        "dark": "#18202f",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "surface-sunken": {
+        "role": "neutral",
+        "displayName": "Sunken Surface",
+        "canonical": "#f3f4f6",
+        "dark": "#2b3544",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#ffffff",
+        "dark": "#374151",
+        "tonalRamp": [
+          "oklch(13% 0.028 261.692)",
+          "oklch(21% 0.034 264.665)",
+          "oklch(27.8% 0.033 256.848)",
+          "oklch(37.3% 0.034 259.733)",
+          "oklch(44.6% 0.03 256.802)",
+          "oklch(55.1% 0.027 264.364)",
+          "oklch(87.2% 0.01 258.338)",
+          "oklch(96.7% 0.003 264.542)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Level 1 headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Level 3 headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "body-sm": {
+        "displayName": "Small Body",
+        "purpose": "Supporting text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tabs and menu controls."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Badges, small chips and compact metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "field",
+        "value": "0 1px rgb(0 0 0 / 0.05)",
+        "purpose": "a faint edge under every text field."
+      },
+      {
+        "name": "control",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "solid buttons, removed on hover. The filled secondary button has none."
+      },
+      {
+        "name": "handle",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "draggable slider thumbs and the opt-in elevated card."
+      },
+      {
+        "name": "float",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "menus, select lists, floating buttons and bottom bars."
+      },
+      {
+        "name": "overlay",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "drawers and dialogs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "The standard easing."
+      },
+      {
+        "name": "duration-menu",
+        "value": "100ms",
+        "purpose": "Menus opening."
+      },
+      {
+        "name": "duration-control",
+        "value": "150ms",
+        "purpose": "Hover, press and focus on controls."
+      },
+      {
+        "name": "duration-overlay",
+        "value": "200ms",
+        "purpose": "Drawers and backdrops."
+      },
+      {
+        "name": "duration-slide",
+        "value": "300ms",
+        "purpose": "The RadioSwitch indicator."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Save changes</button>",
+      "css": ".ds-btn-primary { font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; min-height: 36px; padding: 6px 16px; border: none; border-radius: 6px; background: var(--ui-primary); color: #fff; cursor: pointer; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1), transform 150ms cubic-bezier(0, 0, 0.2, 1); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-btn-primary:hover { background: var(--ui-primary-hover); box-shadow: none; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "A lower-priority action beside the main one.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; min-height: 36px; padding: 6px 16px; border: none; border-radius: 6px; background: #e5e7eb; color: #1f2937; cursor: pointer; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1), transform 150ms cubic-bezier(0, 0, 0.2, 1); } .ds-btn-secondary:hover { background: #d1d5db; box-shadow: none; } .ds-btn-secondary:active { transform: scale(0.98); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: 2px; } .dark .ds-btn-secondary { background: #374151; color: #fff; } .dark .ds-btn-secondary:hover { background: #4b5563; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "A destructive action.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Delete</button>",
+      "css": ".ds-btn-danger { font-family: inherit; font-size: 14px; line-height: 20px; font-weight: 500; min-height: 36px; padding: 6px 16px; border: none; border-radius: 6px; background: var(--ui-danger); color: #fff; cursor: pointer; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1), transform 150ms cubic-bezier(0, 0, 0.2, 1); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-btn-danger:hover { background: var(--ui-danger-hover); box-shadow: none; } .ds-btn-danger:active { transform: scale(0.98); } .ds-btn-danger:focus-visible { outline: 2px solid var(--ui-danger-ring); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "An editable text field with its label.",
+      "html": "<label class=\"ds-field\">Email<input class=\"ds-input\" type=\"email\" placeholder=\"name@example.com\"></label>",
+      "css": ".ds-field { display: grid; gap: 4px; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ui-text); } .ds-input { box-sizing: border-box; width: 100%; font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 400; padding: 8px 14px; border: none; border-radius: 8px; background: var(--ui-bg-field); color: var(--ui-text); outline: 1px solid var(--ui-border); outline-offset: -1px; box-shadow: 0 1px rgb(0 0 0 / 0.05); transition: all 150ms; } .ds-input:focus { outline: 2px solid var(--ui-focus-ring); outline-offset: -2px; } @media (min-width: 768px) { .ds-input { font-size: 14px; } }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "A quick choice, shown unselected and selected.",
+      "html": "<div class=\"ds-chips\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\">7 days</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">15 days</button></div>",
+      "css": ".ds-chips { display: flex; gap: 6px; } .ds-chip { font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 500; height: 24px; padding: 0 10px; border: none; border-radius: 9999px; background: #f3f4f6; color: #374151; cursor: pointer; transition: background-color 150ms cubic-bezier(0, 0, 0.2, 1); } .ds-chip:hover { background: #e5e7eb; } .ds-chip:active { background: #e5e7eb; } .dark .ds-chip { background: #1f2937; color: #d1d5db; } .ds-chip[aria-pressed=true], .dark .ds-chip[aria-pressed=true] { background: var(--ui-info-light); color: var(--ui-info-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--ui-info-ring-subtle); } .ds-chip:focus-visible { outline: 2px solid var(--ui-primary-ring); outline-offset: 2px; }"
+    },
+    {
+      "name": "Badge",
+      "kind": "custom",
+      "refersTo": "badge-info",
+      "description": "A short label for a category or state.",
+      "html": "<span class=\"ds-badge\">New</span>",
+      "css": ".ds-badge { display: inline-flex; font-family: inherit; font-size: 12px; line-height: 16px; font-weight: 500; padding: 4px 12px; border-radius: 6px; background: var(--ui-info-light); color: var(--ui-info-text); box-shadow: inset 0 0 0 1px var(--ui-info-ring-subtle); }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The default outlined container.",
+      "html": "<section class=\"ds-card\"><h3 class=\"ds-card-title\">Team plan</h3><p class=\"ds-card-text\">Renews on 1 March.</p></section>",
+      "css": ".ds-card { font-family: inherit; background: var(--ui-bg-surface); border: 1px solid var(--ui-border); border-radius: 12px; padding: 24px; } .ds-card-title { margin: 0; font-size: 18px; line-height: 28px; font-weight: 600; letter-spacing: -0.025em; color: var(--ui-text); } .ds-card-text { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ui-text-muted); }"
+    },
+    {
+      "name": "Menu",
+      "kind": "nav",
+      "refersTo": "menu",
+      "description": "A floating list with one selected item.",
+      "html": "<div class=\"ds-menu\"><button type=\"button\" class=\"ds-menu-item\" aria-current=\"true\">Newest first</button><button type=\"button\" class=\"ds-menu-item\">Oldest first</button></div>",
+      "css": ".ds-menu { display: flex; flex-direction: column; gap: 2px; width: 192px; padding: 6px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-bg-surface-raised); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); } .ds-menu-item { font-family: inherit; font-size: 14px; line-height: 20px; text-align: left; padding: 6px 10px; border: none; border-radius: 8px; background: transparent; color: var(--ui-text); cursor: pointer; } .ds-menu-item:hover { background: var(--ui-bg-surface-sunken); } .ds-menu-item:active { background: var(--ui-bg-surface-sunken); } .ds-menu-item[aria-current=true] { background: var(--ui-primary-light); color: var(--ui-primary-text); font-weight: 500; } .ds-menu-item:focus-visible { outline: 2px solid var(--ui-focus-ring); outline-offset: -2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Kept Toolbox",
+    "overview": "Every piece is familiar, reliable and in its place. A button looks like a button, a field looks like a field, and each sits comfortably beside the others. The library is picked up across many apps, so its look stays quiet enough to belong in all of them.\n\nCool gray neutrals do most of the work, one blue marks the main action and the current choice, and green, amber and red report status. Surfaces are flat and outlined. Depth is kept for things that float above the page. Touch and pointer get the same components, with larger hidden tap areas on touch screens instead of larger visuals.\n\nComponents rule out decorative gradients and playful or bouncy motion.",
+    "keyCharacteristics": [
+      "Neutral surfaces with a single blue accent",
+      "Flat and outlined at rest, with shadows for floating layers",
+      "Compact controls with 44px tap areas on touch screens",
+      "Short, functional motion",
+      "Light and dark modes driven by the same theme names"
+    ],
+    "rules": [
+      {
+        "name": "The Theme Name Rule",
+        "body": "New work uses theme names, not raw shades. A theme name follows dark mode and an app's rebrand; `blue-600` follows neither. Some existing components still use raw shades, and they are not a pattern to copy.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role Rule",
+        "body": "Choose a background by where it sits, not by its shade. `surface` and `surface-raised` match in light mode and differ in dark.",
+        "section": "colors"
+      },
+      {
+        "name": "The 16px Field Rule",
+        "body": "Text typed into a field is 16px below 768px, at every field size. Smaller text makes iOS Safari zoom the page on focus.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floats Cast Shadow Rule",
+        "body": "If it sits on the page, give it a border. If it floats above the page, give it a shadow. A clickable card may lift on hover, but it rests flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use theme names (`bg-surface`, `text-fg`, `border-line`, `bg-primary`) so dark mode and app rebrands carry through.",
+      "Do keep text at 4.5:1 contrast or better in both modes.",
+      "Do give every control a visible keyboard focus style, normally a 2px outline in `focus-ring`.",
+      "Do give small controls a 44px tap area on touch screens without changing how they look.",
+      "Do keep typed text at 16px below 768px.",
+      "Do keep motion between 100 and 300ms with a smooth ease-out."
+    ],
+    "donts": [
+      "Don't use decorative gradients, including gradient fills, gradient text and glows. The skeleton shimmer and the wheel picker's edge fades are functional and stay.",
+      "Don't use playful or bouncy motion, including bounce and overshoot.",
+      "Don't put a shadow on a resting card to separate it from the page. Use the 1px `line` border.",
+      "Don't copy raw shades such as `blue-600` or `emerald-700` from older components into new work."
+    ]
+  }
+}
