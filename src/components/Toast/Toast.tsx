@@ -133,8 +133,8 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
         role="status"
         id={id.toString()}
         className={buildClassName(
-          // Never wider than the viewport minus a 16px gutter each side.
-          'relative overflow-hidden flex items-start gap-3 rounded-xl px-4 py-3.5 min-w-[min(280px,calc(100vw-2rem))] max-w-[min(28rem,calc(100vw-2rem))] transition-all',
+          // Never wider than the viewport minus a 16px gutter each side; the container sets a phone's width.
+          'relative overflow-hidden flex items-start gap-3 rounded-xl px-4 py-3.5 min-w-[min(280px,calc(100vw-2rem))] max-w-[min(28rem,calc(100vw-2rem))] max-sm:max-w-none transition-all',
           variantStyleMap[variant][type],
           className,
         )}
@@ -149,7 +149,8 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 flex flex-col gap-0.5">
+        {/* A long message scrolls on phones, so a toast never covers the whole screen. */}
+        <div className="flex-1 min-w-0 wrap-break-word flex flex-col gap-0.5 max-sm:max-h-[40dvh] max-sm:overflow-y-auto">
           {title && (
             <div
               className={buildClassName(
