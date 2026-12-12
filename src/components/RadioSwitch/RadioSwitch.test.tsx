@@ -72,14 +72,14 @@ describe('RadioSwitch', () => {
 
     // highlight element (first child)
     const highlight = container.querySelector('div[aria-hidden="true"]')
-    expect(highlight?.className).not.toContain('duration-300')
+    expect(highlight?.className).not.toContain('duration-200')
 
     // Now switch selected → should reposition highlight
     rerender(<RadioSwitch selected="b" onChange={() => {}} items={['a', 'b']} />)
 
     expect(highlight).toHaveStyle(`transform: translate3d(120px, 0px, 0)`)
     // Changing the choice slides; placing it the first time didn't.
-    expect(highlight?.className).toContain('duration-300')
+    expect(highlight?.className).toContain('duration-200')
   })
 
   test('a slide survives the resize observer starting, and a real resize does not slide', () => {
@@ -105,12 +105,12 @@ describe('RadioSwitch', () => {
       mockRect(b, { left: 120 })
       rerender(<RadioSwitch selected="b" onChange={() => {}} items={['a', 'b']} />)
       expect(highlight).toHaveStyle('transform: translate3d(120px, 0px, 0)')
-      expect(highlight).toHaveClass('duration-300')
+      expect(highlight).toHaveClass('duration-200')
 
       mockRect(b, { left: 90 })
       act(() => report())
       expect(highlight).toHaveStyle('transform: translate3d(90px, 0px, 0)')
-      expect(highlight).not.toHaveClass('duration-300')
+      expect(highlight).not.toHaveClass('duration-200')
     } finally {
       globalThis.ResizeObserver = original
     }

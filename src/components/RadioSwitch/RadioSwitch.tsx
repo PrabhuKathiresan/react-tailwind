@@ -211,11 +211,11 @@ export const RadioSwitch = <T extends string = string>({
       <div
         aria-hidden="true"
         className={buildClassName(
-          'absolute left-0 top-0 pointer-events-none will-change-transform',
+          'absolute left-0 top-0 pointer-events-none',
           // One curve and length for the highlight and the labels' colour, so
           // a label turns light as the highlight arrives under it, not before.
           style.animate &&
-            'transition-[transform,width,height] duration-300 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
+            'transition-transform duration-200 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
           THEME_SWITCH_CLASS[theme],
           SIZE_RADIUS_CLASS[size],
           style.ready ? 'opacity-100' : 'opacity-0',
@@ -250,11 +250,11 @@ export const RadioSwitch = <T extends string = string>({
             }}
             className={buildClassName(
               'relative z-10 appearance-none m-0 select-none group flex flex-col items-center justify-center w-full text-center font-semibold',
-              'transition-[color,background-color,transform] duration-300 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
+              'transition-[color,background-color,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
               // The label changes colour as the highlight passes under it: sooner or later, it's
               // briefly unreadable.
               isSelected &&
-                '[transition-delay:50ms,0ms,0ms] [transition-duration:100ms,300ms,300ms]',
+                '[transition-delay:30ms,0ms,0ms] [transition-duration:70ms,200ms,200ms]',
               // A light press, so a tap registers before the highlight lands.
               !disabledState && 'active:scale-[0.97]',
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
