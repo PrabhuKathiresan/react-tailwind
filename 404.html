@@ -2,39 +2,35 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Redirecting...</title>
-    <script>
-      // (function () {
-      //   // 🧩 Your repo base (adjust if you rename the repo)
-      //   const base = "/react-tailwind";
-
-      //   // Capture the current full path
-      //   const { pathname, search, hash } = window.location;
-
-      //   // Skip redirect if already at base or running locally (for dev)
-      //   if (
-      //     pathname === base + "/" ||
-      //     window.location.hostname === "localhost" ||
-      //     window.location.hostname === "127.0.0.1"
-      //   ) {
-      //     return;
-      //   }
-
-      //   // Strip the base prefix if it exists
-      //   const pathWithoutBase = pathname.startsWith(base)
-      //     ? pathname.slice(base.length)
-      //     : pathname;
-
-      //   // Build a redirect that preserves path + query + hash
-      //   const redirectUrl = `${base}/#${pathWithoutBase}${search}${hash}`;
-
-      //   console.log("Redirecting to:", redirectUrl);
-      //   window.location.replace(redirectUrl);
-      // })();
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | React-Tailwind</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        display: grid;
+        min-height: 100dvh;
+        margin: 0;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        place-content: center;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+      }
+      h1 {
+        margin: 0;
+        line-height: 1.2;
+      }
+    </style>
   </head>
-
   <body>
-    <p>Redirecting...</p>
+    <h1>Page not found</h1>
+    <p>
+      There is no page at this address. Go to the
+      <a href="/react-tailwind/">React-Tailwind home page</a> to find every component.
+    </p>
   </body>
 </html>
