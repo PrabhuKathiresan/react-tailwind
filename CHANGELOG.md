@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.8 (2026-12-12)</small>
+
+* Merge pull request #57 from PrabhuKathiresan/fix/design-review-top-four ([9c5fc0aa0fcb0b73191904e6d0ca49a2ded1853e](https://github.com/PrabhuKathiresan/react-tailwind/commit/9c5fc0aa0fcb0b73191904e6d0ca49a2ded1853e)), closes [#57](https://github.com/PrabhuKathiresan/react-tailwind/issues/57)
+* fix(theme): use one primary blue and readable hint text ([66b46902cb9ded6f3e03156fa28fad9454f88a88](https://github.com/PrabhuKathiresan/react-tailwind/commit/66b46902cb9ded6f3e03156fa28fad9454f88a88))
+* fix(VirtualizedDataTable): line up the header and rows on narrow screens ([1f886294e5bfdf1d326f69603cd1670971716b8f](https://github.com/PrabhuKathiresan/react-tailwind/commit/1f886294e5bfdf1d326f69603cd1670971716b8f))
+
 ## <small>1.22.7 (2026-12-12)</small>
 
 * Merge pull request #55 from PrabhuKathiresan/docs/product-and-design-context ([ddcf02428f7346a60b5cff242ed26b758a74bcfd](https://github.com/PrabhuKathiresan/react-tailwind/commit/ddcf02428f7346a60b5cff242ed26b758a74bcfd)), closes [#55](https://github.com/PrabhuKathiresan/react-tailwind/issues/55)
