@@ -19,7 +19,7 @@ describe('SegmentedControl', () => {
   it('highlights the selected option', () => {
     render(<SegmentedControl options={options} value="week" onChange={jest.fn()} />)
     const weekBtn = screen.getByTestId('segmented-option-week')
-    expect(weekBtn).toHaveAttribute('aria-selected', 'true')
+    expect(weekBtn).toHaveAttribute('aria-checked', 'true')
   })
 
   it('calls onChange when clicking an option', () => {
@@ -96,12 +96,12 @@ describe('SegmentedControl', () => {
       )
     }
     render(<Controlled />)
-    const a = screen.getByRole('tab', { name: 'A' })
+    const a = screen.getByRole('radio', { name: 'A' })
     a.focus()
     fireEvent.keyDown(a, { key: 'ArrowRight' })
-    expect(screen.getByRole('tab', { name: 'B' })).toHaveFocus()
+    expect(screen.getByRole('radio', { name: 'B' })).toHaveFocus()
     fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowRight' })
-    expect(screen.getByRole('tab', { name: 'C' })).toHaveFocus()
-    expect(screen.getByRole('tab', { name: 'C' })).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('radio', { name: 'C' })).toHaveFocus()
+    expect(screen.getByRole('radio', { name: 'C' })).toHaveAttribute('aria-checked', 'true')
   })
 })

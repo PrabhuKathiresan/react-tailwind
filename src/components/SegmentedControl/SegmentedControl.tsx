@@ -33,7 +33,7 @@ const SegmentedControlBase = forwardRef<HTMLDivElement, SegmentedControlProps>((
   } = props
 
   // One Tab stop (the chosen option); the arrow keys, Home and End choose another and move
-  // focus to it, as a tab list does. Without moving focus, the next key would start again
+  // focus to it, as a radio group does. Without moving focus, the next key would start again
   // from the option just left.
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([])
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
@@ -57,8 +57,7 @@ const SegmentedControlBase = forwardRef<HTMLDivElement, SegmentedControlProps>((
   return (
     <div
       ref={ref}
-      role="tablist"
-      aria-orientation="horizontal"
+      role="radiogroup"
       className={buildClassName(
         'inline-flex items-center border border-line bg-gray-100/80 dark:bg-gray-800/80',
         SIZE_CONTAINER_CLASS[size],
@@ -80,8 +79,8 @@ const SegmentedControlBase = forwardRef<HTMLDivElement, SegmentedControlProps>((
               optionRefs.current[index] = element
             }}
             type="button"
-            role="tab"
-            aria-selected={isSelected}
+            role="radio"
+            aria-checked={isSelected}
             aria-disabled={isOptionDisabled}
             tabIndex={isSelected && !isOptionDisabled ? 0 : -1}
             disabled={isOptionDisabled}
@@ -131,6 +130,9 @@ SegmentedControlBase.displayName = 'SegmentedControl'
  * Generic over the option values, so `onChange` gets the same union the
  * options use (e.g. `'percent' | 'amount'`) and can be passed a typed state
  * setter directly. forwardRef drops generics, hence the cast.
+ *
+ * @deprecated Use `RadioSwitch`, which does the same job: `options` → `items`, `value` → `selected`,
+ * `fullWidth` → `wrapperClass="w-full"`. Add `theme="secondary"` for a similar quiet highlight.
  */
 export const SegmentedControl = SegmentedControlBase as (<T extends string = string>(
   props: SegmentedControlProps<T> & RefAttributes<HTMLDivElement>,
