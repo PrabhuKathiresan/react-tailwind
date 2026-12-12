@@ -34,8 +34,10 @@ export function CodeBlock({ code, language = 'tsx', className }: CodeBlockProps)
   return (
     <div className={buildClassName('relative rounded-lg', className)}>
       {/* Language label + copy button */}
-      <div className="absolute top-2 right-2 flex items-center gap-2">
-        <span className="text-[11px] font-mono text-gray-400 select-none">{label}</span>
+      <div className="absolute top-2 right-0 flex items-center gap-2 rounded-lg bg-[#1e1e1e] px-2">
+        <span className="hidden sm:inline text-[11px] font-mono text-gray-400 select-none">
+          {label}
+        </span>
         <button
           onClick={handleCopy}
           aria-label="Copy code"
@@ -53,7 +55,7 @@ export function CodeBlock({ code, language = 'tsx', className }: CodeBlockProps)
       <Highlight theme={themes.vsDark} code={code} language={language}>
         {({ style, tokens, getLineProps, getTokenProps }) => (
           <pre
-            className="p-4 pr-20 rounded-lg overflow-auto text-sm font-mono max-h-[450px]"
+            className="p-4 pr-14 sm:pr-20 rounded-lg overflow-auto text-sm font-mono max-h-[450px]"
             style={style}
           >
             {tokens.map((line, i) => (

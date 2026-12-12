@@ -1,374 +1,322 @@
-import { useState } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   BodyText,
   Button,
+  ButtonGroup,
+  Chip,
+  ChipGroup,
   HeadingText,
-  Badge,
-  StatusPill,
+  PinInput,
+  QuantityStepper,
   RadioSwitch,
+  RangeSlider,
   ToastProvider,
   useToast,
-  Card,
-  TextContent,
 } from '@pk-design/react-tailwind'
-import ReactTailwindIcon from '../icons/ReactTailwindIcon'
-import { LogoText } from '../components/LogoText'
 import {
+  BoldIcon,
   CheckIcon,
   CopyIcon,
+  ItalicIcon,
   MoveRightIcon,
-  SparklesIcon,
-  LayersIcon,
-  ShieldCheckIcon,
-  ZapIcon,
-  SmartphoneIcon,
+  UnderlineIcon,
 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { CodeBlock } from '../components/CodeBlock'
+import { InvoicesDemo } from '../components/InvoicesDemo'
+import { navSections } from '../components/navigation'
+import { useAppContext } from '../contexts/app-context'
+import { brandCss, brands, type BrandName } from './brands'
 
-import pkg from '../../../package.json'
+const INSTALL = 'pnpm add @pk-design/react-tailwind'
 
-function LiveDemoWidget() {
-  const { toast } = useToast()
-  const [selectedPlan, setSelectedPlan] = useState('monthly')
+const componentSections = navSections
+  .filter((s) => !['Getting Started', 'Utilities & Hooks'].includes(s.title))
+  .map((s) => ({ ...s, items: s.items.filter((item) => !item.replacedBy) }))
+const componentCount = componentSections.reduce((sum, s) => sum + s.items.length, 0)
 
-  return (
-    <Card className="p-6 max-w-md w-full bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-gray-200/80 dark:border-gray-800 shadow-2xl space-y-6 text-left">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Badge theme="info" size="sm">
-            Live Preview
-          </Badge>
-          <StatusPill theme="success" size="sm">
-            Active
-          </StatusPill>
-        </div>
-        <TextContent size="xs" monospace muted>
-          v{pkg.version}
-        </TextContent>
-      </div>
-
-      <div className="space-y-2">
-        <HeadingText level={3} size="xl" weight="semibold">
-          Interactive Controls
-        </HeadingText>
-        <BodyText size="sm" muted>
-          Try clicking the controls below to trigger live toast notifications.
-        </BodyText>
-      </div>
-
-      <div className="space-y-3">
-        <TextContent size="xs" weight="semibold" muted className="uppercase tracking-wider">
-          Billing Frequency
-        </TextContent>
-        <RadioSwitch
-          items={[
-            { label: 'Monthly', value: 'monthly' },
-            { label: 'Annual (-20%)', value: 'annual' },
-          ]}
-          selected={selectedPlan}
-          onChange={(v) => {
-            setSelectedPlan(v)
-            toast.info(`Switched billing frequency to ${v}.`, { title: 'Preference Saved' })
-          }}
-          size="sm"
-        />
-      </div>
-
-      <div className="pt-2 flex flex-wrap gap-2">
-        <Button
-          theme="primary"
-          size="sm"
-          onClick={() => toast.success('Changes saved successfully!', { title: 'Success' })}
-        >
-          Success Toast
-        </Button>
-        <Button
-          theme="danger"
-          size="sm"
-          onClick={() => toast.error('Payment connection failed!', { title: 'Error Alert' })}
-        >
-          Error Toast
-        </Button>
-        <Button
-          theme="secondary"
-          size="sm"
-          onClick={() => toast.warning('Storage space is at 90%.', { title: 'Warning' })}
-        >
-          Warning
-        </Button>
-      </div>
-    </Card>
-  )
-}
-
-const componentCategories = [
+const facts = [
   {
-    title: 'Forms & Inputs',
-    description: 'Accessible, controlled form controls with validation states.',
-    count: '9 Components',
-    links: [
-      { name: 'Input', path: '/input' },
-      { name: 'Checkbox', path: '/checkbox' },
-      { name: 'Radio', path: '/radio' },
-      { name: 'SelectBox', path: '/select-box' },
-      { name: 'Textarea', path: '/textarea' },
-      { name: 'PasswordInput', path: '/password-input' },
-    ],
+    title: 'Comfortable on a phone',
+    text: 'Small controls get a 44px tap area on touch screens without looking bigger. Text fields stay at 16px, so iOS Safari doesn’t zoom in when someone types.',
   },
   {
-    title: 'Feedback & Overlays',
-    description: 'Non-blocking toasts, modal dialogs, drawers, and banners.',
-    count: '6 Components',
-    links: [
-      { name: 'Toast', path: '/toast' },
-      { name: 'ConfirmSheet', path: '/confirm-sheet' },
-      { name: 'Drawer', path: '/drawer' },
-      { name: 'Alert', path: '/alert' },
-      { name: 'Banner', path: '/banner' },
-    ],
+    title: 'Dark mode included',
+    text: 'Add a dark class and every component follows. The light and dark button in the header switches this page the same way.',
   },
   {
-    title: 'Navigation & Tabs',
-    description: 'Segmented controls, tab panels, and breadcrumb trails.',
-    count: '8 Components',
-    links: [
-      { name: 'Breadcrumb', path: '/breadcrumb' },
-      { name: 'Tabs', path: '/tabs' },
-      { name: 'ButtonGroup', path: '/button-group' },
-      { name: 'RadioSwitch', path: '/radio-switch' },
-      { name: 'Pagination', path: '/pagination' },
-    ],
+    title: 'You ship what you import',
+    text: 'Button adds about 2.5 KB gzipped and DataTable about 9 KB, not counting React, Headless UI and tailwind-merge.',
   },
   {
-    title: 'Data & Virtualization',
-    description: 'High-performance data tables and virtualized 10,000+ row lists.',
-    count: '7 Components',
-    links: [
-      { name: 'DataTable', path: '/data-table' },
-      { name: 'VirtualizedDataTable', path: '/virtualized-data-table' },
-      { name: 'Card', path: '/card' },
-      { name: 'DetailedInformation', path: '/detailed-information' },
-    ],
-  },
-  {
-    title: 'Mobile & Touch',
-    description:
-      'Touch-first mobile header top bars, bottom tab navigation, swipe rows, and pickers.',
-    count: '12 Components',
-    links: [
-      { name: 'MobileHeader', path: '/mobile-header' },
-      { name: 'BottomNavigation', path: '/bottom-navigation' },
-      { name: 'ActionSheet', path: '/action-sheet' },
-      { name: 'FloatingActionButton', path: '/floating-action-button' },
-      { name: 'PinInput', path: '/pin-input' },
-      { name: 'SwipeableTabs', path: '/swipeable-tabs' },
-    ],
+    title: 'Upgrades without surprises',
+    text: 'Props, exports and colour names keep working until a major version. Nearly 800 tests run on every change.',
   },
 ]
 
-export default function HomePage() {
+function InstallCommand() {
   const [copied, setCopied] = useState(false)
 
-  const handleCopy = async () => {
-    await navigator.clipboard.writeText('pnpm add @pk-design/react-tailwind')
+  const copy = async () => {
+    await navigator.clipboard.writeText(INSTALL)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
 
   return (
-    <div className="h-full bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-100 flex flex-col space-y-16 pb-16">
-      {/* 🚀 Hero Section */}
-      <section className="relative flex flex-col items-center justify-center text-center pt-12 pb-16 overflow-hidden border-b border-gray-200/80 dark:border-gray-800/80">
-        {/* Background Ambient Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex justify-center z-0"
+    <Button
+      onClick={copy}
+      theme="secondary"
+      variant="outlined"
+      size="lg"
+      className="max-w-full font-mono text-xs max-sm:px-3"
+      aria-label={`Copy install command: ${INSTALL}`}
+    >
+      <span className="truncate">{INSTALL}</span>
+      {copied ? (
+        <CheckIcon className="size-4 shrink-0 text-success-fg" />
+      ) : (
+        <CopyIcon className="size-4 shrink-0" />
+      )}
+      <span role="status" className="sr-only">
+        {copied && 'Copied'}
+      </span>
+    </Button>
+  )
+}
+
+function Sample({ name, path, children }: { name: string; path: string; children: ReactNode }) {
+  return (
+    <div className="flex min-h-44 min-w-0 flex-col justify-between gap-6 bg-surface p-5 sm:p-6">
+      <div className="flex flex-1 items-center">{children}</div>
+      <Link
+        to={path}
+        className="self-start text-sm font-medium text-primary-fg underline-offset-4 hover:underline"
+      >
+        {name}
+      </Link>
+    </div>
+  )
+}
+
+function Samples() {
+  const { toast } = useToast()
+  const [format, setFormat] = useState<string[]>(['bold'])
+  const [pin, setPin] = useState('')
+  const [quantity, setQuantity] = useState(2)
+  const [price, setPrice] = useState([20, 70])
+  const [sizes, setSizes] = useState(['Medium'])
+
+  const flip = (list: string[], value: string) =>
+    list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
+
+  return (
+    <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <Sample name="ButtonGroup" path="/button-group">
+        <ButtonGroup
+          label="Text style"
+          value={format}
+          onChange={(v: string) => setFormat((f) => flip(f, v))}
         >
-          <div className="w-[800px] h-[800px] bg-gradient-to-tr from-blue-500/15 via-purple-500/10 to-emerald-500/15 blur-[120px] rounded-full -translate-y-1/3 opacity-80" />
-        </div>
-
-        <div className="max-w-6xl px-6 relative z-10 w-full space-y-10">
-          <div className="flex flex-col items-center gap-4">
-            <ReactTailwindIcon className="size-28 drop-shadow-lg" />
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold">
-              <SparklesIcon className="size-3.5" />
-              Tailwind CSS v4 Native Component Library
-            </div>
-          </div>
-
-          <div className="space-y-4 max-w-3xl mx-auto">
-            <HeadingText
-              level={1}
-              size="5xl"
-              weight="extrabold"
-              className="leading-tight tracking-tight"
+          <Button iconOnly value="bold" aria-label="Bold">
+            <BoldIcon className="size-4" />
+          </Button>
+          <Button iconOnly value="italic" aria-label="Italic">
+            <ItalicIcon className="size-4" />
+          </Button>
+          <Button iconOnly value="underline" aria-label="Underline">
+            <UnderlineIcon className="size-4" />
+          </Button>
+        </ButtonGroup>
+      </Sample>
+      <Sample name="PinInput" path="/pin-input">
+        <PinInput length={4} value={pin} onChange={setPin} />
+      </Sample>
+      <Sample name="QuantityStepper" path="/quantity-stepper">
+        <QuantityStepper
+          label="Quantity"
+          value={quantity}
+          onChange={setQuantity}
+          min={1}
+          max={10}
+        />
+      </Sample>
+      <Sample name="RangeSlider" path="/range-slider">
+        <RangeSlider
+          label="Price"
+          containerClass="w-full"
+          min={0}
+          max={100}
+          valueMin={price[0]}
+          valueMax={price[1]}
+          onChange={(min, max) => setPrice([min, max])}
+        />
+      </Sample>
+      <Sample name="Chip" path="/chip">
+        <ChipGroup label="Size" wrap>
+          {['Small', 'Medium', 'Large'].map((size) => (
+            <Chip
+              key={size}
+              selected={sizes.includes(size)}
+              onClick={() => setSizes((s) => flip(s, size))}
             >
-              Build Modern Interfaces Effortlessly with <LogoText />
-            </HeadingText>
-            <BodyText size="xl" muted className="leading-relaxed">
-              A lightweight, accessible, and high-performance React component library designed for
-              speed, flexibility, and seamless Tailwind v4 integration.
-            </BodyText>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="flex justify-center gap-4 flex-wrap items-center pt-2">
-            <Button onClick={handleCopy} theme="secondary" size="lg" className="font-mono text-xs">
-              pnpm add @pk-design/react-tailwind
-              {copied ? (
-                <CheckIcon className="size-4 text-emerald-500" />
-              ) : (
-                <CopyIcon className="size-4" />
-              )}
-            </Button>
-            <Button as={Link} to="/installation" theme="primary" size="lg">
-              Get Started
-              <MoveRightIcon className="size-4" />
-            </Button>
-          </div>
-
-          {/* Live Preview Demo Widget */}
-          <div className="pt-6 flex justify-center">
-            <ToastProvider placement="top-right">
-              <LiveDemoWidget />
-            </ToastProvider>
-          </div>
-        </div>
-      </section>
-
-      {/* 📊 Library Metrics Bar */}
-      <section className="max-w-6xl mx-auto px-6 w-full">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 p-6 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 text-center">
-          <div className="space-y-1">
-            <div className="text-3xl font-extrabold text-blue-600 dark:text-blue-400">50+</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              Production Components
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-3xl font-extrabold text-purple-600 dark:text-purple-400">v4.0</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              Tailwind CSS Native
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">
-              ~10 KB
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              Tree-Shaken ESM Modules
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-3xl font-extrabold text-amber-600 dark:text-amber-400">515+</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-              Monorepo Unit Tests
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 💎 Feature Pillars */}
-      <section className="max-w-6xl mx-auto px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div className="p-6 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-900 space-y-3">
-          <div className="size-10 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-            <ZapIcon className="size-5" />
-          </div>
-          <HeadingText level={3} size="lg" weight="semibold">
-            100% Tree-Shakeable
-          </HeadingText>
-          <BodyText size="sm" muted>
-            Preserved ES modules and subpath exports eliminate up to 97% of unused library code.
-          </BodyText>
-        </div>
-
-        <div className="p-6 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-900 space-y-3">
-          <div className="size-10 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 flex items-center justify-center">
-            <SmartphoneIcon className="size-5" />
-          </div>
-          <HeadingText level={3} size="lg" weight="semibold">
-            Mobile &amp; Touch Native
-          </HeadingText>
-          <BodyText size="sm" muted>
-            12+ touch-optimized mobile components (WheelPicker, BottomNavigation, PinInput,
-            ActionSheet).
-          </BodyText>
-        </div>
-
-        <div className="p-6 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-900 space-y-3">
-          <div className="size-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <LayersIcon className="size-5" />
-          </div>
-          <HeadingText level={3} size="lg" weight="semibold">
-            Tailwind v4 Tokens
-          </HeadingText>
-          <BodyText size="sm" muted>
-            Customize component themes, brand rings, and borders directly from your CSS variables.
-          </BodyText>
-        </div>
-
-        <div className="p-6 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-900 space-y-3">
-          <div className="size-10 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-            <ShieldCheckIcon className="size-5" />
-          </div>
-          <HeadingText level={3} size="lg" weight="semibold">
-            Accessible Primitives
-          </HeadingText>
-          <BodyText size="sm" muted>
-            Full ARIA keyboard navigation, modal focus locks, and screen-reader support out of the
-            box.
-          </BodyText>
-        </div>
-      </section>
-
-      {/* 🧩 Component Categories Grid */}
-      <section className="max-w-6xl mx-auto px-6 space-y-8">
-        <div className="text-center space-y-2">
-          <HeadingText level={2} size="3xl" weight="bold">
-            Explore Component Suite
-          </HeadingText>
-          <BodyText muted>
-            Jump directly into interactive component documentation and live examples.
-          </BodyText>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {componentCategories.map((cat) => (
-            <motion.div
-              key={cat.title}
-              whileHover={{ y: -2 }}
-              className="p-6 rounded-2xl border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-gray-900 space-y-4 shadow-xs"
-            >
-              <div className="flex items-center justify-between border-b border-gray-100 dark:border-gray-800 pb-3">
-                <HeadingText level={3} size="lg" weight="bold">
-                  {cat.title}
-                </HeadingText>
-                <Badge theme="secondary" size="sm">
-                  {cat.count}
-                </Badge>
-              </div>
-
-              <BodyText size="sm" muted>
-                {cat.description}
-              </BodyText>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {cat.links.map((link) => (
-                  <Link
-                    key={link.path}
-                    to={link.path}
-                    className="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-gray-800 text-xs font-semibold text-gray-700 dark:text-gray-200 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-500 transition-colors"
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
+              {size}
+            </Chip>
           ))}
+        </ChipGroup>
+      </Sample>
+      <Sample name="Toast" path="/toast">
+        <Button
+          theme="secondary"
+          onClick={() => toast.success('Your changes are saved.', { title: 'Saved' })}
+        >
+          Save changes
+        </Button>
+      </Sample>
+    </div>
+  )
+}
+
+export default function HomePage() {
+  const { uiMode } = useAppContext()
+  const [brandName, setBrandName] = useState<BrandName>('blue')
+
+  const brandSwitch = (
+    <RadioSwitch<BrandName>
+      label="Brand colour"
+      size="sm"
+      selected={brandName}
+      onChange={setBrandName}
+      items={(Object.keys(brands) as BrandName[]).map((value) => ({
+        value,
+        label: brands[value].label,
+      }))}
+    />
+  )
+
+  return (
+    <div className="bg-surface text-fg" style={brands[brandName][uiMode] as CSSProperties}>
+      <section className="bg-primary-subtle transition-colors duration-300 dark:bg-primary-subtle/40">
+        <div className="mx-auto max-w-7xl px-5 pt-12 pb-12 sm:px-8 lg:pt-16 lg:pb-16">
+          <InvoicesDemo
+            intro={
+              <div className="space-y-6 lg:space-y-8 lg:pb-4">
+                <HeadingText
+                  level={1}
+                  size="5xl"
+                  weight="bold"
+                  className="max-w-[14ch] text-[2.75rem] leading-[1.02] tracking-[-0.035em] text-balance sm:text-6xl sm:leading-none xl:text-[5.25rem] xl:leading-[0.98]"
+                >
+                  One React library for phone and desktop
+                </HeadingText>
+                <BodyText size="lg" className="max-w-[52ch] text-subtle text-pretty">
+                  {componentCount} typed components for React and Tailwind CSS v4, from tap-friendly
+                  lists to full data tables. Light, dark and in your own colours.
+                </BodyText>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button as={Link} to="/installation" theme="primary" size="lg">
+                    Get started
+                    <MoveRightIcon className="size-4" />
+                  </Button>
+                  <InstallCommand />
+                </div>
+              </div>
+            }
+            controls={
+              <div className="space-y-3">
+                <BodyText size="sm" weight="medium" className="text-primary-fg">
+                  Pick a colour, then mark an invoice paid.
+                </BodyText>
+                {brandSwitch}
+              </div>
+            }
+          />
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-7xl space-y-20 px-5 py-16 sm:px-8 lg:space-y-28 lg:py-24">
+        <section className="grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12">
+          <div className="space-y-5">
+            <HeadingText level={2} size="3xl" weight="bold" className="text-balance">
+              Your brand is a few lines of CSS
+            </HeadingText>
+            <BodyText className="max-w-[60ch] text-subtle">
+              Every colour is a CSS variable. Set yours once and the buttons, selected states and
+              focus rings follow, in light and dark.
+            </BodyText>
+            {brandSwitch}
+            <p>
+              <Link
+                to="/colors"
+                className="text-sm font-medium text-primary-fg underline-offset-4 hover:underline"
+              >
+                See all colours and tokens
+              </Link>
+            </p>
+          </div>
+          <CodeBlock code={brandCss(brandName)} language="css" className="min-w-0" />
+        </section>
+
+        <section className="space-y-8">
+          <HeadingText level={2} size="3xl" weight="bold">
+            Try a few
+          </HeadingText>
+          <ToastProvider placement="top-right">
+            <Samples />
+          </ToastProvider>
+        </section>
+
+        <section className="space-y-8">
+          <HeadingText level={2} size="3xl" weight="bold" className="text-balance">
+            The details are already handled
+          </HeadingText>
+          <dl className="grid gap-x-12 border-b border-line sm:grid-cols-2">
+            {facts.map((fact) => (
+              <div key={fact.title} className="space-y-2 border-t border-line py-6">
+                <dt className="text-lg font-semibold">{fact.title}</dt>
+                <dd className="max-w-[60ch] leading-7 text-subtle">{fact.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="space-y-8">
+          <HeadingText level={2} size="3xl" weight="bold">
+            All {componentCount} components
+          </HeadingText>
+          <div className="columns-2 gap-x-8 lg:columns-4">
+            {componentSections.map((section) => (
+              <div key={section.title} className="mb-8 break-inside-avoid">
+                <HeadingText level={3} size="md" weight="semibold" className="mb-2">
+                  {section.title}
+                </HeadingText>
+                <ul>
+                  {section.items.map((item) => (
+                    <li key={item.path}>
+                      <Link
+                        to={item.path}
+                        className="block py-1.5 text-sm text-subtle underline-offset-4 hover:text-primary-fg hover:underline pointer-coarse:py-2.5"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <section className="bg-primary text-white transition-colors duration-300">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-12 gap-y-6 px-5 py-14 sm:px-8 lg:py-20">
+          <h2 className="max-w-[20ch] text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            Put your first component on screen today
+          </h2>
+          <Button as={Link} to="/installation" theme="secondary" size="lg">
+            Read the installation guide
+            <MoveRightIcon className="size-4" />
+          </Button>
         </div>
       </section>
     </div>

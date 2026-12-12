@@ -259,9 +259,7 @@ function ControlCell({
 }) {
   return (
     <div className={buildClassName('space-y-1', wide ? 'col-span-2' : '')}>
-      <label className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">
-        {label}
-      </label>
+      <label className="text-xs font-medium text-muted">{label}</label>
       {children}
     </div>
   )
@@ -321,15 +319,15 @@ export function PropExplorer({
   const code = buildCode(componentName, values, defaults)
 
   return (
-    <div className="rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div className="rounded-xl border border-line overflow-hidden">
       {/* Preview */}
-      <div className="min-h-32 flex items-center justify-center p-8 bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,rgba(0,0,0,0.02)_10px,rgba(0,0,0,0.02)_20px)] dark:bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,rgba(255,255,255,0.02)_10px,rgba(255,255,255,0.02)_20px)] bg-white dark:bg-gray-900">
+      <div className="min-h-32 flex items-center justify-center p-8 bg-surface">
         {render(values, setValue)}
       </div>
 
       {/* Controls */}
       {(propsMeta.length > 0 || customEntries.length > 0) && (
-        <div className="border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 px-4 py-4 space-y-4">
+        <div className="border-t border-line bg-surface-muted px-4 py-4 space-y-4">
           {/* Grid: enums, strings, numbers + custom overrides */}
           {hasGrid && (
             <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-4">

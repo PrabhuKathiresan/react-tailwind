@@ -62,7 +62,7 @@ export default function HooksDocsPage() {
 
         <HeadingText.Title>Custom React Hooks</HeadingText.Title>
 
-        <BodyText className="text-gray-600 dark:text-gray-300 border-l-2 border-[var(--ui-primary)] pl-3 text-base leading-relaxed">
+        <BodyText className="max-w-[75ch] text-subtle text-base leading-relaxed">
           Standalone custom React hooks exported from{' '}
           <code className="text-sm font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
             @pk-design/react-tailwind

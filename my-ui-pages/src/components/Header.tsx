@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { Button, TextContent } from '@pk-design/react-tailwind'
 import ReactTailwindIcon from '../icons/ReactTailwindIcon'
 import { LogoText } from './LogoText'
-import { MenuIcon, MoonStarIcon, SearchIcon } from 'lucide-react'
+import { MenuIcon, MoonStarIcon, SearchIcon, SunIcon } from 'lucide-react'
 import { useAppContext } from '../contexts/app-context'
 import GithubLogo from '../assets/github.svg?react'
 import { useEffect, useState } from 'react'
@@ -10,7 +10,7 @@ import { SearchModal } from './SearchModal'
 import { VersionSwitcher } from './VersionSwitcher'
 
 export default function Header() {
-  const { setExpanded, toggleUiMode } = useAppContext()
+  const { setExpanded, uiMode, toggleUiMode } = useAppContext()
   const [searchOpen, setSearchOpen] = useState(false)
 
   const uiModeBtn = (
@@ -18,10 +18,10 @@ export default function Header() {
       theme="secondary"
       variant="plain"
       iconOnly
-      aria-label="dark-mode-light-mode"
+      aria-label={uiMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       onClick={() => toggleUiMode()}
     >
-      <MoonStarIcon size={20} />
+      {uiMode === 'dark' ? <SunIcon size={20} /> : <MoonStarIcon size={20} />}
     </Button>
   )
 
@@ -37,8 +37,8 @@ export default function Header() {
   }, [])
 
   return (
-    <header className="fixed left-0 right-0 top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
-      <div className="w-full px-4 sm:px-8 lg:px-12 flex items-center justify-between h-15">
+    <header className="fixed left-0 right-0 top-0 z-50 bg-surface border-b border-line">
+      <div className="w-full px-4 sm:px-8 flex items-center justify-between h-15">
         <div className="flex gap-1">
           <ReactTailwindIcon />
           <Link to="/" className="flex items-center space-x-2 font-semibold text-lg tracking-tight">
@@ -47,18 +47,16 @@ export default function Header() {
         </div>
 
         {/* Nav */}
-        <nav className="items-center gap-4 hidden sm:flex shrink-0">
+        <nav className="items-center gap-4 hidden md:flex shrink-0">
           <Button theme="secondary" size="sm" onClick={() => setSearchOpen(true)}>
             <SearchIcon className="size-4" />
-            <TextContent className="text-gray-400">Search [⌘ + K]</TextContent>
+            <TextContent className="text-muted">Search</TextContent>
+            <kbd className="font-sans text-xs text-muted">⌘K</kbd>
           </Button>
-          <Link
-            to="/installation"
-            className="text-sm font-medium hover:text-blue-600 dark:hover:text-blue-400"
-          >
+          <Link to="/installation" className="text-sm font-medium hover:text-primary-fg">
             Docs
           </Link>
-          <div className="w-px h-6 bg-gray-300 dark:bg-gray-700" />
+          <div className="w-px h-6 bg-line" />
           <VersionSwitcher />
           <div className="flex items-center gap-2">
             {uiModeBtn}
@@ -69,14 +67,23 @@ export default function Header() {
               theme="secondary"
               variant="plain"
               iconOnly
-              aria-label="github-logo"
+              aria-label="GitHub"
             >
               <GithubLogo className="fill-gray-800 dark:fill-gray-200 size-5" />
             </Button>
           </div>
         </nav>
 
-        <div className="flex items-center gap-2 block md:hidden">
+        <div className="flex items-center gap-1 md:hidden">
+          <Button
+            theme="secondary"
+            variant="plain"
+            iconOnly
+            aria-label="Search"
+            onClick={() => setSearchOpen(true)}
+          >
+            <SearchIcon size={20} />
+          </Button>
           {uiModeBtn}
           <Button
             variant="plain"
@@ -85,7 +92,7 @@ export default function Header() {
             rounded
             iconOnly
             onClick={() => setExpanded(true)}
-            aria-label="open-menu"
+            aria-label="Open menu"
           >
             <MenuIcon className="size-6" />
           </Button>

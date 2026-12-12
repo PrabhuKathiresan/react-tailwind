@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react'
+import { useState, type CSSProperties, type ReactNode } from 'react'
 import {
   Badge,
   Input,
@@ -6,6 +6,7 @@ import {
   BodyText,
   Breadcrumb,
   HeadingText,
+  RadioSwitch,
   Table,
   TableBody,
   TableCell,
@@ -15,7 +16,9 @@ import {
 } from '@pk-design/react-tailwind'
 import { Link } from 'react-router'
 import { motion } from 'framer-motion'
+import { CheckIcon, CopyIcon } from 'lucide-react'
 import { CodeBlock } from '../components/CodeBlock'
+import { brandCss } from './brands'
 import tokensCss from '../../../src/styles/tokens.css?raw'
 import pkg from '../../../package.json'
 
@@ -90,6 +93,40 @@ const TONE_PARTS: [string, string][] = [
 
 // ─── Pieces ───
 
+/** WCAG contrast ratio of two #rrggbb colours. */
+function contrast(a: string, b: string) {
+  const luminance = (hex: string) =>
+    [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+      const channel = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255
+      return (
+        sum + weight * (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+      )
+    }, 0)
+  const [low, high] = [luminance(a), luminance(b)].sort((x, y) => x - y)
+  return (high + 0.05) / (low + 0.05)
+}
+
+function CopyClass({ name }: { name: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    await navigator.clipboard.writeText(name)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1500)
+  }
+  const Icon = copied ? CheckIcon : CopyIcon
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? `Copied ${name}` : `Copy ${name}`}
+      className="group -mx-1.5 inline-flex cursor-pointer items-center gap-1.5 rounded md:whitespace-nowrap px-1.5 py-0.5 text-left font-mono text-xs font-semibold text-primary-fg hover:bg-primary-subtle focus-visible:outline-2 focus-visible:outline-focus-ring"
+    >
+      {name}
+      <Icon className="size-3 shrink-0 opacity-50 group-hover:opacity-100" />
+    </button>
+  )
+}
+
 function Swatch({ value, kind }: { value: string; kind: Kind }) {
   if (kind === 'text')
     return (
@@ -135,9 +172,17 @@ function ValueCell({
         style={{ backgroundColor: ground, boxShadow: 'inset 0 0 0 1px rgba(127,127,127,.2)' }}
       >
         <Swatch value={value} kind={kind} />
-        <code className="font-mono text-xs" style={{ color: ink }}>
-          {value}
-        </code>
+        {/* Phones show the swatch alone, so both modes fit. */}
+        <span className="hidden whitespace-nowrap sm:block">
+          <code className="block font-mono text-xs" style={{ color: ink }}>
+            {value}
+          </code>
+          {kind === 'text' && (
+            <span className="block text-[11px]" style={{ color: ink }}>
+              {contrast(value, ground).toFixed(1)}:1 on a card
+            </span>
+          )}
+        </span>
       </span>
     </TableCell>
   )
@@ -145,24 +190,23 @@ function ValueCell({
 
 function TokenTable({ rows }: { rows: Row[] }) {
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line">
+    <div className="overflow-x-auto rounded-xl border border-line bg-surface">
       <Table>
         <TableHead>
           <TableHeaderCell className="whitespace-nowrap">Class</TableHeaderCell>
           <TableHeaderCell className="whitespace-nowrap">Light</TableHeaderCell>
           <TableHeaderCell className="whitespace-nowrap">Dark</TableHeaderCell>
-          <TableHeaderCell>Use for</TableHeaderCell>
+          <TableHeaderCell className="hidden md:table-cell">Use for</TableHeaderCell>
         </TableHead>
         <TableBody>
           {rows.map(({ token: t, use, prefix, kind }) => (
             <TableRow key={t.name}>
               <TableCell className="align-top">
-                <code className="block font-mono text-xs font-semibold whitespace-nowrap text-primary-fg">
-                  {prefix}-{t.name}
-                </code>
-                <code className="block font-mono text-[11px] whitespace-nowrap text-muted">
+                <CopyClass name={`${prefix}-${t.name}`} />
+                <code className="block font-mono text-[11px] text-muted md:whitespace-nowrap">
                   {t.variable}
                 </code>
+                <span className="mt-1 block text-sm text-subtle md:hidden">{use}</span>
               </TableCell>
               <ValueCell
                 value={t.light}
@@ -176,7 +220,9 @@ function TokenTable({ rows }: { rows: Row[] }) {
                 ink={DARK['--ui-text-subtle']}
                 kind={kind}
               />
-              <TableCell className="min-w-56 text-sm text-subtle">{use}</TableCell>
+              <TableCell className="hidden min-w-56 text-sm text-subtle md:table-cell">
+                {use}
+              </TableCell>
             </TableRow>
           ))}
         </TableBody>
@@ -221,10 +267,10 @@ function LayeredPreview({ mode }: { mode: 'light' | 'dark' }) {
   return (
     <div
       style={pinned(mode === 'light' ? LIGHT : DARK)}
-      className="space-y-3 rounded-2xl bg-canvas p-4 text-fg ring-1 ring-line"
+      className="space-y-3 rounded-xl bg-canvas p-4 text-fg ring-1 ring-line"
     >
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold tracking-wide text-subtle uppercase">{mode}</span>
+        <span className="text-sm font-semibold capitalize">{mode}</span>
         <span className={label}>bg-canvas</span>
       </div>
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
@@ -272,9 +318,9 @@ function FieldPreview({ mode }: { mode: 'light' | 'dark' }) {
   return (
     <div
       style={pinned(mode === 'light' ? LIGHT : DARK)}
-      className="space-y-3 rounded-2xl bg-surface p-4 text-fg ring-1 ring-line"
+      className="space-y-3 rounded-xl bg-surface p-4 text-fg ring-1 ring-line"
     >
-      <span className="text-xs font-semibold tracking-wide text-subtle uppercase">{mode}</span>
+      <span className="block text-sm font-semibold capitalize">{mode}</span>
       <Input label="Editable" defaultValue="Sharma Traders" size="sm" />
       <Input label="Disabled" defaultValue="20 Nov 2026" disabled size="sm" />
       <Input label="Read-only" defaultValue="INV-0305" readOnly size="sm" />
@@ -286,6 +332,74 @@ function FieldPreview({ mode }: { mode: 'light' | 'dark' }) {
         size="sm"
       />
     </div>
+  )
+}
+
+const sampleClass = 'rounded-md px-2.5 py-1 text-sm font-medium'
+
+/** One tone in use, pinned to one theme. */
+function TonePreview({ tone, mode }: { tone: string; mode: 'light' | 'dark' }) {
+  const values = mode === 'light' ? LIGHT : DARK
+  const value = (part: string) => values[THEME[`${tone}${part}`]]
+  const solid = value('')
+  // The readable one of the two, as the filled Toast does: white is too faint on green and amber.
+  const onSolid = contrast('#ffffff', solid) >= 4.5 ? '#ffffff' : LIGHT['--ui-text']
+  return (
+    <div
+      style={pinned(values)}
+      className="flex flex-wrap items-center gap-3 rounded-xl bg-surface p-4 text-fg ring-1 ring-line"
+    >
+      <span className="w-full text-sm font-semibold capitalize">{mode}</span>
+      <span className={sampleClass} style={{ backgroundColor: solid, color: onSolid }}>
+        Solid
+      </span>
+      <span
+        className={sampleClass}
+        style={{
+          backgroundColor: value('-subtle'),
+          color: value('-fg'),
+          boxShadow: `inset 0 0 0 1px ${value('-ring-subtle') ?? 'transparent'}`,
+        }}
+      >
+        Tinted
+      </span>
+      <span className="text-sm font-medium" style={{ color: value('-fg') }}>
+        Text on a card
+      </span>
+    </div>
+  )
+}
+
+function Tones() {
+  const [tone, setTone] = useState('primary')
+  return (
+    <>
+      <div className="max-w-full overflow-x-auto">
+        <RadioSwitch
+          label="Tone"
+          size="sm"
+          items={TONES.map((value) => ({
+            value,
+            label: value[0].toUpperCase() + value.slice(1),
+          }))}
+          selected={tone}
+          onChange={setTone}
+        />
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <TonePreview tone={tone} mode="light" />
+        <TonePreview tone={tone} mode="dark" />
+      </div>
+      <TokenTable
+        rows={TONE_PARTS.flatMap(([part, use]): Row[] => {
+          const t = token(`${tone}${part}`)
+          if (!t) return []
+          if (part === '-fg') return [{ token: t, use, prefix: 'text', kind: 'text' }]
+          if (part.startsWith('-ring')) return [{ token: t, use, prefix: 'ring', kind: 'border' }]
+          return [{ token: t, use, prefix: 'bg', kind: 'fill' }]
+        })}
+      />
+    </>
   )
 }
 
@@ -305,7 +419,10 @@ export default function ColorsDocsPage() {
               { key: 'colors', text: 'Colors & tokens' },
             ]}
             render={(item) => (
-              <Link to="#" className="text-xs text-muted transition-colors hover:text-primary-fg">
+              <Link
+                to="/installation"
+                className="text-sm text-muted transition-colors hover:text-primary-fg"
+              >
                 {item.text}
               </Link>
             )}
@@ -315,7 +432,7 @@ export default function ColorsDocsPage() {
           </Badge>
         </div>
         <HeadingText.Title>Colors &amp; tokens</HeadingText.Title>
-        <BodyText className="max-w-3xl border-l-2 border-primary pl-3 text-base leading-relaxed text-subtle">
+        <BodyText className="max-w-[75ch] text-subtle text-base leading-relaxed">
           Colours are named by what they’re for, not which shade they are. Each token is a CSS
           variable with a light and a dark value, exposed to Tailwind as a colour, so{' '}
           <code className="font-mono text-sm">bg-surface</code> or{' '}
@@ -341,11 +458,22 @@ export default function ColorsDocsPage() {
         <CodeBlock
           language="tsx"
           code={`// Instead of a shade and a dark partner chosen per file
-<div className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-700 text-gray-500 dark:text-gray-400" />
+<div
+  className="bg-white dark:bg-gray-900
+             border-gray-200 dark:border-gray-700
+             text-gray-500 dark:text-gray-400"
+/>
 
 // name the role, once
 <div className="bg-surface border-line text-muted" />`}
         />
+      </Section>
+
+      <Section
+        title="Use your own brand colour"
+        intro="Put these in your CSS after the library’s stylesheet, with your colours. Every button, selected state and focus ring follows. Check that white text is readable on the main colour in both modes."
+      >
+        <CodeBlock language="css" code={brandCss('violet')} />
       </Section>
 
       <Section
@@ -406,45 +534,12 @@ export default function ColorsDocsPage() {
           <>
             Each status tone comes as a family. A tinted pill or alert is{' '}
             <code className="font-mono text-xs">bg-*-subtle text-*-fg ring-*-ring-subtle</code>; a
-            solid one is <code className="font-mono text-xs">bg-*</code> with white text. Info
-            matches primary unless it is overridden.
+            solid one is <code className="font-mono text-xs">bg-*</code>. Info matches primary
+            unless it is overridden.
           </>
         }
       >
-        <div className="flex flex-wrap gap-2">
-          {TONES.map((tone) => (
-            <span
-              key={tone}
-              className="rounded-md px-2.5 py-1 text-xs font-semibold capitalize"
-              style={{
-                backgroundColor: `var(${THEME[`${tone}-subtle`]})`,
-                color: `var(${THEME[`${tone}-fg`]})`,
-                boxShadow: THEME[`${tone}-ring-subtle`]
-                  ? `inset 0 0 0 1px var(${THEME[`${tone}-ring-subtle`]})`
-                  : undefined,
-              }}
-            >
-              {tone}
-            </span>
-          ))}
-        </div>
-        {TONES.map((tone) => (
-          <div key={tone} className="space-y-2">
-            <HeadingText level={3} size="lg" weight="semibold" className="capitalize">
-              {tone}
-            </HeadingText>
-            <TokenTable
-              rows={TONE_PARTS.flatMap(([part, use]): Row[] => {
-                const t = token(`${tone}${part}`)
-                if (!t) return []
-                if (part === '-fg') return [{ token: t, use, prefix: 'text', kind: 'text' }]
-                if (part.startsWith('-ring'))
-                  return [{ token: t, use, prefix: 'ring', kind: 'border' }]
-                return [{ token: t, use, prefix: 'bg', kind: 'fill' }]
-              })}
-            />
-          </div>
-        ))}
+        <Tones />
         <TokenTable
           rows={described(
             [
@@ -454,26 +549,6 @@ export default function ColorsDocsPage() {
             'ring',
             'border',
           )}
-        />
-      </Section>
-
-      <Section
-        title="Rebranding"
-        intro="Override a variable and every component and class that reads it follows. Set dark values under .dark."
-      >
-        <CodeBlock
-          language="css"
-          code={`:root {
-  --ui-primary: #7c3aed;
-  --ui-primary-hover: #6d28d9;
-  --ui-primary-light: #f5f3ff;   /* bg-primary-subtle */
-  --ui-primary-text: #5b21b6;    /* text-primary-fg */
-  --ui-bg-canvas: #fafaf9;       /* a warmer page */
-}
-.dark {
-  --ui-primary-light: #2e1065;
-  --ui-bg-surface: #18181b;
-}`}
         />
       </Section>
 
@@ -494,7 +569,8 @@ export default function ColorsDocsPage() {
             <code className="font-mono text-xs">text-fg</code>.
           </li>
           <li>
-            Solid tone fills take white text; tints take their{' '}
+            Solid primary, info and danger take white text. Solid success and warning take dark
+            text, because white is too faint on them. Tints take their{' '}
             <code className="font-mono text-xs">-fg</code> colour.
           </li>
           <li>

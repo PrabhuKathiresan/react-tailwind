@@ -191,6 +191,20 @@ describe('<ToastProvider />', () => {
     )
   })
 
+  test('fills the width of a phone screen and caps the height of a long message', () => {
+    renderWithProvider(<TriggerToast />, 'bottom-right')
+    fireEvent.click(screen.getByText('Trigger'))
+
+    expect(screen.getByTestId('toast-container')).toHaveClass(
+      'max-sm:inset-x-4',
+      'max-sm:translate-x-0',
+      'max-sm:items-stretch',
+    )
+    const toast = screen.getByRole('status')
+    expect(toast).toHaveClass('max-sm:max-w-none')
+    expect(toast.querySelector('.max-sm\\:max-h-\\[40dvh\\]')).toHaveClass('max-sm:overflow-y-auto')
+  })
+
   describe('responsive placement and offset', () => {
     afterEach(() => mockViewport.restore())
 

@@ -189,6 +189,8 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({
         className={buildClassName(
           'fixed z-[9999] flex flex-col gap-3 pointer-events-none',
           placementClass[placement],
+          // Phones: as wide as the screen allows, whichever corner it is placed in.
+          'max-sm:inset-x-4 max-sm:translate-x-0 max-sm:items-stretch',
           className,
         )}
         style={edgeOffset ? (isTop ? { top: edgeOffset } : { bottom: edgeOffset }) : undefined}

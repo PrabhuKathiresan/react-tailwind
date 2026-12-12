@@ -1,496 +1,313 @@
-import { useState } from 'react'
-import {
-  Breadcrumb,
-  HeadingText,
-  BodyText,
-  RadioSwitch,
-  Badge,
-  Tabs,
-} from '@pk-design/react-tailwind'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { CodeBlock } from '../components/CodeBlock'
+import { Alert, BodyText, Breadcrumb, HeadingText, RadioSwitch } from '@pk-design/react-tailwind'
 import { motion } from 'framer-motion'
+import { CodeBlock } from '../components/CodeBlock'
 
 type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun'
+type Framework = 'vite' | 'next' | 'react-router'
 
-const installCommands: Record<PackageManager, string> = {
-  pnpm: 'pnpm add @pk-design/react-tailwind @headlessui/react tailwind-merge',
-  npm: 'npm install @pk-design/react-tailwind @headlessui/react tailwind-merge',
-  yarn: 'yarn add @pk-design/react-tailwind @headlessui/react tailwind-merge',
-  bun: 'bun add @pk-design/react-tailwind @headlessui/react tailwind-merge',
+const add: Record<PackageManager, string> = {
+  pnpm: 'pnpm add',
+  npm: 'npm install',
+  yarn: 'yarn add',
+  bun: 'bun add',
 }
 
-const optionalInstallCommands: Record<PackageManager, string> = {
-  pnpm: 'pnpm add react-window @types/react-window',
-  npm: 'npm install react-window @types/react-window',
-  yarn: 'yarn add react-window @types/react-window',
-  bun: 'bun add react-window @types/react-window',
+const toastImport = "import { ToastProvider } from '@pk-design/react-tailwind'"
+
+const frameworks: Record<
+  Framework,
+  { label: string; css: string; page: string; providers: { file: string; code: string }[] }
+> = {
+  vite: {
+    label: 'Vite',
+    css: 'src/index.css',
+    page: 'src/App.tsx',
+    providers: [
+      {
+        file: 'src/main.tsx',
+        code: `import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+${toastImport}
+import App from './App'
+import './index.css'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <ToastProvider>
+      <App />
+    </ToastProvider>
+  </StrictMode>,
+)`,
+      },
+    ],
+  },
+  next: {
+    label: 'Next.js',
+    css: 'app/globals.css',
+    page: 'app/page.tsx',
+    providers: [
+      {
+        file: 'app/providers.tsx',
+        code: `'use client'
+
+import type { ReactNode } from 'react'
+${toastImport}
+
+export function Providers({ children }: { children: ReactNode }) {
+  return <ToastProvider>{children}</ToastProvider>
+}`,
+      },
+      {
+        file: 'app/layout.tsx',
+        code: `import type { ReactNode } from 'react'
+import { Providers } from './providers'
+import './globals.css'
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  )
+}`,
+      },
+    ],
+  },
+  'react-router': {
+    label: 'React Router',
+    css: 'app/app.css',
+    page: 'app/routes/home.tsx',
+    providers: [
+      {
+        file: 'app/root.tsx',
+        code: `import { Outlet } from 'react-router'
+${toastImport}
+import './app.css'
+
+export default function App() {
+  return (
+    <ToastProvider>
+      <Outlet />
+    </ToastProvider>
+  )
+}`,
+      },
+    ],
+  },
+}
+
+const css = `@import 'tailwindcss';
+@import '@pk-design/react-tailwind/react-tailwind.css';
+
+/* Let Tailwind find the classes the components use. */
+@source '../node_modules/@pk-design/react-tailwind/dist';
+
+/* Switch to dark mode with a "dark" class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));`
+
+const page = `import { Button, Card } from '@pk-design/react-tailwind'
+
+export default function Page() {
+  return (
+    <Card className="max-w-sm">
+      <Button onClick={() => alert('It works')}>Click me</Button>
+    </Card>
+  )
+}`
+
+const Code = ({ children }: { children: ReactNode }) => (
+  <code className="rounded bg-surface-sunken px-1.5 py-0.5 font-mono text-[0.85em] text-fg">
+    {children}
+  </code>
+)
+
+function File({ name, code, language }: { name: string; code: string; language?: string }) {
+  return (
+    <figure className="space-y-2">
+      <figcaption className="font-mono text-xs text-muted">{name}</figcaption>
+      <CodeBlock code={code} language={language} />
+    </figure>
+  )
+}
+
+function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+  return (
+    <li className="relative grid gap-4 pb-12 last:pb-0 sm:pl-14">
+      {/* The line joins this step to the next one. */}
+      {n < 4 && (
+        <span
+          aria-hidden="true"
+          className="absolute top-10 bottom-2 left-4 hidden w-px bg-line sm:block"
+        />
+      )}
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-sm font-semibold text-primary-fg sm:absolute sm:top-0 sm:left-0"
+        >
+          {n}
+        </span>
+        <HeadingText level={2} size="xl" weight="semibold" className="sm:leading-8">
+          {title}
+        </HeadingText>
+      </div>
+      {children}
+    </li>
+  )
 }
 
 export default function InstallationPage() {
   const [pkgManager, setPkgManager] = useState<PackageManager>('pnpm')
+  const [frameworkName, setFrameworkName] = useState<Framework>('vite')
+  const framework = frameworks[frameworkName]
+  const command = add[pkgManager]
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="space-y-12 px-2 md:px-4 lg:px-8 py-4 max-w-5xl"
+      className="max-w-4xl space-y-10 px-2 py-4 md:px-4 lg:px-8"
     >
-      {/* Header */}
-      <header className="space-y-3 border-b border-gray-200 dark:border-gray-800 pb-6">
+      <header className="space-y-4">
         <Breadcrumb
           items={[
             { key: 'docs', text: 'Docs' },
-            { key: 'getting-started', text: 'Getting Started' },
             { key: 'installation', text: 'Installation' },
           ]}
           render={(item) => (
             <Link
-              to={item.key === 'docs' ? '/installation' : '#'}
-              className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              to="/installation"
+              className="text-sm text-muted transition-colors hover:text-primary-fg"
             >
               {item.text}
             </Link>
           )}
         />
-        <div className="flex items-center gap-3">
-          <HeadingText.Title>Installation &amp; Setup</HeadingText.Title>
-          <Badge theme="info" size="sm">
-            Tailwind v4 ready
-          </Badge>
-        </div>
-        <BodyText size="lg" muted className="max-w-3xl">
-          Complete guide for integrating{' '}
-          <code className="text-sm font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
-            @pk-design/react-tailwind
-          </code>{' '}
-          into your React project. Built for speed, accessibility, and effortless Tailwind CSS v4
-          customization.
+        <HeadingText.Title>Installation</HeadingText.Title>
+        <BodyText size="lg" className="max-w-[65ch] text-subtle">
+          You need a project with React 18 or later and{' '}
+          <a
+            href="https://tailwindcss.com/docs/installation"
+            className="font-medium text-primary-fg underline underline-offset-4"
+          >
+            Tailwind CSS v4
+          </a>{' '}
+          already working. TypeScript types are included.
         </BodyText>
       </header>
 
-      {/* Prerequisites */}
-      <section className="bg-gray-50 dark:bg-gray-900/60 border border-gray-200/80 dark:border-gray-800 rounded-2xl p-6 space-y-4">
-        <HeadingText level={3} size="xl" weight="semibold">
-          Prerequisites
+      <div className="flex flex-wrap gap-x-10 gap-y-5 rounded-xl border border-line bg-surface p-5">
+        <div className="space-y-2">
+          <p id="framework" className="text-sm font-medium">
+            Your framework
+          </p>
+          <RadioSwitch<Framework>
+            aria-labelledby="framework"
+            size="sm"
+            items={(Object.keys(frameworks) as Framework[]).map((value) => ({
+              value,
+              label: frameworks[value].label,
+            }))}
+            selected={frameworkName}
+            onChange={setFrameworkName}
+          />
+        </div>
+        <div className="space-y-2">
+          <p id="package-manager" className="text-sm font-medium">
+            Package manager
+          </p>
+          <RadioSwitch<PackageManager>
+            aria-labelledby="package-manager"
+            size="sm"
+            items={Object.keys(add) as PackageManager[]}
+            selected={pkgManager}
+            onChange={setPkgManager}
+          />
+        </div>
+      </div>
+
+      <ol>
+        <Step n={1} title="Install the packages">
+          <CodeBlock
+            code={`${command} @pk-design/react-tailwind @headlessui/react tailwind-merge`}
+            language="bash"
+          />
+          <BodyText size="sm" className="text-subtle">
+            Using{' '}
+            <Link
+              to="/virtualized-data-table"
+              className="font-medium text-primary-fg underline underline-offset-4"
+            >
+              VirtualizedDataTable
+            </Link>
+            ? Add <Code>react-window@1</Code>, and <Code>@types/react-window@1</Code> for
+            TypeScript. Nothing else needs it.
+          </BodyText>
+        </Step>
+
+        <Step n={2} title="Set up the styles">
+          <File name={framework.css} code={css} language="css" />
+          <BodyText size="sm" className="max-w-[70ch] text-subtle">
+            The <Code>@source</Code> path starts from this CSS file, so adjust it if yours is in a
+            deeper folder. If components show up without styles, check this line first.
+          </BodyText>
+        </Step>
+
+        <Step n={3} title="Use a component">
+          <File
+            name={framework.page}
+            code={frameworkName === 'next' ? `'use client'\n\n${page}` : page}
+          />
+          {frameworkName === 'next' && (
+            <Alert type="info" title="Import components from client files">
+              Next.js treats files as server components unless they start with{' '}
+              <Code>&apos;use client&apos;</Code>, and these components need the browser.
+            </Alert>
+          )}
+        </Step>
+
+        <Step n={4} title="Add toasts, if you want them">
+          <BodyText className="max-w-[70ch] text-subtle">
+            Toast messages need one provider around your app. Then call <Code>useToast()</Code>{' '}
+            anywhere inside it.
+          </BodyText>
+          {framework.providers.map((provider) => (
+            <File key={provider.file} name={provider.file} code={provider.code} />
+          ))}
+        </Step>
+      </ol>
+
+      <section className="space-y-4 border-t border-line pt-10">
+        <HeadingText level={2} size="xl" weight="semibold">
+          Keep your bundle small
         </HeadingText>
-        <BodyText muted>
-          Make sure your development environment meets the following requirements:
+        <BodyText className="max-w-[70ch] text-subtle">
+          Vite, Next.js and Webpack 5 leave out components you don’t import. Button adds about 2.5
+          KB gzipped. If your setup doesn’t do this, import each component by its own path:
         </BodyText>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-          <div className="bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 p-4 rounded-xl space-y-1">
-            <div className="font-semibold text-sm text-gray-900 dark:text-gray-100 flex items-center gap-2">
-              <span className="text-blue-500">⚡</span> Tailwind CSS v4+
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
-              Required for CSS utility compilation and{' '}
-              <code className="text-[11px] bg-gray-100 dark:bg-gray-900 px-1 py-0.5 rounded">
-                @source
-              </code>{' '}
-              scanning.
-            </div>
-          </div>
-
-          <div className="bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 p-4 rounded-xl space-y-1">
-            <div className="font-semibold text-sm text-gray-900 dark:text-gray-100 flex items-center gap-2">
-              <span className="text-emerald-500">⚛️</span> React 18+ / 19
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
-              Compatible with React 18 &amp; React 19 concurrent features.
-            </div>
-          </div>
-
-          <div className="bg-white dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700 p-4 rounded-xl space-y-1">
-            <div className="font-semibold text-sm text-gray-900 dark:text-gray-100 flex items-center gap-2">
-              <span className="text-purple-500">📘</span> TypeScript (Optional)
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
-              Shipped with built-in TypeScript declarations and strict props interfaces.
-            </div>
-          </div>
-        </div>
+        <CodeBlock code={`import { Button } from '@pk-design/react-tailwind/components/Button'`} />
       </section>
 
-      {/* Step-by-Step Onboarding */}
-      <section className="space-y-8">
-        <HeadingText level={2} size="2xl" weight="bold">
-          Step-by-Step Onboarding
-        </HeadingText>
-
-        {/* Step 1 */}
-        <div className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-4 bg-white dark:bg-gray-900 shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="size-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
-              1
-            </div>
-            <HeadingText level={3} size="lg" weight="semibold">
-              Install Packages
-            </HeadingText>
-          </div>
-
-          <BodyText muted>
-            Choose your preferred package manager to install the component library and required peer
-            dependencies:
-          </BodyText>
-
-          {/* Package Manager Selector */}
-          <div className="pt-1">
-            <RadioSwitch
-              items={[
-                { label: 'pnpm', value: 'pnpm' },
-                { label: 'npm', value: 'npm' },
-                { label: 'yarn', value: 'yarn' },
-                { label: 'bun', value: 'bun' },
-              ]}
-              selected={pkgManager}
-              onChange={(v) => setPkgManager(v as PackageManager)}
-              size="sm"
-            />
-          </div>
-
-          <CodeBlock code={installCommands[pkgManager]} language="bash" />
-
-          {/* Optional react-window callout inside Step 1 */}
-          <div className="mt-4 p-4 border border-purple-200 dark:border-purple-900/60 bg-purple-50/50 dark:bg-purple-950/20 rounded-xl space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="font-semibold text-xs text-purple-900 dark:text-purple-200 flex items-center gap-1.5">
-                <span>📦</span> Optional Dependency:{' '}
-                <code className="font-mono bg-purple-100 dark:bg-purple-900/60 px-1 py-0.5 rounded">
-                  react-window
-                </code>
-              </div>
-              <Badge theme="secondary" size="sm">
-                Only for VirtualizedDataTable
-              </Badge>
-            </div>
-            <p className="text-xs text-purple-800 dark:text-purple-300">
-              If you plan to use{' '}
-              <Link
-                to="/virtualized-data-table"
-                className="underline font-semibold hover:text-purple-900 dark:hover:text-purple-100"
-              >
-                VirtualizedDataTable
-              </Link>{' '}
-              to render massive 10,000+ row datasets, install{' '}
-              <code className="font-mono bg-purple-100 dark:bg-purple-900/60 px-1 py-0.5 rounded">
-                react-window
-              </code>{' '}
-              as well:
-            </p>
-            <CodeBlock code={optionalInstallCommands[pkgManager]} language="bash" />
-          </div>
-        </div>
-
-        {/* Step 2 */}
-        <div className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-4 bg-white dark:bg-gray-900 shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="size-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
-              2
-            </div>
-            <HeadingText level={3} size="lg" weight="semibold">
-              Configure Tailwind CSS v4 Entry
-            </HeadingText>
-          </div>
-
-          <BodyText muted>
-            Add the component library stylesheet and configure the Tailwind v4{' '}
-            <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
-              @source
-            </code>{' '}
-            directive inside your global CSS file (e.g.{' '}
-            <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
-              src/index.css
-            </code>{' '}
-            or{' '}
-            <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
-              src/globals.css
-            </code>
-            ):
-          </BodyText>
-
-          <CodeBlock
-            code={`@import "tailwindcss";
-@import "@pk-design/react-tailwind/react-tailwind.css";
-@source "./node_modules/@pk-design/react-tailwind/dist";`}
-            language="css"
-          />
-
-          <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/60 p-4 rounded-xl text-xs text-amber-900 dark:text-amber-200 space-y-1">
-            <div className="font-semibold flex items-center gap-1.5">
-              <span>💡</span> Why is @source required?
-            </div>
-            <div>
-              Components are shipped as pre-compiled React JSX containing Tailwind utility class
-              strings. The{' '}
-              <code className="font-mono bg-amber-100 dark:bg-amber-900/60 px-1 rounded">
-                @source
-              </code>{' '}
-              directive instructs your project's Tailwind compiler to scan the package files so all
-              component utility classes are compiled cleanly into your app bundle.
-            </div>
-          </div>
-        </div>
-
-        {/* Step 3 */}
-        <div className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-4 bg-white dark:bg-gray-900 shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="size-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
-              3
-            </div>
-            <HeadingText level={3} size="lg" weight="semibold">
-              Wrap App with ToastProvider
-            </HeadingText>
-          </div>
-
-          <BodyText muted>
-            Wrap your application root inside{' '}
-            <code className="text-xs font-mono bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded">
-              &lt;ToastProvider&gt;
-            </code>{' '}
-            to enable global imperative toast notifications:
-          </BodyText>
-
-          <CodeBlock
-            code={`// src/main.tsx or src/App.tsx
-import React from "react"
-import ReactDOM from "react-dom/client"
-import { ToastProvider } from "@pk-design/react-tailwind"
-import App from "./App"
-import "./index.css"
-
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <ToastProvider placement="top-right" maxToasts={5}>
-      <App />
-    </ToastProvider>
-  </React.StrictMode>
-)`}
-            language="tsx"
-          />
-        </div>
-
-        {/* Step 4 */}
-        <div className="border border-gray-200 dark:border-gray-800 rounded-2xl p-6 space-y-4 bg-white dark:bg-gray-900 shadow-xs">
-          <div className="flex items-center gap-3">
-            <div className="size-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow-xs">
-              4
-            </div>
-            <HeadingText level={3} size="lg" weight="semibold">
-              Import &amp; Use Components
-            </HeadingText>
-          </div>
-
-          <BodyText muted>
-            You're all set! You can now import any component directly into your React views:
-          </BodyText>
-
-          <CodeBlock
-            code={`import { Button, HeadingText, BodyText, useToast } from "@pk-design/react-tailwind"
-
-export default function Dashboard() {
-  const { toast } = useToast()
-
-  return (
-    <div className="p-8 space-y-4">
-      <HeadingText level={1} size="3xl">Welcome Back</HeadingText>
-      <BodyText muted>Your workspace is updated and ready.</BodyText>
-      
-      <Button
-        theme="primary"
-        onClick={() => toast.success("Project exported successfully!")}
-      >
-        Export Project
-      </Button>
-    </div>
-  )
-}`}
-            language="tsx"
-          />
-
-          {/* Tree-Shaking Callout inside Step 4 */}
-          <div className="mt-4 p-4 border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl space-y-2">
-            <div className="flex items-center justify-between">
-              <div className="font-semibold text-xs text-emerald-900 dark:text-emerald-200 flex items-center gap-1.5">
-                <span>⚡</span> Tree-Shaking &amp; Subpath Imports
-              </div>
-              <Badge theme="success" size="sm">
-                ~10 KB per Component
-              </Badge>
-            </div>
-            <p className="text-xs text-emerald-800 dark:text-emerald-300">
-              Modern bundlers (Vite, Webpack 5, Next.js) automatically tree-shake unimported
-              components thanks to our package's{' '}
-              <code className="font-mono bg-emerald-100 dark:bg-emerald-900/60 px-1 py-0.5 rounded">
-                sideEffects: ["**/*.css"]
-              </code>{' '}
-              declaration. For guaranteed minimum bundle footprint, you can also use direct
-              component subpath imports:
-            </p>
-            <CodeBlock
-              code={`// Option A: Named Root Import (Tree-Shaken in Vite / Next.js / Webpack 5)
-import { Button, Input } from "@pk-design/react-tailwind"
-
-// Option B: Direct Subpath Import (Guaranteed ~10KB footprint on any setup)
-import { Button } from "@pk-design/react-tailwind/components/Button"
-import { Input } from "@pk-design/react-tailwind/components/Input"`}
-              language="tsx"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Framework Guides */}
-      <section className="space-y-4">
-        <HeadingText level={2} size="2xl" weight="bold">
-          Framework Setup Guides
-        </HeadingText>
-        <BodyText muted>Click your framework tab to view recommended setup instructions:</BodyText>
-
-        <Tabs
-          tabs={[
-            {
-              id: 'vite',
-              label: 'Vite React',
-              content: (
-                <div className="p-4 space-y-3 bg-gray-50 dark:bg-gray-900/60 rounded-2xl border border-gray-200/80 dark:border-gray-800">
-                  <BodyText size="sm" weight="semibold">
-                    Vite setup steps:
-                  </BodyText>
-                  <ol className="list-decimal pl-5 text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <li>
-                      Install <code className="font-mono text-xs">@tailwindcss/vite</code> plugin in{' '}
-                      <code className="font-mono text-xs">vite.config.ts</code>.
-                    </li>
-                    <li>
-                      Add <code className="font-mono text-xs">@import "tailwindcss";</code> and{' '}
-                      <code className="font-mono text-xs">@source</code> in{' '}
-                      <code className="font-mono text-xs">src/index.css</code>.
-                    </li>
-                    <li>
-                      Wrap <code className="font-mono text-xs">App</code> inside{' '}
-                      <code className="font-mono text-xs">&lt;ToastProvider&gt;</code> in{' '}
-                      <code className="font-mono text-xs">src/main.tsx</code>.
-                    </li>
-                  </ol>
-                </div>
-              ),
-            },
-            {
-              id: 'nextjs',
-              label: 'Next.js (App Router)',
-              content: (
-                <div className="p-4 space-y-3 bg-gray-50 dark:bg-gray-900/60 rounded-2xl border border-gray-200/80 dark:border-gray-800">
-                  <BodyText size="sm" weight="semibold">
-                    Next.js App Router setup steps:
-                  </BodyText>
-                  <ol className="list-decimal pl-5 text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <li>
-                      Add <code className="font-mono text-xs">@import "tailwindcss";</code> and{' '}
-                      <code className="font-mono text-xs">@source</code> in{' '}
-                      <code className="font-mono text-xs">app/globals.css</code>.
-                    </li>
-                    <li>
-                      Create client wrapper component{' '}
-                      <code className="font-mono text-xs">components/Providers.tsx</code> with{' '}
-                      <code className="font-mono text-xs">"use client"</code> and{' '}
-                      <code className="font-mono text-xs">&lt;ToastProvider&gt;</code>.
-                    </li>
-                    <li>
-                      Wrap <code className="font-mono text-xs">children</code> in{' '}
-                      <code className="font-mono text-xs">app/layout.tsx</code> with{' '}
-                      <code className="font-mono text-xs">&lt;Providers&gt;</code>.
-                    </li>
-                  </ol>
-                </div>
-              ),
-            },
-            {
-              id: 'remix',
-              label: 'Remix / React Router v7',
-              content: (
-                <div className="p-4 space-y-3 bg-gray-50 dark:bg-gray-900/60 rounded-2xl border border-gray-200/80 dark:border-gray-800">
-                  <BodyText size="sm" weight="semibold">
-                    React Router v7 setup steps:
-                  </BodyText>
-                  <ol className="list-decimal pl-5 text-sm text-gray-600 dark:text-gray-300 space-y-1">
-                    <li>
-                      Add imports to <code className="font-mono text-xs">app/app.css</code>.
-                    </li>
-                    <li>
-                      Wrap <code className="font-mono text-xs">&lt;Outlet /&gt;</code> inside{' '}
-                      <code className="font-mono text-xs">&lt;ToastProvider&gt;</code> in{' '}
-                      <code className="font-mono text-xs">app/root.tsx</code>.
-                    </li>
-                  </ol>
-                </div>
-              ),
-            },
-          ]}
-        />
-      </section>
-
-      {/* Theming & Tokens Reference */}
-      <section className="space-y-2">
-        <HeadingText level={2} size="2xl" weight="bold">
-          Colors &amp; tokens
-        </HeadingText>
-        <BodyText muted>
-          Every colour is a CSS variable with a light and a dark value, and a Tailwind class (
-          <code className="font-mono text-xs">bg-surface</code>,{' '}
-          <code className="font-mono text-xs">text-muted</code>,{' '}
-          <code className="font-mono text-xs">border-line</code>…) that follows dark mode by itself.
-          Override the variables to rebrand. The full list, with what each is for, is on{' '}
-          <Link to="/colors" className="font-medium text-primary-fg hover:underline">
-            Colors &amp; tokens
+      <nav aria-label="Next steps" className="grid gap-4 pb-8 sm:grid-cols-2">
+        {[
+          { to: '/colors', title: 'Make it your brand', text: 'Colours, dark mode and tokens' },
+          { to: '/button', title: 'Browse the components', text: 'Live examples and every prop' },
+        ].map((next) => (
+          <Link
+            key={next.to}
+            to={next.to}
+            className="rounded-xl border border-line bg-surface p-5 transition-colors hover:bg-primary-subtle"
+          >
+            <span className="block font-semibold text-primary-fg">{next.title}</span>
+            <span className="text-sm text-subtle">{next.text}</span>
           </Link>
-          .
-        </BodyText>
-      </section>
-
-      {/* Dependency Insights */}
-      <section className="space-y-4 border-t border-gray-200 dark:border-gray-800 pt-8 pb-4">
-        <HeadingText level={2} size="xl" weight="bold">
-          Dependency Insights
-        </HeadingText>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="border border-gray-200/80 dark:border-gray-800 p-4 rounded-xl space-y-1">
-            <div className="font-mono text-xs font-semibold text-gray-900 dark:text-gray-100">
-              @headlessui/react
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
-              Provides ARIA-compliant unstyled primitive engines for Dialog, Menu, Transition, and
-              Listbox.
-            </div>
-          </div>
-
-          <div className="border border-gray-200/80 dark:border-gray-800 p-4 rounded-xl space-y-1">
-            <div className="font-mono text-xs font-semibold text-gray-900 dark:text-gray-100">
-              tailwind-merge
-            </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">
-              Intelligently resolves and merges conflicting Tailwind class overrides in{' '}
-              <code className="font-mono text-[11px]">buildClassName</code>.
-            </div>
-          </div>
-
-          <div className="border border-purple-200/80 dark:border-purple-900/60 bg-purple-50/40 dark:bg-purple-950/20 p-4 rounded-xl space-y-1">
-            <div className="font-mono text-xs font-semibold text-purple-900 dark:text-purple-200 flex items-center justify-between">
-              <span>react-window</span>
-              <Badge theme="secondary" size="sm">
-                Optional
-              </Badge>
-            </div>
-            <div className="text-xs text-purple-800 dark:text-purple-300">
-              Only required if using{' '}
-              <Link to="/virtualized-data-table" className="underline font-medium">
-                VirtualizedDataTable
-              </Link>{' '}
-              for 10,000+ row datasets.
-            </div>
-          </div>
-        </div>
-      </section>
+        ))}
+      </nav>
     </motion.div>
   )
 }

@@ -15,7 +15,6 @@ import { navSections, pageRoutes, replacementFor } from './navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Code2,
-  Hash,
   ChevronLeft,
   ChevronRight,
   Copy,
@@ -63,7 +62,7 @@ function ExampleBlock({ example }: { example: ExampleSection }) {
 
   if (!hasCode) {
     return (
-      <div className="rounded-xl border border-gray-200 dark:border-gray-700/80 overflow-hidden p-6 bg-white dark:bg-gray-900/30 min-h-24 shadow-xs">
+      <div className="rounded-xl border border-line overflow-hidden p-6 bg-surface min-h-24">
         {typeof example.render === 'function'
           ? (example.render as () => ReactNode)()
           : example.render}
@@ -72,28 +71,28 @@ function ExampleBlock({ example }: { example: ExampleSection }) {
   }
 
   return (
-    <div className="rounded-xl border border-gray-200 dark:border-gray-700/80 overflow-hidden shadow-xs bg-white dark:bg-gray-900/30">
+    <div className="rounded-xl border border-line overflow-hidden bg-surface">
       {/* Live Preview Container */}
-      <div className="p-6 bg-white dark:bg-gray-900/30 min-h-24 overflow-x-auto">
+      <div className="p-6 bg-surface min-h-24 overflow-x-auto">
         {typeof example.render === 'function'
           ? (example.render as () => ReactNode)()
           : example.render}
       </div>
 
       {/* Code Toolbar */}
-      <div className="bg-gray-50/80 dark:bg-gray-800/40 border-t border-gray-200 dark:border-gray-700/80 px-4 py-2 flex items-center justify-between text-xs font-medium">
+      <div className="bg-surface-muted border-t border-line px-4 py-2 flex items-center justify-between text-xs font-medium">
         <button
           onClick={() => setShowCode(!showCode)}
-          className="inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer font-semibold"
+          className="inline-flex items-center gap-1.5 text-subtle hover:text-primary-fg transition-colors cursor-pointer font-semibold"
         >
-          <Code2 className="size-3.5 text-blue-600 dark:text-blue-400" />
+          <Code2 className="size-3.5 text-primary-fg" />
           <span>{showCode ? 'Hide Code' : 'View Code'}</span>
           {showCode ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
         </button>
 
         <button
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 rounded-md shadow-2xs transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-subtle bg-surface hover:bg-surface-sunken border border-line rounded-md transition-all cursor-pointer"
           title="Copy TSX Code"
         >
           {copied ? (
@@ -103,7 +102,7 @@ function ExampleBlock({ example }: { example: ExampleSection }) {
             </>
           ) : (
             <>
-              <Copy className="size-3 text-gray-400" />
+              <Copy className="size-3 text-muted" />
               <span>Copy Code</span>
             </>
           )}
@@ -116,7 +115,7 @@ function ExampleBlock({ example }: { example: ExampleSection }) {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
-          className="border-t border-gray-200 dark:border-gray-800 overflow-hidden"
+          className="border-t border-line overflow-hidden"
         >
           <CodeBlock
             code={example.code!.trim()}
@@ -129,30 +128,15 @@ function ExampleBlock({ example }: { example: ExampleSection }) {
   )
 }
 
-function SectionHeading({
-  id,
-  since,
-  children,
-}: {
-  id: string
-  since?: string
-  children: ReactNode
-}) {
+function SectionHeading({ since, children }: { since?: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-2.5 group">
+    <div className="flex items-center gap-2.5">
       <HeadingText.SubTitle2>{children}</HeadingText.SubTitle2>
       {since && (
-        <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 dark:border-blue-800/60 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+        <span className="inline-flex items-center gap-1 rounded-full bg-primary-subtle px-2.5 py-0.5 text-xs font-medium text-primary-fg">
           <Sparkles className="size-3" /> New in v{since}
         </span>
       )}
-      <a
-        href={`#${id}`}
-        className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 dark:text-gray-600 hover:text-[var(--ui-primary)]"
-        aria-label={`Link to ${children}`}
-      >
-        <Hash className="size-4" />
-      </a>
     </div>
   )
 }
@@ -194,7 +178,6 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
   const replacement = replacementFor(component)
   const [docsList, setDocsList] = useState<any[]>([])
   const [activeId, setActiveId] = useState<string>('overview')
-  const [copiedImport, setCopiedImport] = useState(false)
   const [propQuery, setPropQuery] = useState('')
   const [showScrollTop, setShowScrollTop] = useState(false)
 
@@ -220,12 +203,6 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
   }, [])
 
   const importCode = `import { ${component} } from '@pk-design/react-tailwind'`
-
-  const handleCopyImport = () => {
-    navigator.clipboard.writeText(importCode)
-    setCopiedImport(true)
-    setTimeout(() => setCopiedImport(false), 2000)
-  }
 
   const tocItems = useMemo(() => {
     const list: { id: string; label: string }[] = [{ id: 'overview', label: 'Overview' }]
@@ -335,7 +312,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                   render={(item) => (
                     <Link
                       to={item.key === 'docs' ? '/installation' : '#'}
-                      className="text-xs text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                      className="text-sm text-muted hover:text-primary-fg transition-colors"
                     >
                       {item.text}
                     </Link>
@@ -377,44 +354,20 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
               )}
 
               {description && (
-                <BodyText className="text-gray-600 dark:text-gray-300 border-l-2 border-[var(--ui-primary)] pl-3 text-base leading-relaxed">
+                <BodyText className="max-w-[75ch] text-subtle text-base leading-relaxed">
                   {description}
                 </BodyText>
               )}
 
-              {/* Import Code Box with 1-Click Copy */}
-              <div className="space-y-1.5 pt-2">
-                <div className="flex items-center justify-between text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
-                  <span>Import Statement</span>
-                  <button
-                    onClick={handleCopyImport}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
-                  >
-                    {copiedImport ? (
-                      <>
-                        <Check className="size-3 text-emerald-500" />
-                        <span className="text-emerald-600 dark:text-emerald-400">
-                          Copied to clipboard
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="size-3" />
-                        <span>Copy Import</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-                <CodeBlock code={importCode} language="tsx" />
-              </div>
+              <CodeBlock code={importCode} language="tsx" />
 
-              {/* Quick Jump Anchor Bar */}
-              <div className="flex items-center gap-2 pt-1 flex-wrap">
-                <span className="text-xs text-gray-400 font-medium mr-1">Quick Jump:</span>
+              {/* Quick jump, for screens without the "On this page" column */}
+              <div className="flex items-center gap-2 pt-1 flex-wrap lg:hidden">
+                <span className="text-sm text-muted mr-1">Jump to</span>
                 {playground && (
                   <button
                     onClick={() => scrollToId('playground')}
-                    className="text-xs px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                    className="text-sm px-2.5 py-1 rounded-md bg-surface-sunken text-subtle hover:bg-primary-subtle hover:text-primary-fg pointer-coarse:py-2.5 transition-colors cursor-pointer"
                   >
                     Playground
                   </button>
@@ -422,7 +375,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                 {examples.length > 0 && (
                   <button
                     onClick={() => scrollToId(examples[0].title.replace(/\s+/g, '-').toLowerCase())}
-                    className="text-xs px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                    className="text-sm px-2.5 py-1 rounded-md bg-surface-sunken text-subtle hover:bg-primary-subtle hover:text-primary-fg pointer-coarse:py-2.5 transition-colors cursor-pointer"
                   >
                     Examples ({examples.length})
                   </button>
@@ -430,7 +383,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                 {docsList.length > 0 && (
                   <button
                     onClick={() => scrollToId('props')}
-                    className="text-xs px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                    className="text-sm px-2.5 py-1 rounded-md bg-surface-sunken text-subtle hover:bg-primary-subtle hover:text-primary-fg pointer-coarse:py-2.5 transition-colors cursor-pointer"
                   >
                     Props Reference
                   </button>
@@ -438,7 +391,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                 {bestPractices && (
                   <button
                     onClick={() => scrollToId('best-practices')}
-                    className="text-xs px-2.5 py-1 rounded-md bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                    className="text-sm px-2.5 py-1 rounded-md bg-surface-sunken text-subtle hover:bg-primary-subtle hover:text-primary-fg pointer-coarse:py-2.5 transition-colors cursor-pointer"
                   >
                     Best Practices
                   </button>
@@ -450,7 +403,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
           {/* Playground */}
           {playground && (
             <section id="playground" className="space-y-4 py-2">
-              <SectionHeading id="playground">Playground</SectionHeading>
+              <SectionHeading>Playground</SectionHeading>
               <PropExplorer componentName={component} {...playground} />
             </section>
           )}
@@ -460,13 +413,9 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
             const id = example.title.replace(/\s+/g, '-').toLowerCase()
             return (
               <section key={idx} id={id} className="space-y-3 py-2">
-                <SectionHeading id={id} since={example.since}>
-                  {example.title}
-                </SectionHeading>
+                <SectionHeading since={example.since}>{example.title}</SectionHeading>
                 {example.description && (
-                  <BodyText className="text-gray-500 dark:text-gray-400">
-                    {example.description}
-                  </BodyText>
+                  <BodyText className="max-w-[75ch] text-subtle">{example.description}</BodyText>
                 )}
                 <ExampleBlock example={example} />
               </section>
@@ -476,8 +425,8 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
           {/* Best Practices */}
           {bestPractices && (
             <section id="best-practices" className="space-y-3 py-2">
-              <SectionHeading id="best-practices">Best Practices</SectionHeading>
-              <div className="rounded-xl border border-gray-200 dark:border-gray-700 p-6 bg-white dark:bg-gray-900/30 space-y-2 shadow-xs">
+              <SectionHeading>Best Practices</SectionHeading>
+              <div className="rounded-xl border border-line p-6 bg-surface space-y-2">
                 {bestPractices}
               </div>
             </section>
@@ -487,15 +436,16 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
           {docsList.length > 0 && (
             <section id="props" className="space-y-4 py-4">
               <div className="flex items-center justify-between flex-wrap gap-3">
-                <SectionHeading id="props">Props Reference</SectionHeading>
+                <SectionHeading>Props Reference</SectionHeading>
                 <div className="relative w-full sm:w-64">
-                  <Search className="absolute left-3 top-2.5 size-4 text-gray-400" />
+                  <Search className="absolute left-3 top-2.5 size-4 text-muted" />
                   <input
                     type="text"
                     value={propQuery}
                     onChange={(e) => setPropQuery(e.target.value)}
-                    placeholder="Search props..."
-                    className="w-full pl-9 pr-3 py-1.5 text-xs bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all text-gray-900 dark:text-white"
+                    placeholder="Search props"
+                    aria-label="Search props"
+                    className="w-full pl-9 pr-3 py-1.5 text-base md:text-sm bg-field border border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-focus-ring transition-all text-fg"
                   />
                 </div>
               </div>
@@ -512,7 +462,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                   propQuery && (
                     <div
                       key={index}
-                      className="p-6 text-center text-xs text-gray-400 bg-gray-50 dark:bg-gray-800/40 rounded-xl border border-gray-200 dark:border-gray-800"
+                      className="p-6 text-center text-xs text-muted bg-surface-muted rounded-xl border border-line"
                     >
                       No props matching "{propQuery}"
                     </div>
@@ -525,20 +475,17 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
 
         {/* PAGE NAVIGATION FOOTER */}
         {(prevPage || nextPage) && (
-          <nav
-            aria-label="Page navigation"
-            className="mt-10 pt-6 pb-8 border-t border-gray-200 dark:border-gray-800 w-full"
-          >
+          <nav aria-label="Page navigation" className="mt-10 pt-6 pb-8 border-t border-line w-full">
             <div className="flex items-center justify-between gap-4 w-full">
               {prevPage ? (
                 <Link
                   to={prevPage.path}
-                  className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition-all cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line hover:bg-primary-subtle transition-colors cursor-pointer text-sm font-medium text-subtle hover:text-primary-fg"
                 >
-                  <ChevronLeft className="size-3.5 text-gray-400 group-hover:text-blue-600 shrink-0" />
+                  <ChevronLeft className="size-3.5 text-muted group-hover:text-primary-fg shrink-0" />
                   <span>
                     Previous:{' '}
-                    <strong className="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600">
+                    <strong className="font-semibold text-fg group-hover:text-primary-fg">
                       {prevPage.label}
                     </strong>
                   </span>
@@ -549,15 +496,15 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
               {nextPage && (
                 <Link
                   to={nextPage.path}
-                  className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-800 hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition-all cursor-pointer text-xs font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-line hover:bg-primary-subtle transition-colors cursor-pointer text-sm font-medium text-subtle hover:text-primary-fg"
                 >
                   <span>
                     Next:{' '}
-                    <strong className="font-semibold text-gray-900 dark:text-white group-hover:text-blue-600">
+                    <strong className="font-semibold text-fg group-hover:text-primary-fg">
                       {nextPage.label}
                     </strong>
                   </span>
-                  <ChevronRight className="size-3.5 text-gray-400 group-hover:text-blue-600 shrink-0" />
+                  <ChevronRight className="size-3.5 text-muted group-hover:text-primary-fg shrink-0" />
                 </Link>
               )}
             </div>
@@ -567,8 +514,8 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
 
       {/* RIGHT TOC SIDEBAR */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-[80px] space-y-4 max-h-[calc(100vh-100px)] overflow-y-auto py-2">
-        <HeadingText.SubTitle3>On this page</HeadingText.SubTitle3>
-        <ul className="space-y-1 text-sm border-l border-gray-200 dark:border-gray-800 pl-3 relative">
+        <p className="text-sm font-semibold text-fg">On this page</p>
+        <ul className="space-y-1 text-sm border-l border-line pl-3 relative">
           {tocItems.map((item) => {
             const isActive = activeId === item.id
             return (
@@ -579,8 +526,8 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                   className={buildClassName(
                     'text-left block w-full text-sm cursor-pointer transition-colors py-1 pl-2.5 -ml-3.5 border-l-2',
                     isActive
-                      ? 'text-blue-600 dark:text-blue-400 font-semibold border-blue-600 dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/20 rounded-r-md'
-                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border-transparent',
+                      ? 'text-primary-fg font-medium border-primary'
+                      : 'text-subtle hover:text-fg border-transparent',
                   )}
                 >
                   {item.label}
@@ -599,7 +546,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             onClick={scrollToTop}
-            className="fixed bottom-6 right-6 z-40 p-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400"
+            className="fixed bottom-6 right-6 z-40 p-2.5 bg-primary hover:bg-primary-hover text-white rounded-full shadow-lg transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-focus-ring"
             aria-label="Back to top"
             title="Back to top"
           >

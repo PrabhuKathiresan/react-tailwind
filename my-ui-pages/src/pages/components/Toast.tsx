@@ -122,7 +122,7 @@ function VariantsToastExample() {
     <div className="flex flex-col gap-4">
       <RadioSwitch
         items={[
-          { label: 'Accent (Default)', value: 'accent' },
+          { label: 'Accent', value: 'accent' },
           { label: 'Filled', value: 'filled' },
           { label: 'Outlined', value: 'outlined' },
           { label: 'Glass', value: 'glass' },
@@ -214,22 +214,33 @@ function AutoCloseFalseExample() {
  * Example: Placement Demo
  * ---------------------------------------------- */
 function PlacementDemoExample() {
-  const [placement, setPlacement] = useState<ToastPlacement>('top-right')
+  const [edge, setEdge] = useState<'top' | 'bottom'>('top')
+  const [side, setSide] = useState<'left' | 'center' | 'right'>('right')
+  const placement: ToastPlacement = `${edge}-${side}`
 
   return (
     <div className="flex flex-col gap-4">
-      <RadioSwitch
-        items={[
-          { label: 'Top Left', value: 'top-left' },
-          { label: 'Top Center', value: 'top-center' },
-          { label: 'Top Right', value: 'top-right' },
-          { label: 'Bottom Left', value: 'bottom-left' },
-          { label: 'Bottom Center', value: 'bottom-center' },
-          { label: 'Bottom Right', value: 'bottom-right' },
-        ]}
-        selected={placement}
-        onChange={(v) => setPlacement(v as ToastPlacement)}
-      />
+      <div className="flex flex-wrap gap-3">
+        <RadioSwitch
+          label="Edge"
+          items={[
+            { label: 'Top', value: 'top' },
+            { label: 'Bottom', value: 'bottom' },
+          ]}
+          selected={edge}
+          onChange={setEdge}
+        />
+        <RadioSwitch
+          label="Side"
+          items={[
+            { label: 'Left', value: 'left' },
+            { label: 'Center', value: 'center' },
+            { label: 'Right', value: 'right' },
+          ]}
+          selected={side}
+          onChange={setSide}
+        />
+      </div>
 
       <ToastProvider placement={placement}>
         <PlacementDemoInner placement={placement} />
@@ -450,7 +461,8 @@ showToast("This will not auto-close.", { autoClose: false })`,
     },
     {
       title: 'Toast Placement',
-      description: 'Toasts can appear in any screen corner or center.',
+      description:
+        'Toasts can appear in any screen corner or center. On phones they fill the width, and a long message scrolls inside the toast.',
       render: <PlacementDemoExample />,
       code: `
 <ToastProvider placement="top-right" maxToasts={5}>
