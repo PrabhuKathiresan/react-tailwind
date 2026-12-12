@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.22.6 (2026-12-12)</small>
+
+* Merge pull request #54 from PrabhuKathiresan/fix/empty-state-title-center ([2ca4fd02969c60fe02c5bcbd5b57b2a3e8bb84b7](https://github.com/PrabhuKathiresan/react-tailwind/commit/2ca4fd02969c60fe02c5bcbd5b57b2a3e8bb84b7)), closes [#54](https://github.com/PrabhuKathiresan/react-tailwind/issues/54)
+* fix(EmptyState): centre the title when it wraps ([1bc70bac1a6e50b6c9faaabe48b1c10100fa3fa6](https://github.com/PrabhuKathiresan/react-tailwind/commit/1bc70bac1a6e50b6c9faaabe48b1c10100fa3fa6))
+
 ## <small>1.22.5 (2026-12-03)</small>
 
 * Merge pull request #53 from PrabhuKathiresan/fix/list-row-disclosure-align ([99bc1144f5682d6af396fdd0ca794b621b753051](https://github.com/PrabhuKathiresan/react-tailwind/commit/99bc1144f5682d6af396fdd0ca794b621b753051)), closes [#53](https://github.com/PrabhuKathiresan/react-tailwind/issues/53)
