@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Alert, BodyText, Breadcrumb, HeadingText, RadioSwitch } from '@pk-design/react-tailwind'
-import { motion } from 'framer-motion'
 import { CodeBlock } from '../components/CodeBlock'
 
 type PackageManager = 'pnpm' | 'npm' | 'yarn' | 'bun'
@@ -167,12 +166,7 @@ export default function InstallationPage() {
   const command = add[pkgManager]
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="max-w-4xl space-y-10 px-2 py-4 md:px-4 lg:px-8"
-    >
+    <div className="max-w-4xl space-y-10 px-2 py-4 md:px-4 lg:px-8">
       <header className="space-y-4">
         <Breadcrumb
           items={[
@@ -308,6 +302,6 @@ export default function InstallationPage() {
           </Link>
         ))}
       </nav>
-    </motion.div>
+    </div>
   )
 }

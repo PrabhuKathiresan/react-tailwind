@@ -15,7 +15,6 @@ import {
   TableRow,
 } from '@pk-design/react-tailwind'
 import { Link } from 'react-router'
-import { motion } from 'framer-motion'
 import { CheckIcon, CopyIcon } from 'lucide-react'
 import { CodeBlock } from '../components/CodeBlock'
 import { brandCss } from './brands'
@@ -405,12 +404,7 @@ function Tones() {
 
 export default function ColorsDocsPage() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="max-w-5xl space-y-12 px-2 py-4 md:px-4 lg:px-8"
-    >
+    <div className="max-w-5xl space-y-12 px-2 py-4 md:px-4 lg:px-8">
       <header className="space-y-4 border-b border-line pb-6">
         <div className="flex items-center justify-between gap-4">
           <Breadcrumb
@@ -579,6 +573,6 @@ export default function ColorsDocsPage() {
           </li>
         </ul>
       </Section>
-    </motion.div>
+    </div>
   )
 }

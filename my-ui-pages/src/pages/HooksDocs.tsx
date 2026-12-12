@@ -15,7 +15,6 @@ import {
 } from '@pk-design/react-tailwind'
 import { Link } from 'react-router'
 import { CodeBlock } from '../components/CodeBlock'
-import { motion } from 'framer-motion'
 
 import pkg from '../../../package.json'
 
@@ -32,12 +31,7 @@ export default function HooksDocsPage() {
   useCloseOnBack(selecting, () => setSelecting(false))
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="space-y-12 px-2 md:px-4 lg:px-8 py-4 max-w-5xl"
-    >
+    <div className="space-y-12 px-2 md:px-4 lg:px-8 py-4 max-w-5xl">
       {/* Header */}
       <header className="space-y-4 border-b border-gray-200 dark:border-gray-800 pb-6">
         <div className="flex items-center justify-between gap-4">
@@ -442,6 +436,6 @@ function Feed({ items, isLoading }) {
           language="tsx"
         />
       </section>
-    </motion.div>
+    </div>
   )
 }

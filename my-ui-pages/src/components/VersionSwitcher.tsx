@@ -33,6 +33,7 @@ export function VersionSwitcher() {
     <Dropdown
       width="sm"
       anchor="bottom start"
+      itemsContainerClass="[--anchor-max-height:20rem]"
       items={items}
       triggerButton={
         <Button theme="secondary" size="sm">

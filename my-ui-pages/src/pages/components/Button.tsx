@@ -287,7 +287,7 @@ export default function ButtonDocsPage() {
           <Button theme="danger" variant="plain" disabled>
             Plain
           </Button>
-          <Button as="a" href="#/button" disabled>
+          <Button as="a" href="#" disabled>
             Disabled Link
           </Button>
         </div>

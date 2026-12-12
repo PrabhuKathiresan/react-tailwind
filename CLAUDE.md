@@ -32,7 +32,7 @@ Run tests matching a name: `pnpm exec jest -t "renders as a custom element"`
 ```bash
 cd my-ui-pages
 pnpm run dev            # vite dev server (does NOT regenerate docs data — see below)
-pnpm run build          # generate-data, then tsc -b && vite build
+pnpm run build          # generate-data, tsc -b, vite build, then one HTML file per page (see below)
 pnpm run lint           # eslint .
 pnpm run generate-data  # build-docs + build-search (see below)
 pnpm run build-docs     # regenerates src/data/components/**/*.json from library source via react-docgen-typescript
@@ -40,6 +40,8 @@ pnpm run build-search   # regenerates public/search-index.json
 ```
 
 `build-docs` and `build-search` read component source directly from `../src/components`. `src/data/components/**/*.json` and `public/search-index.json` are gitignored, purely-generated output (never hand-edited, never committed) — `pnpm run build` regenerates them automatically first, so CI and the GitHub Pages deploy (`.github/workflows/deploy.yml`) always publish fresh data with no manual step. `pnpm run dev` does _not_ regenerate them (to keep dev-server startup fast on repeat runs), so on a fresh checkout, or after changing any component's props/types/JSDoc, run `pnpm run generate-data` manually before/while using `dev` to see the docs site reflect the current library source.
+
+GitHub Pages only serves files that exist, so `utils/prerender.mjs` renders every page in `components/navigation.ts` to its own file (`dist/button.html` answers at `/button`) and writes `sitemap.xml`. Pages and library components must therefore render without `window` or `document`; read those in effects.
 
 ### Git hooks (husky)
 

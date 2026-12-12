@@ -9,6 +9,7 @@
       name="description"
       content="Typed React components for Tailwind CSS v4, from tap-friendly lists to full data tables. Light, dark and in your own colours."
     />
+    <link rel="canonical" href="https://prabhukathiresan.github.io/react-tailwind/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="React-Tailwind: React components for phone and desktop" />
     <meta
@@ -19,6 +20,11 @@
   </head>
 
   <body class="bg-canvas text-fg">
+    <script>
+      // Before the first paint, so a reader in dark mode doesn't see a light flash.
+      if (localStorage.getItem('react-tailwind-ui-mode') === 'dark')
+        document.body.classList.add('dark')
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

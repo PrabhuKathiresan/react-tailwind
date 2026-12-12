@@ -19,19 +19,14 @@ export default defineConfig({
 
   // Relative (not '/react-tailwind/') so the same built output works whether
   // it's served from the site root (latest) or copied into /v/<version>/ for
-  // an archived snapshot — see deploy.yml. Safe because the app uses
-  // HashRouter, so client-side routing never depends on the serving path.
+  // an archived snapshot, see deploy.yml. Safe because every page is a file at
+  // the top level (button.html), and main.tsx works out the router's base.
   base: './',
 
   define: {
     __APP_VERSION__: JSON.stringify(libraryPkg.version),
   },
 
-  build: {
-    rollupOptions: {
-      input: {
-        main: 'index.html',
-      },
-    },
-  },
+  // Bundled, as Node can't load the library's ES modules by itself.
+  ssr: { noExternal: ['@pk-design/react-tailwind'] },
 })
