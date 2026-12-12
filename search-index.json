@@ -4906,7 +4906,7 @@
         "name": "isLoading",
         "type": "boolean",
         "required": true,
-        "description": "While the first page loads: a spinner instead of rows.",
+        "description": "While the first page loads: placeholder rows on the list's surface, announced as \"Loading…\".",
         "defaultValue": null
       },
       {
@@ -4970,9 +4970,11 @@
       "first",
       "page",
       "loads",
-      "spinner",
-      "instead",
+      "placeholder",
       "rows",
+      "surface",
+      "announced",
+      "loading",
       "shown",
       "when",
       "there",

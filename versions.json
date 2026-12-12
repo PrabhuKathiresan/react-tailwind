@@ -1,6 +1,11 @@
 {
-  "latest": "1.23.2",
+  "latest": "1.24.0",
   "versions": [
+    {
+      "version": "1.24.0",
+      "date": "2026-12-12",
+      "path": "/react-tailwind/v/1.24.0/"
+    },
     {
       "version": "1.23.0",
       "date": "2026-12-12",
