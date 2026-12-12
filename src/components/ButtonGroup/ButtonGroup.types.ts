@@ -52,7 +52,8 @@ export interface ButtonGroupProps {
   size?: ButtonSize
 
   /**
-   * Currently selected value (or array of values for multi-select) in toggle mode.
+   * The value that's on, or an array when several can be on at once (bold and italic). Buttons
+   * that are on look pressed in.
    * Compares against each child's `value`, `id`, or button label.
    */
   value?: string | number | (string | number)[]
