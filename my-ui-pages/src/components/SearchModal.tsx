@@ -1,4 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
+import { Badge } from '@pk-design/react-tailwind'
+import { replacementFor } from './navigation'
 import { useSearch, type SearchItem } from '../hooks/useSearch'
 import { Link, useNavigate } from 'react-router'
 import {
@@ -216,6 +218,11 @@ export function SearchModal({ open, onClose }: { open: boolean; onClose: () => v
                         <span className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 whitespace-nowrap">
                           {item.category}
                         </span>
+                      )}
+                      {replacementFor(item.name) && (
+                        <Badge theme="warning" size="sm">
+                          Deprecated
+                        </Badge>
                       )}
                     </div>
                     <div className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">

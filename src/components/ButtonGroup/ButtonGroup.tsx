@@ -26,6 +26,10 @@ const PILL_EDGE_ROUNDING: Record<ButtonGroupOrientation, { first: string; last: 
   vertical: { first: 'rounded-t-full rounded-b-none', last: 'rounded-b-full rounded-t-none' },
 }
 
+// A button that's on reads as pressed in, not as the main action. A thin outline, added below,
+// keeps it apart from a neighbour that's on too.
+const PRESSED_CLASS = 'bg-primary-subtle text-primary-fg hover:bg-primary/15 hover:text-primary-fg'
+
 const getEdgeRoundingClass = ({
   index,
   count,
@@ -103,6 +107,10 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = ({
             : (childProps.theme ?? 'secondary')
           : (childProps.theme ?? theme)
 
+        // A child with its own theme keeps that look.
+        const showPressed = isSelected && !childProps.theme
+        const isFilled = !showPressed && (resolvedTheme === 'primary' || resolvedTheme === 'danger')
+
         const resolvedVariant = childProps.variant ?? variant
 
         const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -120,6 +128,11 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = ({
           ...(isToggleMode ? { 'aria-pressed': isSelected } : {}),
           onClick: handleClick,
           className: buildClassName(
+            showPressed && PRESSED_CLASS,
+            // Outlined buttons already have a border to do this.
+            showPressed &&
+              resolvedVariant !== 'outlined' &&
+              'ring-1 ring-inset ring-primary-ring/40',
             childProps.className,
             getEdgeRoundingClass({
               index,
@@ -135,10 +148,10 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = ({
               index > 0 &&
                 resolvedVariant === 'default' &&
                 (isVertical
-                  ? resolvedTheme === 'primary' || resolvedTheme === 'danger'
+                  ? isFilled
                     ? 'border-t border-white/25 dark:border-white/20'
                     : 'border-t border-line'
-                  : resolvedTheme === 'primary' || resolvedTheme === 'danger'
+                  : isFilled
                     ? 'border-l border-white/25 dark:border-white/20'
                     : 'border-l border-line'),
             ],

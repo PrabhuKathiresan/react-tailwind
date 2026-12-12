@@ -87,6 +87,17 @@ export const RadioSwitch = <T extends string = string>({
   const getValue = (i: RadioSwitchItem<T>): T => (typeof i === 'string' ? i : i.value)
   const getDescription = (i: RadioSwitchItem<T>) =>
     typeof i === 'string' ? '' : (i.description ?? '')
+  const labelContent = (i: RadioSwitchItem<T>) =>
+    typeof i === 'string' || !i.icon ? (
+      getLabel(i)
+    ) : (
+      <span className="inline-flex max-w-full items-center justify-center gap-1.5">
+        <span aria-hidden="true" className="inline-flex shrink-0">
+          {i.icon}
+        </span>
+        <span className="min-w-0 break-words">{i.label}</span>
+      </span>
+    )
   const isItemDisabled = (i: RadioSwitchItem<T>) =>
     disabled || (typeof i === 'string' ? false : Boolean(i.disabled))
 
@@ -118,14 +129,21 @@ export const RadioSwitch = <T extends string = string>({
       const rect = activeEl.getBoundingClientRect()
       const animate = placedFor.current !== null && placedFor.current !== selected
       placedFor.current = selected
-      setStyle({
-        left: activeEl.offsetLeft || rect.left - parentRect.left,
-        top: activeEl.offsetTop || rect.top - parentRect.top,
-        width: activeEl.offsetWidth || rect.width,
-        height: activeEl.offsetHeight || rect.height,
-        ready: true,
-        animate,
-      })
+      const left = activeEl.offsetLeft || rect.left - parentRect.left
+      const top = activeEl.offsetTop || rect.top - parentRect.top
+      const width = activeEl.offsetWidth || rect.width
+      const height = activeEl.offsetHeight || rect.height
+      setStyle((current) =>
+        // Already there: keep a slide that's under way. The observer also reports once each time
+        // it starts, right after the choice changes.
+        current.ready &&
+        current.left === left &&
+        current.top === top &&
+        current.width === width &&
+        current.height === height
+          ? current
+          : { left, top, width, height, ready: true, animate },
+      )
     }
 
     updatePosition()
@@ -193,11 +211,11 @@ export const RadioSwitch = <T extends string = string>({
       <div
         aria-hidden="true"
         className={buildClassName(
-          'absolute left-0 top-0 pointer-events-none will-change-transform',
+          'absolute left-0 top-0 pointer-events-none',
           // One curve and length for the highlight and the labels' colour, so
           // a label turns light as the highlight arrives under it, not before.
           style.animate &&
-            'transition-[transform,width,height] duration-300 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
+            'transition-transform duration-200 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
           THEME_SWITCH_CLASS[theme],
           SIZE_RADIUS_CLASS[size],
           style.ready ? 'opacity-100' : 'opacity-0',
@@ -232,7 +250,11 @@ export const RadioSwitch = <T extends string = string>({
             }}
             className={buildClassName(
               'relative z-10 appearance-none m-0 select-none group flex flex-col items-center justify-center w-full text-center font-semibold',
-              'transition-[color,background-color,transform] duration-300 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
+              'transition-[color,background-color,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
+              // The label changes colour as the highlight passes under it: sooner or later, it's
+              // briefly unreadable.
+              isSelected &&
+                '[transition-delay:30ms,0ms,0ms] [transition-duration:70ms,200ms,200ms]',
               // A light press, so a tap registers before the highlight lands.
               !disabledState && 'active:scale-[0.97]',
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
@@ -263,7 +285,7 @@ export const RadioSwitch = <T extends string = string>({
                 )}
               >
                 <span className="font-semibold leading-tight text-center max-w-full break-words">
-                  {getLabel(item)}
+                  {labelContent(item)}
                 </span>
                 <span
                   className={buildClassName(
@@ -281,7 +303,7 @@ export const RadioSwitch = <T extends string = string>({
                   contentClass,
                 )}
               >
-                {getLabel(item)}
+                {labelContent(item)}
               </span>
             )}
           </button>

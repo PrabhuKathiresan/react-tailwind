@@ -1,7 +1,9 @@
+import type { ReactNode } from 'react'
+
 export type RadioSwitchSize = 'xs' | 'sm' | 'md' | 'lg'
 export type RadioSwitchTheme = 'primary' | 'secondary' | 'dark' | 'tinted'
 
-/** An option: its value alone (shown as the label), or with a label, a description and a disabled state. */
+/** An option: its value alone (shown as the label), or with a label, an icon, a description and a disabled state. */
 export type RadioSwitchItem<T extends string = string> =
   | T
   | {
@@ -9,6 +11,8 @@ export type RadioSwitchItem<T extends string = string> =
       label: string
       /** What `onChange` receives. */
       value: T
+      /** Shown before the label. Decorative: the label still names the option. */
+      icon?: ReactNode
       /** A second, smaller line under the label. */
       description?: string
       /** The option can't be chosen. */
@@ -43,15 +47,15 @@ export interface RadioSwitchProps<T extends string = string> {
    */
   theme?: RadioSwitchTheme
   /**
-   * Turns every option off.
-   * @default false
-   */
-  /**
    * Draws the track's border. Off for a switch inside another bordered control (an Input's
    * endAdornment), which already has one.
    * @default true
    */
   bordered?: boolean
+  /**
+   * Turns every option off.
+   * @default false
+   */
   disabled?: boolean
   /** Classes for the sliding highlight. */
   switchClass?: string

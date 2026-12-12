@@ -2,9 +2,16 @@ import React, { type ReactNode, useEffect, useState, useMemo } from 'react'
 import { PropsTable } from './PropsTable'
 import { CodeBlock } from './CodeBlock'
 import { PropExplorer, type PropExplorerProps } from './PropExplorer'
-import { BodyText, Breadcrumb, buildClassName, HeadingText, Badge } from '@pk-design/react-tailwind'
+import {
+  Alert,
+  BodyText,
+  Breadcrumb,
+  buildClassName,
+  HeadingText,
+  Badge,
+} from '@pk-design/react-tailwind'
 import { Link } from 'react-router'
-import { navSections, pageRoutes } from './navigation'
+import { navSections, pageRoutes, replacementFor } from './navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Code2,
@@ -37,6 +44,8 @@ interface DocsPageLayoutProps {
   examples?: ExampleSection[]
   playground?: Omit<PropExplorerProps, 'componentName'>
   bestPractices?: ReactNode
+  /** For a deprecated component: how to move to its replacement. Shown in the notice. */
+  migration?: ReactNode
 }
 
 function ExampleBlock({ example }: { example: ExampleSection }) {
@@ -180,7 +189,9 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
   examples = [],
   playground,
   bestPractices = null,
+  migration,
 }) => {
+  const replacement = replacementFor(component)
   const [docsList, setDocsList] = useState<any[]>([])
   const [activeId, setActiveId] = useState<string>('overview')
   const [copiedImport, setCopiedImport] = useState(false)
@@ -337,9 +348,33 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <HeadingText.Title>{component}</HeadingText.Title>
+                {replacement && <Badge theme="warning">Deprecated</Badge>}
               </div>
+
+              {replacement && (
+                <Alert
+                  type="warning"
+                  title={
+                    <>
+                      Use{' '}
+                      <Link to={replacement.path} className="underline underline-offset-2">
+                        {replacement.label}
+                      </Link>{' '}
+                      instead
+                    </>
+                  }
+                >
+                  <div className="space-y-2">
+                    <p>
+                      {component} is deprecated. Existing uses keep working, but don't use it in new
+                      work.
+                    </p>
+                    {migration}
+                  </div>
+                </Alert>
+              )}
 
               {description && (
                 <BodyText className="text-gray-600 dark:text-gray-300 border-l-2 border-[var(--ui-primary)] pl-3 text-base leading-relaxed">

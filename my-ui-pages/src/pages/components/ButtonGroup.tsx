@@ -1,10 +1,20 @@
 import { useState } from 'react'
 import { Button, ButtonGroup, Dropdown } from '@pk-design/react-tailwind'
-import { IndianRupee, Printer, Bold, Italic, Underline, ChevronDown } from 'lucide-react'
+import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
+  Bold,
+  ChevronDown,
+  IndianRupee,
+  Italic,
+  Printer,
+  Underline,
+} from 'lucide-react'
 import { DocsPageLayout } from '../../components/DocsPageLayout'
 
 export default function ButtonGroupDocsPage() {
-  const [view, setView] = useState('week')
+  const [align, setAlign] = useState('left')
   const [format, setFormat] = useState<string[]>(['bold'])
 
   const toggleFormat = (itemVal: string) => {
@@ -15,39 +25,11 @@ export default function ButtonGroupDocsPage() {
 
   const examples = [
     {
-      title: 'Segmented Toggle Selection Mode (Single Select)',
+      title: 'Formatting Toolbar (Several On)',
       description:
-        'Pass "value" and "onChange" to use ButtonGroup as an active toggle selection control.',
+        'Pass an array as `value` when each button turns on and off by itself. Buttons that are on look pressed in.',
       render: (
-        <div className="space-y-3">
-          <ButtonGroup value={view} onChange={(v) => setView(v)}>
-            <Button value="day">Day</Button>
-            <Button value="week">Week</Button>
-            <Button value="month">Month</Button>
-            <Button value="year">Year</Button>
-          </ButtonGroup>
-          <p className="text-xs text-gray-500">
-            Selected view:{' '}
-            <strong className="text-gray-900 dark:text-white uppercase">{view}</strong>
-          </p>
-        </div>
-      ),
-      code: `
-const [view, setView] = useState('week')
-
-<ButtonGroup value={view} onChange={setView}>
-  <Button value="day">Day</Button>
-  <Button value="week">Week</Button>
-  <Button value="month">Month</Button>
-  <Button value="year">Year</Button>
-</ButtonGroup>`,
-    },
-    {
-      title: 'Multi-Select Formatting Bar',
-      description:
-        'Pass an array value for multi-select toggle controls (e.g. text formatting toolbar).',
-      render: (
-        <ButtonGroup value={format} onChange={toggleFormat}>
+        <ButtonGroup label="Text style" value={format} onChange={toggleFormat}>
           <Button value="bold" iconOnly aria-label="Bold">
             <Bold className="size-4" />
           </Button>
@@ -62,10 +44,46 @@ const [view, setView] = useState('week')
       code: `
 const [format, setFormat] = useState(['bold'])
 
-<ButtonGroup value={format} onChange={toggleFormat}>
+<ButtonGroup label="Text style" value={format} onChange={toggleFormat}>
   <Button value="bold" iconOnly aria-label="Bold"><Bold className="size-4" /></Button>
   <Button value="italic" iconOnly aria-label="Italic"><Italic className="size-4" /></Button>
   <Button value="underline" iconOnly aria-label="Underline"><Underline className="size-4" /></Button>
+</ButtonGroup>`,
+    },
+    {
+      title: 'One at a Time',
+      description:
+        'Pass a single `value` when turning one tool on turns the others off. `variant` also takes `outlined` and `plain`, for a lighter toolbar.',
+      render: (
+        <div className="flex flex-wrap gap-4">
+          {(['default', 'outlined', 'plain'] as const).map((variant) => (
+            <ButtonGroup
+              key={variant}
+              label={`Alignment, ${variant}`}
+              variant={variant}
+              value={align}
+              onChange={setAlign}
+            >
+              <Button value="left" iconOnly aria-label="Align left">
+                <AlignLeft className="size-4" />
+              </Button>
+              <Button value="center" iconOnly aria-label="Align center">
+                <AlignCenter className="size-4" />
+              </Button>
+              <Button value="right" iconOnly aria-label="Align right">
+                <AlignRight className="size-4" />
+              </Button>
+            </ButtonGroup>
+          ))}
+        </div>
+      ),
+      code: `
+const [align, setAlign] = useState('left')
+
+<ButtonGroup label="Alignment" variant="outlined" value={align} onChange={setAlign}>
+  <Button value="left" iconOnly aria-label="Align left"><AlignLeft className="size-4" /></Button>
+  <Button value="center" iconOnly aria-label="Align center"><AlignCenter className="size-4" /></Button>
+  <Button value="right" iconOnly aria-label="Align right"><AlignRight className="size-4" /></Button>
 </ButtonGroup>`,
     },
     {
@@ -109,11 +127,11 @@ const [format, setFormat] = useState(['bold'])
 </ButtonGroup>`,
     },
     {
-      title: 'Basic Usage & Icon Buttons',
+      title: 'Action Buttons',
       description: 'Join related action controls into a single joined unit.',
       render: (
         <ButtonGroup label="Payment actions">
-          <Button iconOnly aria-label="Amount in rupees" theme="primary" variant="plain">
+          <Button iconOnly aria-label="Amount in rupees">
             <IndianRupee className="size-4" />
           </Button>
           <Button iconOnly aria-label="Print">
@@ -123,7 +141,7 @@ const [format, setFormat] = useState(['bold'])
       ),
       code: `
 <ButtonGroup label="Payment actions">
-  <Button iconOnly aria-label="Amount in rupees" theme="primary" variant="plain">
+  <Button iconOnly aria-label="Amount in rupees">
     <IndianRupee className="size-4" />
   </Button>
   <Button iconOnly aria-label="Print">
@@ -153,7 +171,7 @@ const [format, setFormat] = useState(['bold'])
   return (
     <DocsPageLayout
       component="ButtonGroup"
-      description="Joins related Button elements into a single cohesive control with a shared border and hairline dividers. Supports segmented toggle selection (single or multi-select mode), split buttons with dropdowns, group disabled propagation, horizontal or vertical orientation, and pill rounding."
+      description="Use it for a toolbar: related buttons joined into one control, where each is an action or turns on and off. To choose one value in a form or filter, use RadioSwitch. Supports split buttons with dropdowns, group disabled propagation, horizontal or vertical orientation, and pill rounding."
       playground={{
         render: (props) => (
           <ButtonGroup {...props}>

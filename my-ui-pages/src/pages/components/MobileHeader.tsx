@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { DocsPageLayout } from '../../components/DocsPageLayout'
-import { MobileHeader, SegmentedControl, type MobileHeaderAction } from '@pk-design/react-tailwind'
+import { MobileHeader, RadioSwitch, type MobileHeaderAction } from '@pk-design/react-tailwind'
 import { Share2, ShoppingCart, Filter, Menu, MoreVertical } from 'lucide-react'
 
 function MobileHeaderPlayground(props: any) {
@@ -175,7 +175,7 @@ export default function MobileHeaderDocsPage() {
     {
       title: 'Left-Aligned Title & Sub-header Filter Slot (bottomSlot)',
       description:
-        'Use titleAlign="left" with custom leading menu buttons and bottomSlot to render category tabs or filter chips.',
+        'Use titleAlign="left" with custom leading menu buttons and bottomSlot to render filters or filter chips.',
       render: (
         <div className="w-full max-w-sm rounded-2xl border border-[var(--ui-border)] overflow-hidden bg-white dark:bg-gray-800">
           <MobileHeader
@@ -193,16 +193,18 @@ export default function MobileHeaderDocsPage() {
               },
             ]}
             bottomSlot={
-              <SegmentedControl
-                options={[
+              <RadioSwitch
+                label="Ticket status"
+                items={[
                   { value: 'all', label: 'All Tickets' },
                   { value: 'open', label: 'Open (4)' },
                   { value: 'closed', label: 'Closed' },
                 ]}
-                value={activeTab}
+                selected={activeTab}
                 onChange={setActiveTab}
                 size="sm"
-                fullWidth
+                theme="secondary"
+                wrapperClass="w-full"
               />
             }
             sticky={false}
@@ -218,14 +220,18 @@ export default function MobileHeaderDocsPage() {
   titleAlign="left"
   leading={<Menu />}
   bottomSlot={
-    <SegmentedControl
-      options={[
+    <RadioSwitch
+      label="Ticket status"
+      items={[
         { value: 'all', label: 'All Tickets' },
         { value: 'open', label: 'Open (4)' },
         { value: 'closed', label: 'Closed' },
       ]}
-      value={activeTab}
+      selected={activeTab}
       onChange={setActiveTab}
+      size="sm"
+      theme="secondary"
+      wrapperClass="w-full"
     />
   }
 />`,

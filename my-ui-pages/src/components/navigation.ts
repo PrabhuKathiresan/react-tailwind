@@ -1,6 +1,8 @@
 export interface NavItem {
   path: string
   label: string
+  /** Set when the component is deprecated: the label of the component to use instead. */
+  replacedBy?: string
 }
 
 interface NavSection {
@@ -83,7 +85,7 @@ export const navSections: NavSection[] = [
       { path: '/button-group', label: 'ButtonGroup' },
       { path: '/dropdown', label: 'Dropdown' },
       { path: '/pagination', label: 'Pagination' },
-      { path: '/segmented-control', label: 'SegmentedControl' },
+      { path: '/segmented-control', label: 'SegmentedControl', replacedBy: 'RadioSwitch' },
       { path: '/skeleton', label: 'Skeleton' },
       { path: '/status-pill', label: 'StatusPill' },
       { path: '/tabs', label: 'Tabs' },
@@ -111,3 +113,11 @@ export const pageRoutes = navSections.reduce((routes, section) => {
   routes.push(...section.items)
   return routes
 }, [] as NavItem[])
+
+const navItems = navSections.flatMap((section) => section.items)
+
+/** The component to use instead of a deprecated one, or undefined when it isn't deprecated. */
+export const replacementFor = (label: string): NavItem | undefined => {
+  const replacedBy = navItems.find((item) => item.label === label)?.replacedBy
+  return navItems.find((item) => item.label === replacedBy)
+}

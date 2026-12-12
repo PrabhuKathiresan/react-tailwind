@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { buildClassName } from '@pk-design/react-tailwind'
+import { Badge, buildClassName } from '@pk-design/react-tailwind'
 import { Link, useLocation } from 'react-router'
 import { navSections } from './navigation'
 
@@ -33,13 +33,19 @@ export default function NavList() {
                     ref={isActive ? activeRef : null}
                     to={item.path}
                     className={buildClassName(
-                      'block px-3 py-2 text-xs rounded-xl font-medium transition-all duration-150',
+                      'flex items-center justify-between gap-2 px-3 py-2 text-xs rounded-xl font-medium transition-all duration-150',
                       isActive
                         ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 font-semibold shadow-xs'
                         : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/60',
+                      item.replacedBy && !isActive && 'text-muted dark:text-muted',
                     )}
                   >
                     {item.label}
+                    {item.replacedBy && (
+                      <Badge theme="warning" size="sm" className="shrink-0 px-1 text-[10px]">
+                        Deprecated
+                      </Badge>
+                    )}
                   </Link>
                 </li>
               )

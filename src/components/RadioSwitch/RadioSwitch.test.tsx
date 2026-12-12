@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { act, render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { RadioSwitch } from './RadioSwitch'
 
@@ -72,14 +72,48 @@ describe('RadioSwitch', () => {
 
     // highlight element (first child)
     const highlight = container.querySelector('div[aria-hidden="true"]')
-    expect(highlight?.className).not.toContain('duration-300')
+    expect(highlight?.className).not.toContain('duration-200')
 
     // Now switch selected → should reposition highlight
     rerender(<RadioSwitch selected="b" onChange={() => {}} items={['a', 'b']} />)
 
     expect(highlight).toHaveStyle(`transform: translate3d(120px, 0px, 0)`)
     // Changing the choice slides; placing it the first time didn't.
-    expect(highlight?.className).toContain('duration-300')
+    expect(highlight?.className).toContain('duration-200')
+  })
+
+  test('a slide survives the resize observer starting, and a real resize does not slide', () => {
+    const original = globalThis.ResizeObserver
+    let report = () => {}
+    // As in browsers: observing reports once straight away.
+    globalThis.ResizeObserver = class {
+      constructor(callback: () => void) {
+        report = callback
+      }
+      observe() {
+        report()
+      }
+      disconnect() {}
+    } as unknown as typeof ResizeObserver
+    try {
+      const { rerender } = render(
+        <RadioSwitch selected="a" onChange={() => {}} items={['a', 'b']} />,
+      )
+      const [a, b] = screen.getAllByRole('radio')
+      const highlight = screen.getByRole('radiogroup').querySelector('div[aria-hidden="true"]')
+      mockRect(a, { left: 0 })
+      mockRect(b, { left: 120 })
+      rerender(<RadioSwitch selected="b" onChange={() => {}} items={['a', 'b']} />)
+      expect(highlight).toHaveStyle('transform: translate3d(120px, 0px, 0)')
+      expect(highlight).toHaveClass('duration-200')
+
+      mockRect(b, { left: 90 })
+      act(() => report())
+      expect(highlight).toHaveStyle('transform: translate3d(90px, 0px, 0)')
+      expect(highlight).not.toHaveClass('duration-200')
+    } finally {
+      globalThis.ResizeObserver = original
+    }
   })
 
   test('keyboard select works (ArrowRight)', () => {
@@ -221,6 +255,22 @@ describe('RadioSwitch', () => {
     )
     expect(screen.getByRole('radio', { name: 'Services' })).toHaveClass('text-info-fg')
     expect(screen.getByRole('radio', { name: 'Goods' })).not.toHaveClass('text-info-fg')
+  })
+
+  test('shows an icon without changing what the option is called', () => {
+    render(
+      <RadioSwitch
+        label="View"
+        items={[
+          { label: 'Grid', value: 'grid', icon: <svg data-testid="grid-icon" /> },
+          { label: 'List', value: 'list' },
+        ]}
+        selected="grid"
+        onChange={jest.fn()}
+      />,
+    )
+    const grid = screen.getByRole('radio', { name: 'Grid' })
+    expect(grid).toContainElement(screen.getByTestId('grid-icon'))
   })
 
   test('keeps its layering to itself (isolate), so it never paints over a sticky header', () => {

@@ -69,6 +69,23 @@ describe('ButtonGroup Component', () => {
     expect(underlineBtn).toHaveAttribute('aria-pressed', 'false')
   })
 
+  it('shows a button that is on as pressed in, not as a primary action', () => {
+    render(
+      <ButtonGroup value={['bold', 'delete']}>
+        <Button value="bold">B</Button>
+        <Button value="italic">I</Button>
+        <Button value="delete" theme="danger">
+          Delete
+        </Button>
+      </ButtonGroup>,
+    )
+    expect(screen.getByText('B')).toHaveClass('bg-primary-subtle', 'text-primary-fg')
+    expect(screen.getByText('B')).not.toHaveClass('bg-primary')
+    expect(screen.getByText('I')).not.toHaveClass('bg-primary-subtle')
+    // Its own theme wins.
+    expect(screen.getByText('Delete')).toHaveClass('bg-danger')
+  })
+
   it('propagates disabled prop to all child buttons', () => {
     render(
       <ButtonGroup disabled>

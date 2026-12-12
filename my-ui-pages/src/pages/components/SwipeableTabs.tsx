@@ -190,7 +190,7 @@ export default function SwipeableTabsDocsPage() {
   return (
     <DocsPageLayout
       component="SwipeableTabs"
-      description="A mobile-native touch-swipeable tab container component that enables fluid left and right swipe gestures to switch between tab screens on mobile devices."
+      description="Use it like Tabs, for sections people move between on a phone, where swiping is a handy shortcut; to choose a value, use RadioSwitch. A mobile-native touch-swipeable tab container component that enables fluid left and right swipe gestures to switch between tab screens on mobile devices."
       playground={{
         render: (props) => <SwipeableTabsPlayground {...props} />,
         initialProps: {

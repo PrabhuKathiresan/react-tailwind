@@ -25,6 +25,7 @@ export interface SegmentedControlOption<T extends string = string> {
 
 export type SegmentedControlSize = 'sm' | 'md' | 'lg'
 
+/** @deprecated Use `RadioSwitch` and its `RadioSwitchProps`. */
 export interface SegmentedControlProps<T extends string = string>
   extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'value'> {
   /**

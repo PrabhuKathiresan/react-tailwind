@@ -36,7 +36,8 @@ export default function TabsDocsPage() {
     },
     {
       title: 'Segmented',
-      description: 'Active tab renders as a filled pill. Good for compact option switching.',
+      description:
+        'Active tab renders as a filled pill. It looks like a RadioSwitch, so prefer underline when both are on a page.',
       render: (
         <Tabs
           variant="segmented"
@@ -299,7 +300,7 @@ export default function TabsDocsPage() {
   return (
     <DocsPageLayout
       component="Tabs"
-      description="A panel switcher built on Headless UI's TabGroup for full keyboard navigation and ARIA compliance out of the box. Choose from three visual styles: underline for a clean docs-style look, segmented for a pill control, or solid for a more prominent active state. Supports icons, disabled tabs, stretch layout, vertical orientation, and full controlled mode."
+      description="Use it to move between sections of a page; to choose a value, use RadioSwitch. Underline suits most pages. A panel switcher built on Headless UI's TabGroup for full keyboard navigation and ARIA compliance out of the box. Choose from three visual styles: underline for a clean docs-style look, segmented for a pill control, or solid for a more prominent active state. Supports icons, disabled tabs, stretch layout, vertical orientation, and full controlled mode."
       playground={{
         controls: {
           selectedIndex: 'hidden',
