@@ -182,7 +182,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             {item.divider && idx < items.length - 1 && (
               <li
                 key={`divider-${item.id}`}
-                className="my-1 h-px bg-gray-200/80 dark:bg-gray-700/80"
+                className="my-1 h-px shrink-0 bg-gray-200/80 dark:bg-gray-700/80"
                 data-testid="dropdown-divider"
               />
             )}
