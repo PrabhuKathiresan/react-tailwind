@@ -120,7 +120,7 @@
         "role": "status",
         "displayName": "Danger Subtle",
         "canonical": "#fef2f2",
-        "dark": "#7f1d1d",
+        "dark": "#450a0a",
         "tonalRamp": [
           "oklch(25.8% 0.092 26.042)",
           "oklch(39.6% 0.141 25.723)",
@@ -168,7 +168,7 @@
         "role": "status",
         "displayName": "Success Subtle",
         "canonical": "#f0fdf4",
-        "dark": "#14532d",
+        "dark": "#052e16",
         "tonalRamp": [
           "oklch(26.6% 0.065 152.934)",
           "oklch(39.3% 0.095 152.535)",
@@ -216,7 +216,7 @@
         "role": "status",
         "displayName": "Warning Subtle",
         "canonical": "#fffbeb",
-        "dark": "#78350f",
+        "dark": "#451a03",
         "tonalRamp": [
           "oklch(27.9% 0.077 45.635)",
           "oklch(41.4% 0.112 45.904)",
