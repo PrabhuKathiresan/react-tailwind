@@ -4,6 +4,7 @@ import { LayoutGridIcon, ListIcon, CalendarIcon, ClockIcon } from 'lucide-react'
 import { DocsPageLayout } from '../../components/DocsPageLayout'
 
 export default function SegmentedControlDocsPage() {
+  const [option, setOption] = useState('a')
   const [view, setView] = useState('grid')
   const [timeframe, setTimeframe] = useState('month')
   const [sizeVal, setSizeVal] = useState('md')
@@ -140,7 +141,21 @@ const [discount, setDiscount] = useState<Discount>('percent')
   return (
     <DocsPageLayout
       component="SegmentedControl"
-      description='Deprecated: use RadioSwitch, which does the same job. Rename options to items and value to selected, and replace fullWidth with wrapperClass="w-full"; theme="secondary" gives a similar quiet highlight. Existing uses keep working.'
+      description="Linear set of two or more options functioning as a view toggle. Supports keyboard navigation (Arrow keys), responsive sizes, icons, and full-width containers."
+      migration={
+        <ul className="list-disc pl-5 space-y-1">
+          <li>
+            Rename <code>options</code> to <code>items</code>, and <code>value</code> to{' '}
+            <code>selected</code>.
+          </li>
+          <li>
+            Replace <code>fullWidth</code> with <code>wrapperClass="w-full"</code>.
+          </li>
+          <li>
+            Add <code>theme="secondary"</code> for a similar quiet highlight.
+          </li>
+        </ul>
+      }
       playground={{
         render: (props) => (
           <SegmentedControl
@@ -150,8 +165,8 @@ const [discount, setDiscount] = useState<Discount>('percent')
               { label: 'Option B', value: 'b' },
               { label: 'Option C', value: 'c' },
             ]}
-            value={view}
-            onChange={setView}
+            value={option}
+            onChange={setOption}
           />
         ),
         initialProps: { size: 'md', fullWidth: false, disabled: false },
