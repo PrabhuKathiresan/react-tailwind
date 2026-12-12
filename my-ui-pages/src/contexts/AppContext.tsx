@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
+import { pageTitle } from '../page-meta'
 import { AppContext, type UiModes } from './app-context'
 
 const getUiModeFromLocal = (): UiModes => {
+  if (typeof localStorage === 'undefined') return 'light' // while prerendering
   const mode = localStorage.getItem('react-tailwind-ui-mode')
   return (mode && ['light', 'dark'].includes(mode) ? mode : 'light') as UiModes
 }
@@ -25,6 +27,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({ children }) => 
   }
 
   useEffect(() => {
+    document.title = pageTitle(location.pathname)
     if (pathName.current !== location.pathname) {
       pathName.current = location.pathname
       window.scrollTo({ top: 0, behavior: 'smooth' })

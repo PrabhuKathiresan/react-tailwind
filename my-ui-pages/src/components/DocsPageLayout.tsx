@@ -291,13 +291,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
   return (
     <div className="flex w-full items-start gap-8 px-2 md:px-4 lg:px-8 relative">
       {/* MAIN CONTENT */}
-      <motion.div
-        key={component}
-        className="flex-1 min-w-0"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2, ease: 'easeOut' }}
-      >
+      <div key={component} className="flex-1 min-w-0">
         <div className="space-y-8">
           {/* Header Hero Section */}
           <section id="overview">
@@ -510,7 +504,7 @@ export const DocsPageLayout: React.FC<DocsPageLayoutProps> = ({
             </div>
           </nav>
         )}
-      </motion.div>
+      </div>
 
       {/* RIGHT TOC SIDEBAR */}
       <aside className="hidden lg:block w-64 shrink-0 sticky top-[80px] space-y-4 max-h-[calc(100vh-100px)] overflow-y-auto py-2">

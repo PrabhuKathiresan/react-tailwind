@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "pnpm run generate-data && tsc -b && vite build",
+    "build": "pnpm run generate-data && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node utils/prerender.mjs",
     "clean": "rm -rf dist node_modules",
     "reset": "pnpm run clean && pnpm install",
     "lint": "eslint .",
