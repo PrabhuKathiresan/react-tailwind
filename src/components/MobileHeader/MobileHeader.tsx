@@ -250,9 +250,9 @@ export function MobileHeader({
 
               {visibleActions.map((action: MobileHeaderAction) => {
                 const badgeColor = {
-                  danger: 'bg-red-500 text-white',
+                  danger: 'bg-danger text-white',
                   info: 'bg-info text-white',
-                  success: 'bg-emerald-500 text-white',
+                  success: 'bg-emerald-700 text-white',
                 }[action.badgeVariant || 'danger']
 
                 return (
@@ -273,7 +273,8 @@ export function MobileHeader({
                     {action.badge !== undefined && action.badge !== null && (
                       <span
                         className={buildClassName(
-                          'absolute top-1 right-1 min-w-[14px] h-3.5 px-0.5 rounded-full text-[9px] font-bold flex items-center justify-center shadow-xs',
+                          // Placed from the left, so a wide badge ("99+") grows away from the icon.
+                          'absolute top-1 left-[calc(100%-18px)] min-w-[14px] h-3.5 px-0.5 rounded-full whitespace-nowrap text-[9px] font-bold flex items-center justify-center shadow-xs',
                           badgeColor,
                         )}
                         data-testid={`mobile-header-badge-${action.id}`}

@@ -74,7 +74,8 @@ export function FloatingActionButton({
     secondary:
       'bg-surface-raised hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 border border-line shadow-lg',
     danger: 'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-lg shadow-red-600/30',
-    dark: 'bg-gray-900 hover:bg-black active:bg-black text-white shadow-lg shadow-gray-900/40',
+    // Lighter with an edge in dark mode, or it disappears into a dark page.
+    dark: 'bg-gray-900 hover:bg-black active:bg-black dark:bg-gray-700 dark:hover:bg-gray-600 dark:active:bg-gray-600 dark:border dark:border-gray-500 text-white shadow-lg shadow-gray-900/40',
   }[variant]
 
   const sizeClasses = {

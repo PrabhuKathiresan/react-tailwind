@@ -70,9 +70,9 @@ export function BottomNavigation({
         }[theme]
 
         const badgeColor = {
-          danger: 'bg-red-500 text-white',
+          danger: 'bg-danger text-white',
           info: 'bg-info text-white',
-          success: 'bg-emerald-500 text-white',
+          success: 'bg-emerald-700 text-white',
         }[item.badgeVariant || 'danger']
 
         // A disabled item stays a button: a link can't be disabled.
@@ -133,7 +133,8 @@ export function BottomNavigation({
               {item.badge !== undefined && item.badge !== null && (
                 <span
                   className={buildClassName(
-                    'absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full text-[10px] font-bold flex items-center justify-center shadow-xs z-10',
+                    // Placed from the left, so a wide badge ("NEW") grows away from the icon.
+                    'absolute -top-1 left-[calc(100%-12px)] min-w-[16px] h-4 px-1 rounded-full whitespace-nowrap text-[10px] font-bold flex items-center justify-center shadow-xs z-10',
                     badgeColor,
                   )}
                   data-testid={`bottom-nav-badge-${item.id}`}

@@ -62,13 +62,14 @@ export const StickyActionBar = forwardRef<HTMLDivElement, StickyActionBarProps>(
       >
         <div
           className={buildClassName(
-            'mx-auto flex items-center justify-between gap-3',
+            'mx-auto flex flex-wrap items-center justify-between gap-3',
             containerMaxWidth,
           )}
         >
           {/* Summary Content Slot */}
           {summaryContent && (
-            <div className="flex items-center gap-2">
+            // With less than 7rem left for the summary, the actions move to their own line.
+            <div className="flex flex-[1_1_7rem] items-center gap-2">
               {drawerContent ? (
                 <button
                   type="button"
@@ -92,7 +93,10 @@ export const StickyActionBar = forwardRef<HTMLDivElement, StickyActionBarProps>(
 
           {/* Actions Stack Slot */}
           {actionsContent && (
-            <div className="flex items-center gap-2 shrink-0 ml-auto" data-testid="actions-stack">
+            <div
+              className="flex flex-wrap items-center justify-end gap-2 max-w-full ml-auto"
+              data-testid="actions-stack"
+            >
               {actionsContent}
             </div>
           )}
