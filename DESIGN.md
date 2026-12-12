@@ -326,7 +326,7 @@ The job decides the component and its look.
 
 - **RadioSwitch:** choose one value from two to four short options. One is always chosen, and one highlight slides between them.
 - **Tabs and SwipeableTabs:** move between sections of content. An underline ties the label to the content below it.
-- **ButtonGroup:** press tools in a toolbar. Each button stands alone, and several can be on at once.
+- **ButtonGroup:** press tools in a toolbar. Each button stands alone, and several can be on at once. One that's on looks pressed in: the blue tint, blue text and a thin blue outline, never the solid fill of a main action.
 - **SegmentedControl:** deprecated. Use RadioSwitch.
 
 ### Navigation
