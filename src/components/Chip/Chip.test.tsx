@@ -46,6 +46,17 @@ describe('Chip', () => {
   })
 })
 
+describe('Chip focus', () => {
+  test('shows an outline on keyboard focus', () => {
+    render(<Chip>7 days</Chip>)
+    // `focus:outline-none` also turns off the outline style, so it has to be set again.
+    expect(screen.getByRole('button')).toHaveClass(
+      'focus-visible:outline-2',
+      'focus-visible:outline-solid',
+    )
+  })
+})
+
 describe('ChipGroup', () => {
   test('is a named group that stays on one line unless it may wrap', () => {
     const { rerender } = render(

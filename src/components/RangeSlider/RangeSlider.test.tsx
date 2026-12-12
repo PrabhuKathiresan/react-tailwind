@@ -110,4 +110,12 @@ describe('RangeSlider', () => {
     fireEvent.mouseDown(track, { clientX: 200 })
     expect(handleChange).toHaveBeenCalledWith(20, 90)
   })
+
+  it('shows an outline on both thumbs on keyboard focus', () => {
+    render(<RangeSlider min={0} max={100} valueMin={10} valueMax={90} onChange={jest.fn()} />)
+
+    screen.getAllByRole('slider').forEach((thumb) => {
+      expect(thumb).toHaveClass('focus-visible:outline-2', 'focus-visible:outline-solid')
+    })
+  })
 })

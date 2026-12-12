@@ -229,6 +229,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
           onKeyDown={handleKeyDown('min')}
           className={buildClassName(
             'absolute top-1/2 -translate-y-1/2 rounded-full focus:outline-none',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus-ring',
             'bg-white border-2 shadow-md cursor-pointer touch-none',
             hasError ? 'border-red-600' : 'border-blue-600',
             'transition-all duration-150 ease-out',
@@ -267,6 +268,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
           onKeyDown={handleKeyDown('max')}
           className={buildClassName(
             'absolute top-1/2 -translate-y-1/2 rounded-full focus:outline-none',
+            'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus-ring',
             'bg-white border-2 shadow-md cursor-pointer touch-none',
             hasError ? 'border-red-600' : 'border-blue-600',
             'transition-all duration-150 ease-out',

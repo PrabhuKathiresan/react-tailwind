@@ -24,7 +24,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>((props, ref) => {
       className={buildClassName(
         'relative inline-flex shrink-0 items-center justify-center rounded-full font-medium whitespace-nowrap ring-1 ring-inset select-none cursor-pointer',
         'transition-[color,background-color,box-shadow] duration-150 ease-out',
-        'focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-ring',
+        'focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-primary-ring',
         'disabled:pointer-events-none disabled:opacity-50',
         SIZE_CLASS[size],
         selected
