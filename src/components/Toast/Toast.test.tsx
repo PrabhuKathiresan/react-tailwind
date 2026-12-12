@@ -119,4 +119,35 @@ describe('<Toast />', () => {
       'max-w-[min(28rem,calc(100vw-2rem))]',
     )
   })
+
+  test.each([
+    ['success', 'text-gray-900'],
+    ['warning', 'text-gray-900'],
+    ['error', 'text-white'],
+    ['info', 'text-white'],
+  ] as const)('filled %s uses %s throughout', (type, textClass) => {
+    render(
+      <Toast
+        {...baseProps}
+        type={type}
+        variant="filled"
+        title="Title"
+        action={{ label: 'Undo', onClick: jest.fn() }}
+      />,
+    )
+
+    expect(screen.getByRole('status')).toHaveClass(textClass)
+    expect(screen.getByText('Title')).toHaveClass('text-current')
+    expect(screen.getByText('Operation completed')).toHaveClass('text-current')
+    expect(screen.getByRole('button', { name: 'Undo' })).toHaveClass('text-current')
+  })
+
+  test('the action link shows an outline on keyboard focus', () => {
+    render(<Toast {...baseProps} type="info" action={{ label: 'Undo', onClick: jest.fn() }} />)
+
+    expect(screen.getByRole('button', { name: 'Undo' })).toHaveClass(
+      'focus-visible:outline-2',
+      'focus-visible:outline-solid',
+    )
+  })
 })

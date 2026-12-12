@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T08:52:12+00:00",
+  "generatedAt": "2026-12-12T09:00:25+00:00",
   "title": "Design System: @pk-design/react-tailwind",
   "extensions": {
     "colorMeta": {
@@ -8,7 +8,7 @@
         "role": "primary",
         "displayName": "Toolbox Blue",
         "canonical": "#2563eb",
-        "dark": "#3b82f6",
+        "dark": "#2c6cee",
         "tonalRamp": [
           "oklch(28.2% 0.091 267.935)",
           "oklch(37.9% 0.146 265.522)",
@@ -24,7 +24,7 @@
         "role": "primary",
         "displayName": "Primary Hover",
         "canonical": "#1d4ed8",
-        "dark": "#2563eb",
+        "dark": "#1d4ed8",
         "tonalRamp": [
           "oklch(28.2% 0.091 267.935)",
           "oklch(37.9% 0.146 265.522)",
@@ -72,7 +72,7 @@
         "role": "status",
         "displayName": "Stop Red",
         "canonical": "#dc2626",
-        "dark": "#ef4444",
+        "dark": "#dc2626",
         "tonalRamp": [
           "oklch(25.8% 0.092 26.042)",
           "oklch(39.6% 0.141 25.723)",
@@ -88,7 +88,7 @@
         "role": "status",
         "displayName": "Danger Hover",
         "canonical": "#b91c1c",
-        "dark": "#dc2626",
+        "dark": "#b91c1c",
         "tonalRamp": [
           "oklch(25.8% 0.092 26.042)",
           "oklch(39.6% 0.141 25.723)",
@@ -232,7 +232,7 @@
         "role": "status",
         "displayName": "Info",
         "canonical": "#2563eb",
-        "dark": "#3b82f6",
+        "dark": "#2c6cee",
         "tonalRamp": [
           "oklch(28.2% 0.091 267.935)",
           "oklch(37.9% 0.146 265.522)",

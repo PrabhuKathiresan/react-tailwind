@@ -23,10 +23,10 @@ const iconMap: Record<ToastType, React.ReactNode> = {
 }
 
 const filledIconMap: Record<ToastType, React.ReactNode> = {
-  success: <CheckCircle className="size-5 text-white" />,
-  error: <AlertCircle className="size-5 text-white" />,
-  info: <Info className="size-5 text-white" />,
-  warning: <AlertTriangle className="size-5 text-white" />,
+  success: <CheckCircle className="size-5 text-current" />,
+  error: <AlertCircle className="size-5 text-current" />,
+  info: <Info className="size-5 text-current" />,
+  warning: <AlertTriangle className="size-5 text-current" />,
 }
 
 const textColorMap: Record<ToastType, string> = {
@@ -54,10 +54,11 @@ const variantStyleMap: Record<ToastVariant, Record<ToastType, string>> = {
       'bg-surface border-l-4 border-warning text-gray-900 dark:text-gray-100 shadow-lg border-y border-r border-line',
   },
   filled: {
-    success: 'bg-success text-white shadow-lg',
+    // Dark text on green and amber: white is under 4.5:1 on both, in either mode.
+    success: 'bg-success text-gray-900 shadow-lg',
     error: 'bg-danger text-white shadow-lg',
     info: 'bg-info text-white shadow-lg',
-    warning: 'bg-warning text-white shadow-lg',
+    warning: 'bg-warning text-gray-900 shadow-lg',
   },
   outlined: {
     success: 'bg-surface border-2 border-success text-gray-900 dark:text-gray-100 shadow-md',
@@ -153,7 +154,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
             <div
               className={buildClassName(
                 'font-semibold text-sm leading-snug',
-                variant === 'filled' ? 'text-white' : 'text-gray-900 dark:text-gray-100',
+                variant === 'filled' ? 'text-current' : 'text-gray-900 dark:text-gray-100',
               )}
             >
               {title}
@@ -162,7 +163,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
           <div
             className={buildClassName(
               'text-sm font-medium leading-relaxed',
-              variant === 'filled' ? 'text-white/95' : 'text-gray-700 dark:text-gray-300',
+              variant === 'filled' ? 'text-current' : 'text-gray-700 dark:text-gray-300',
             )}
           >
             {message}
@@ -175,10 +176,11 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
                 type="button"
                 onClick={action.onClick}
                 className={buildClassName(
-                  'text-xs font-semibold underline underline-offset-2 transition-opacity focus:outline-none',
+                  'text-xs font-semibold underline underline-offset-2 transition-opacity rounded-sm',
+                  'focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-current',
                   variant === 'filled'
-                    ? 'text-white hover:opacity-85'
-                    : 'text-primary hover:opacity-80',
+                    ? 'text-current hover:opacity-85'
+                    : 'text-primary hover:opacity-80 dark:text-primary-fg',
                 )}
               >
                 {action.label}
@@ -193,7 +195,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
           aria-label="Close toast"
           className={buildClassName(
             'shrink-0 mt-0.5 opacity-60 hover:opacity-100 focus-visible:opacity-100 transition',
-            variant === 'filled' && 'text-white hover:text-white focus-visible:outline-current',
+            variant === 'filled' && 'text-current hover:text-current focus-visible:outline-current',
           )}
           iconOnly
           size="xs"
@@ -209,7 +211,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
             <div
               className={buildClassName(
                 'h-full transition-all duration-75 ease-linear',
-                variant === 'filled' ? 'bg-white/70' : progressBarColorMap[type],
+                variant === 'filled' ? 'bg-current/70' : progressBarColorMap[type],
               )}
               style={{ width: `${Math.max(0, progress)}%` }}
             />
