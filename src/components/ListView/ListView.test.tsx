@@ -40,9 +40,24 @@ describe('ListView', () => {
     expect(screen.getByText('Create one to see it here.')).toBeInTheDocument()
   })
 
-  it('shows a spinner, not rows or the empty state, while loading', () => {
-    renderList({ isLoading: true, items: [] })
+  it('shows placeholder rows, not rows or the empty state, while loading', () => {
+    const { rerender } = renderList({ isLoading: true, loadMore: loadMore() })
+    expect(screen.getByRole('status')).toHaveTextContent('Loading…')
+    expect(screen.getAllByTestId('skeleton').length).toBeGreaterThan(0)
+    expect(screen.queryByText('Row a')).not.toBeInTheDocument()
     expect(screen.queryByText('No invoices yet')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+
+    rerender(
+      <ListView<Row>
+        items={rows}
+        isLoading={false}
+        emptyTitle="No invoices yet"
+        renderItem={(row) => <div key={row.id}>Row {row.id}</div>}
+      />,
+    )
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    expect(screen.getByText('Row a')).toBeInTheDocument()
   })
 
   it('offers the next page under the rows, saying how many are shown', () => {

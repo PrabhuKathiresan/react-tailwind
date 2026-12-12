@@ -4,8 +4,21 @@ import { buildClassName } from '../../utils/build-classname'
 import { BodyText } from '../BodyText'
 import { Button } from '../Button'
 import { EmptyState } from '../EmptyState'
-import { Loader } from '../Loader'
+import { ListRow } from '../ListRow'
+import { Skeleton } from '../Skeleton'
 import type { ListViewLoadMore, ListViewProps } from './ListView.types'
+
+const SURFACE_CLASS =
+  'divide-y divide-slate-200 border-y border-slate-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900'
+
+// Widths of the title and the line under it, uneven so the rows read as text to come.
+const SKELETON_ROWS = [
+  ['w-36', 'w-24'],
+  ['w-28', 'w-32'],
+  ['w-40', 'w-20'],
+  ['w-32', 'w-28'],
+  ['w-24', 'w-24'],
+]
 
 /**
  * A phone list: loading, empty, or rows as one flat, divided surface running
@@ -28,18 +41,11 @@ export const ListView = <T,>({
   return (
     <div ref={listRef} className="space-y-2">
       {isLoading ? (
-        <div className="flex justify-center py-10">
-          <Loader />
-        </div>
+        <LoadingRows bleed={bleed} />
       ) : items.length === 0 ? (
         <EmptyState title={emptyTitle} description={emptyDescription} />
       ) : (
-        <div
-          className={buildClassName(
-            'divide-y divide-slate-200 border-y border-slate-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900',
-            bleed && '-mx-4',
-          )}
-        >
+        <div className={buildClassName(SURFACE_CLASS, bleed && '-mx-4')}>
           {items.map(renderItem)}
         </div>
       )}
@@ -47,6 +53,27 @@ export const ListView = <T,>({
     </div>
   )
 }
+
+// Inline in a ListRow's own lines, so a loading row is as tall as a loaded one.
+const Bar = ({ className }: { className: string }) => (
+  <Skeleton as="span" className={buildClassName('my-0 inline-block h-3 align-middle', className)} />
+)
+
+const LoadingRows = ({ bleed }: { bleed: boolean }) => (
+  <div role="status">
+    <span className="sr-only">Loading…</span>
+    <div aria-hidden="true" className={buildClassName(SURFACE_CLASS, bleed && '-mx-4')}>
+      {SKELETON_ROWS.map(([title, meta], index) => (
+        <ListRow
+          key={index}
+          title={<Bar className={title} />}
+          meta={<Bar className={meta} />}
+          trailing={<Bar className="w-16" />}
+        />
+      ))}
+    </div>
+  </div>
+)
 
 const LoadMoreFooter = ({
   shown,

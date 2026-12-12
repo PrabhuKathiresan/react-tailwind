@@ -53,6 +53,22 @@ export default function ListViewDocsPage() {
 />`,
     },
     {
+      title: 'Loading',
+      description:
+        'Placeholder rows hold the list\'s place while the first page loads, as tall as a two-line ListRow. Screen readers hear "Loading…".',
+      render: (
+        <div className="max-w-sm px-4">
+          <ListView
+            items={[]}
+            isLoading
+            emptyTitle="No customers yet"
+            renderItem={() => <span />}
+          />
+        </div>
+      ),
+      code: `<ListView items={[]} isLoading emptyTitle="No customers yet" renderItem={...} />`,
+    },
+    {
       title: 'Empty',
       description: 'Say whether there is nothing yet or nothing matches, and what to do about it.',
       render: (
