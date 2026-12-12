@@ -45,6 +45,15 @@ describe.each([
     expect(contrast('#111827', tokens[`--ui-${name}`])).toBeGreaterThanOrEqual(4.5)
   })
 
+  it.each(['canvas', 'surface', 'surface-raised', 'surface-muted', 'field'])(
+    'muted text on %s meets 4.5:1',
+    (name) => {
+      expect(contrast(tokens['--ui-text-muted'], tokens[`--ui-bg-${name}`])).toBeGreaterThanOrEqual(
+        4.5,
+      )
+    },
+  )
+
   it.each(['primary', 'danger', 'info'])('%s stands out 3:1 from a raised surface', (name) => {
     expect(
       contrast(tokens[`--ui-${name}`], tokens['--ui-bg-surface-raised']),

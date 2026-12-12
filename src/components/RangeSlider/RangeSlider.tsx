@@ -206,7 +206,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
         <div
           className={buildClassName(
             'absolute top-1/2 -translate-y-1/2 rounded-full transition-all duration-150 ease-out',
-            hasError ? 'bg-red-500' : 'bg-blue-600 dark:bg-blue-500',
+            hasError ? 'bg-red-500' : 'bg-primary',
             currentSize.track,
           )}
           style={{
@@ -231,11 +231,11 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
             'absolute top-1/2 -translate-y-1/2 rounded-full focus:outline-none',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus-ring',
             'bg-white border-2 shadow-md cursor-pointer touch-none',
-            hasError ? 'border-red-600' : 'border-blue-600',
+            hasError ? 'border-red-600' : 'border-primary',
             'transition-all duration-150 ease-out',
             currentSize.thumb,
             (activeThumbState === 'min' || hoveringThumb === 'min') &&
-              (hasError ? 'ring-4 ring-red-200' : 'ring-4 ring-blue-200'),
+              (hasError ? 'ring-4 ring-red-200' : 'ring-4 ring-primary-ring/30'),
             className,
           )}
           style={{
@@ -270,11 +270,11 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
             'absolute top-1/2 -translate-y-1/2 rounded-full focus:outline-none',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus-ring',
             'bg-white border-2 shadow-md cursor-pointer touch-none',
-            hasError ? 'border-red-600' : 'border-blue-600',
+            hasError ? 'border-red-600' : 'border-primary',
             'transition-all duration-150 ease-out',
             currentSize.thumb,
             (activeThumbState === 'max' || hoveringThumb === 'max') &&
-              (hasError ? 'ring-4 ring-red-200' : 'ring-4 ring-blue-200'),
+              (hasError ? 'ring-4 ring-red-200' : 'ring-4 ring-primary-ring/30'),
             className,
           )}
           style={{
@@ -306,9 +306,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
                 style={{ left: `${markPercent}%` }}
               >
                 <span className="w-1 h-1.5 bg-gray-300 dark:bg-gray-600 rounded-full" />
-                <span className="text-[10px] font-medium text-gray-400 dark:text-gray-500 mt-0.5">
-                  {m.label}
-                </span>
+                <span className="text-[10px] font-medium text-muted mt-0.5">{m.label}</span>
               </div>
             )
           })}

@@ -27,7 +27,7 @@ export const Loader: React.FC<LoaderProps> = ({ className = '', size = 'md', ...
   return (
     <svg
       className={buildClassName(
-        !hasColorClass && 'text-blue-600 dark:text-white',
+        !hasColorClass && 'text-primary dark:text-white',
         loaderSizeMap[size],
         className,
         'spinner',

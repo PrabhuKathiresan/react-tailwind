@@ -280,7 +280,7 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
                     className={buildClassName(
                       'group',
                       column.sortable &&
-                        'inline-flex items-center gap-2 cursor-pointer select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-500 rounded',
+                        'inline-flex items-center gap-2 cursor-pointer select-none focus:outline-none focus-visible:ring-1 focus-visible:ring-focus-ring rounded',
                     )}
                     onClick={() => handleSort(column)}
                     onKeyDown={(e) => {

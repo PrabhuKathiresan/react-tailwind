@@ -85,7 +85,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref)
             (disabled
               ? 'border-line-muted bg-surface-muted opacity-70'
               : checked || indeterminate
-                ? 'border-blue-500/80 bg-blue-50/30 dark:bg-blue-950/20 dark:border-blue-500/60 shadow-xs'
+                ? 'border-primary/80 bg-primary-subtle/30 shadow-xs'
                 : 'border-line bg-surface hover:border-gray-300 dark:hover:border-gray-700 shadow-2xs'),
           containerClass,
         )}
@@ -118,13 +118,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref)
                 'peer cursor-pointer transition-all appearance-none rounded',
                 currentSize.box,
                 'border focus:ring-2 focus:ring-offset-2',
-                'checked:bg-blue-600 checked:border-blue-600 dark:checked:bg-blue-600 dark:checked:border-blue-600',
+                'checked:bg-primary checked:border-primary dark:checked:border-primary',
                 'focus:ring-focus-ring dark:focus:ring-offset-gray-900',
                 disabled
                   ? 'border-line-muted bg-surface-sunken pointer-events-none'
                   : 'bg-field border-gray-500 dark:border-gray-400 hover:border-gray-600 dark:hover:border-gray-300',
-                indeterminate &&
-                  '!bg-blue-600 !border-blue-600 dark:!bg-blue-600 dark:!border-blue-600',
+                indeterminate && '!bg-primary !border-primary',
                 className,
               )}
             />

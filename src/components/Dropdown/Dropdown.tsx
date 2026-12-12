@@ -79,7 +79,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
             {item.groupTitle && (
               <li
                 key={`group-${item.id}`}
-                className="px-2.5 pt-2 pb-1 text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider select-none"
+                className="px-2.5 pt-2 pb-1 text-[11px] font-semibold text-muted uppercase tracking-wider select-none"
                 data-testid={`dropdown-group-${item.id}`}
               >
                 {item.groupTitle}
@@ -157,9 +157,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                                 className={buildClassName(
                                   'text-xs font-normal truncate',
                                   // On a selected row's tint, its colour softened; grey there is unreadable.
-                                  item.selected
-                                    ? 'text-primary-fg/75'
-                                    : 'text-gray-400 dark:text-gray-500',
+                                  item.selected ? 'text-primary-fg/75' : 'text-muted',
                                 )}
                               >
                                 {item.description}
@@ -171,7 +169,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
                           <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
                         )}
                         {item.shortcut && (
-                          <kbd className="shrink-0 text-[10px] font-medium font-mono px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700/80 border border-line-muted text-gray-400 dark:text-gray-400">
+                          <kbd className="shrink-0 text-[10px] font-medium font-mono px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700/80 border border-line-muted text-subtle">
                             {item.shortcut}
                           </kbd>
                         )}

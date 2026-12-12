@@ -30,7 +30,7 @@ export function BottomNavigation({
   const themeStyles = {
     light: 'bg-surface border-t border-line text-gray-600 dark:text-gray-400',
     dark: 'bg-gray-900 text-gray-400 border-t border-gray-800',
-    primary: 'bg-blue-600 text-blue-100 border-t border-blue-700',
+    primary: 'bg-primary text-white border-t border-primary-hover',
   }[theme]
 
   return (
@@ -51,7 +51,7 @@ export function BottomNavigation({
         const showLabelText = showLabels === 'always' || (showLabels === 'active' && isActive)
 
         const activeItemColor = {
-          light: 'text-blue-600 dark:text-blue-400 font-bold',
+          light: 'text-primary-fg font-bold',
           dark: 'text-white font-bold',
           primary: 'text-white font-bold',
         }[theme]
@@ -60,19 +60,18 @@ export function BottomNavigation({
           light:
             'text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 font-medium',
           dark: 'text-gray-400 hover:text-gray-200 font-medium',
-          primary: 'text-blue-200 hover:text-white font-medium',
+          primary: 'text-white font-medium',
         }[theme]
 
         const pillActiveStyles = {
-          light:
-            'bg-blue-100 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 shadow-xs scale-105',
+          light: 'bg-primary-subtle text-primary-fg shadow-xs scale-105',
           dark: 'bg-gray-800 text-white ring-1 ring-gray-700 shadow-xs scale-105',
           primary: 'bg-white/25 text-white shadow-xs scale-105',
         }[theme]
 
         const badgeColor = {
           danger: 'bg-red-500 text-white',
-          info: 'bg-blue-500 text-white',
+          info: 'bg-info text-white',
           success: 'bg-emerald-500 text-white',
         }[item.badgeVariant || 'danger']
 
@@ -104,7 +103,7 @@ export function BottomNavigation({
               <span
                 className={buildClassName(
                   'absolute -top-[1px] h-0.75 w-9 rounded-full transition-all duration-200 z-10',
-                  theme === 'primary' ? 'bg-white' : 'bg-blue-600 dark:bg-blue-400',
+                  theme === 'primary' ? 'bg-white' : 'bg-primary',
                 )}
               />
             )}
@@ -161,7 +160,7 @@ export function BottomNavigation({
               <span
                 className={buildClassName(
                   'size-1.5 rounded-full mt-1 transition-all duration-200',
-                  theme === 'primary' ? 'bg-white' : 'bg-blue-600 dark:bg-blue-400',
+                  theme === 'primary' ? 'bg-white' : 'bg-primary',
                 )}
               />
             )}

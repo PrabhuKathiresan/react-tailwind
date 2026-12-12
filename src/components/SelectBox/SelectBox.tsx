@@ -496,7 +496,7 @@ export const SelectBox = forwardRef(
           {renderOption ? (
             renderOption(option, Boolean(isOptSelected))
           ) : (
-            <div className="flex items-center justify-between gap-2 text-gray-900 dark:text-white group-data-[selected]:text-blue-600">
+            <div className="flex items-center justify-between gap-2 text-fg group-data-[selected]:text-primary-fg">
               <div className="min-w-0">
                 <span className="block text-sm/6 break-words">{getDisplayValue(option)}</span>
                 {optionDescription(option) && (
@@ -593,7 +593,7 @@ export const SelectBox = forwardRef(
                 {hasLeftGroup && (
                   <span
                     className={buildClassName(
-                      'absolute left-0 top-0 h-full flex items-center justify-center text-gray-400 dark:text-gray-500',
+                      'absolute left-0 top-0 h-full flex items-center justify-center text-muted',
                       currentSize.group,
                     )}
                   >
@@ -616,7 +616,7 @@ export const SelectBox = forwardRef(
                   ))}
 
                 <ComboboxInput
-                  className="outline-none flex-1 dark:placeholder-gray-400 placeholder-gray-400 bg-transparent"
+                  className="outline-none flex-1 placeholder:text-muted bg-transparent"
                   aria-label={name}
                   value={query}
                   autoComplete="off"
@@ -668,7 +668,7 @@ export const SelectBox = forwardRef(
                 {hasLeftGroup && (
                   <span
                     className={buildClassName(
-                      'absolute left-0 top-0 h-full flex items-center justify-center text-gray-400 dark:text-gray-500 z-10',
+                      'absolute left-0 top-0 h-full flex items-center justify-center text-muted z-10',
                       currentSize.group,
                     )}
                   >
@@ -770,11 +770,11 @@ export const SelectBox = forwardRef(
                   <button
                     type="button"
                     onClick={handleToggleSelectAll}
-                    className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-primary-fg hover:underline cursor-pointer"
                   >
                     {isAllSelected ? 'Deselect All' : 'Select All'}
                   </button>
-                  <span className="text-[11px] font-medium text-gray-400">
+                  <span className="text-[11px] font-medium text-muted">
                     {Array.isArray(normalizedSelected) ? normalizedSelected.length : 0} of{' '}
                     {allOptions.length}
                   </span>
@@ -803,7 +803,7 @@ export const SelectBox = forwardRef(
                       <ComboboxOption
                         key={`freetext-${query.trim()}`}
                         value={createFreeTextOption(query.trim()) as any}
-                        className="group flex items-center gap-2 rounded-lg py-1.5 px-3 select-none text-sm data-[focus]:bg-blue-50 dark:data-[focus]:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-medium cursor-pointer w-full"
+                        className="group flex items-center gap-2 rounded-lg py-1.5 px-3 select-none text-sm data-[focus]:bg-primary-subtle text-primary-fg font-medium cursor-pointer w-full"
                         data-testid="freetext-option"
                       >
                         <span>Use "{query.trim()}"</span>
@@ -814,7 +814,7 @@ export const SelectBox = forwardRef(
                   {filteredGroups
                     ? filteredGroups.map((grp, gIdx) => (
                         <div key={gIdx}>
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 px-3 py-1 select-none">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-muted px-3 py-1 select-none">
                             {grp.group}
                           </div>
                           {grp.options.map(renderOptionItem)}

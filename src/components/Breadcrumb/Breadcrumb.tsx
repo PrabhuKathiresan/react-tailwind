@@ -158,7 +158,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>((props, ref) 
           <a
             href={item.to}
             className={buildClassName(
-              'hover:text-blue-600 dark:hover:text-blue-400 transition-colors',
+              'hover:text-primary-fg transition-colors',
               itemClass,
               item.className,
             )}

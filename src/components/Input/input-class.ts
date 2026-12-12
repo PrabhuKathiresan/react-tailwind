@@ -39,7 +39,7 @@ export function fieldStateClass({
   if (disabled)
     return 'pointer-events-none bg-surface-sunken text-muted placeholder:text-muted outline-line-muted'
   if (readOnly) return 'bg-surface-muted text-fg placeholder:text-muted outline-line-muted'
-  return 'bg-field text-fg placeholder:text-gray-400 outline-line'
+  return 'bg-field text-fg placeholder:text-muted outline-line'
 }
 
 /**

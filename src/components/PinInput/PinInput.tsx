@@ -130,7 +130,7 @@ export function PinInput({
                   : error
                     ? 'bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400 outline-red-500 focus:outline-red-500 focus:outline-2 focus:-outline-offset-2'
                     : isFilled
-                      ? 'bg-blue-50/30 dark:bg-blue-950/30 text-gray-900 dark:text-white outline-blue-500 dark:outline-blue-400 focus:outline-focus-ring focus:outline-2 focus:-outline-offset-2'
+                      ? 'bg-primary-subtle/30 text-gray-900 dark:text-white outline-primary-ring focus:outline-focus-ring focus:outline-2 focus:-outline-offset-2'
                       : 'bg-surface-raised text-gray-900 dark:text-white outline-line focus:outline-focus-ring focus:outline-2 focus:-outline-offset-2',
                 inputClass,
               )}

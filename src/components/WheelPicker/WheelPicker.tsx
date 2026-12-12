@@ -98,7 +98,7 @@ function SingleWheelColumn({
               'flex items-center justify-center font-semibold snap-center transition-all duration-150 cursor-pointer',
               opt.disabled && 'opacity-30 cursor-not-allowed',
               isSelected
-                ? 'text-blue-600 dark:text-blue-400 text-sm font-bold scale-105'
+                ? 'text-primary-fg text-sm font-bold scale-105'
                 : 'text-gray-500 dark:text-gray-400 text-xs hover:text-gray-800 dark:hover:text-gray-200',
             )}
             style={{ height: `${itemHeight}px` }}
@@ -140,7 +140,7 @@ export function WheelPicker({
     >
       {/* Center Highlight Selection Window */}
       <div
-        className="absolute inset-x-2 rounded-xl bg-gray-100/90 dark:bg-gray-800/90 border border-blue-500/20 dark:border-blue-400/20 z-0 pointer-events-none"
+        className="absolute inset-x-2 rounded-xl bg-gray-100/90 dark:bg-gray-800/90 border border-primary/20 z-0 pointer-events-none"
         style={{
           height: `${itemHeight}px`,
           top: `${highlightTop}px`,

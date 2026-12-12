@@ -51,7 +51,7 @@ function SortIcon() {
 function CheckIcon() {
   return (
     <svg
-      className="size-4 text-blue-600 dark:text-blue-400 shrink-0"
+      className="size-4 text-primary-fg shrink-0"
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
@@ -357,7 +357,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
                   <FilterIcon />
                   <span>Filters</span>
                   {activeFilterCount > 0 && (
-                    <span className="ml-1 size-4 rounded-full bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">
+                    <span className="ml-1 size-4 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">
                       {activeFilterCount}
                     </span>
                   )}
@@ -489,7 +489,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
                   className={buildClassName(
                     'w-full flex items-center justify-between p-3.5 rounded-xl text-left transition-colors cursor-pointer',
                     isSelected
-                      ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-semibold'
+                      ? 'bg-primary-subtle text-primary-fg font-semibold'
                       : 'hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium',
                   )}
                   data-testid={`data-list-sort-opt-${opt.value || 'default'}`}
@@ -513,7 +513,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
             />
             <span>Select All Items</span>
           </label>
-          <span className="text-gray-400 font-semibold">
+          <span className="text-muted font-semibold">
             {selectedKeys.length} of {processedItems.length}
           </span>
         </div>
@@ -522,11 +522,11 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
       {/* Items List */}
       <div className="space-y-3">
         {loading ? (
-          <div className="p-8 text-center text-sm text-gray-500 bg-surface-raised rounded-xl border border-line">
+          <div className="p-8 text-center text-sm text-muted bg-surface-raised rounded-xl border border-line">
             Loading items...
           </div>
         ) : processedItems.length === 0 ? (
-          <div className="p-8 text-center text-sm text-gray-500 bg-surface-raised rounded-xl border border-line">
+          <div className="p-8 text-center text-sm text-muted bg-surface-raised rounded-xl border border-line">
             {emptyMessage}
           </div>
         ) : (
@@ -543,8 +543,8 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
                 onClick={() => onItemClick?.(item, idx)}
                 className={buildClassName(
                   'p-4 bg-surface-raised rounded-xl border border-line shadow-xs space-y-3 transition-colors',
-                  onItemClick && 'cursor-pointer hover:border-blue-500/50',
-                  selected && 'ring-2 ring-blue-500/50 bg-blue-50/20 dark:bg-blue-950/20',
+                  onItemClick && 'cursor-pointer hover:border-primary/50',
+                  selected && 'ring-2 ring-primary-ring/50 bg-primary-subtle/20',
                   customClass,
                 )}
                 data-testid={`data-list-item-${key}`}
@@ -590,9 +590,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
                       if (val === null || val === undefined || val === '') return null
                       return (
                         <div key={String(col.name)} className="min-w-0">
-                          <span className="text-gray-400 dark:text-gray-500 font-medium block truncate">
-                            {col.label}
-                          </span>
+                          <span className="text-muted font-medium block truncate">{col.label}</span>
                           <span className="text-gray-800 dark:text-gray-200 font-semibold block truncate mt-0.5">
                             {val}
                           </span>

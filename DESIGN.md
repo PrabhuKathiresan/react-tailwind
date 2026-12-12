@@ -181,7 +181,7 @@ Each status has a solid color, a readable text color (`-fg`) and a pale fill (`-
 
 - **Ink** (#111827, `fg`): headings and body text.
 - **Slate** (#4b5563, `subtle`): labels and supporting copy.
-- **Pencil** (#6b7280, `muted`): hints and captions.
+- **Pencil** (#6b7280, `muted`): hints, captions and placeholders.
 - **Hairline** (#e5e7eb, `line`) and **Faint Hairline** (#f3f4f6, `line-muted`): container outlines and dividers.
 - **Canvas** (#f9fafb, `canvas`): the page behind everything.
 - **Surface** (#ffffff, `surface`): cards, tables and page sections.
@@ -205,7 +205,7 @@ Applied by a `.dark` class. Layers get lighter as they rise.
 | `line`           | #374151    |
 | `fg`             | #f3f4f6    |
 | `subtle`         | #d1d5db    |
-| `muted`          | #9ca3af    |
+| `muted`          | #a7aeba    |
 | `primary`        | #2c6cee    |
 | `primary-fg`     | #93c5fd    |
 | `primary-subtle` | #172554    |

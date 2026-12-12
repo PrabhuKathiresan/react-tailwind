@@ -120,7 +120,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, r
       )}
       <div className="relative">
         {hasLeftGroup && (
-          <span className="absolute top-2.5 left-3 flex items-center justify-center text-gray-400 dark:text-gray-500">
+          <span className="absolute top-2.5 left-3 flex items-center justify-center text-muted">
             {leftGroup}
           </span>
         )}
@@ -152,7 +152,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, r
           )}
         />
         {hasRightGroup && (
-          <span className="absolute end-3 top-2.5 flex items-center justify-center text-gray-400 dark:text-gray-500">
+          <span className="absolute end-3 top-2.5 flex items-center justify-center text-muted">
             {rightGroup}
           </span>
         )}
@@ -177,9 +177,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>((props, r
             <span
               className={buildClassName(
                 'text-[11px] font-medium shrink-0 ml-auto',
-                maxLength && charLength >= maxLength
-                  ? 'text-red-500 font-semibold'
-                  : 'text-gray-400 dark:text-gray-500',
+                maxLength && charLength >= maxLength ? 'text-red-500 font-semibold' : 'text-muted',
               )}
             >
               {charLength}

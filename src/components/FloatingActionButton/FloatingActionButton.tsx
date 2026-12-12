@@ -70,8 +70,7 @@ export function FloatingActionButton({
   }[position]
 
   const variantClasses = {
-    primary:
-      'bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white shadow-lg shadow-blue-600/30',
+    primary: 'bg-primary hover:bg-primary-hover text-white shadow-lg shadow-primary/30',
     secondary:
       'bg-surface-raised hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-100 border border-line shadow-lg',
     danger: 'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-lg shadow-red-600/30',
@@ -134,7 +133,7 @@ export function FloatingActionButton({
                     (isDanger
                       ? 'bg-red-600 text-white hover:bg-red-700'
                       : isPrimary
-                        ? 'bg-blue-600 text-white hover:bg-blue-700'
+                        ? 'bg-primary text-white hover:bg-primary-hover'
                         : 'bg-surface-raised text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 border border-line'),
                 )}
                 data-testid={`fab-action-${action.id}`}

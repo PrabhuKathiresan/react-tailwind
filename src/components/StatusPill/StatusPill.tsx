@@ -16,8 +16,8 @@ const THEME_PILL_CLASS: Record<string, { bg: string; dot: string }> = {
     dot: 'bg-rose-500',
   },
   info: {
-    bg: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20 dark:border-blue-500/30',
-    dot: 'bg-blue-500',
+    bg: 'bg-info/10 text-info-fg border-info/20 dark:border-info/30',
+    dot: 'bg-info',
   },
   secondary: {
     bg: 'bg-gray-500/10 text-gray-600 dark:text-gray-400 border-gray-500/20 dark:border-gray-500/30',
