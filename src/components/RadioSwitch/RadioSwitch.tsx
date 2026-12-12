@@ -129,14 +129,21 @@ export const RadioSwitch = <T extends string = string>({
       const rect = activeEl.getBoundingClientRect()
       const animate = placedFor.current !== null && placedFor.current !== selected
       placedFor.current = selected
-      setStyle({
-        left: activeEl.offsetLeft || rect.left - parentRect.left,
-        top: activeEl.offsetTop || rect.top - parentRect.top,
-        width: activeEl.offsetWidth || rect.width,
-        height: activeEl.offsetHeight || rect.height,
-        ready: true,
-        animate,
-      })
+      const left = activeEl.offsetLeft || rect.left - parentRect.left
+      const top = activeEl.offsetTop || rect.top - parentRect.top
+      const width = activeEl.offsetWidth || rect.width
+      const height = activeEl.offsetHeight || rect.height
+      setStyle((current) =>
+        // Already there: keep a slide that's under way. The observer also reports once each time
+        // it starts, right after the choice changes.
+        current.ready &&
+        current.left === left &&
+        current.top === top &&
+        current.width === width &&
+        current.height === height
+          ? current
+          : { left, top, width, height, ready: true, animate },
+      )
     }
 
     updatePosition()
@@ -244,6 +251,10 @@ export const RadioSwitch = <T extends string = string>({
             className={buildClassName(
               'relative z-10 appearance-none m-0 select-none group flex flex-col items-center justify-center w-full text-center font-semibold',
               'transition-[color,background-color,transform] duration-300 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
+              // The label changes colour as the highlight passes under it: sooner or later, it's
+              // briefly unreadable.
+              isSelected &&
+                '[transition-delay:50ms,0ms,0ms] [transition-duration:100ms,300ms,300ms]',
               // A light press, so a tap registers before the highlight lands.
               !disabledState && 'active:scale-[0.97]',
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-ring',
