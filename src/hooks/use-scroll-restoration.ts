@@ -7,6 +7,7 @@ const positions = new Map<string, number>()
 // going back finds the same key while a fresh visit gets a new one and starts
 // at the top. Without one, the path stands in.
 const entryKey = () => {
+  if (typeof window === 'undefined') return '' // on a server; the browser works out its own
   const state = window.history.state as { key?: string } | null
   return state?.key ?? window.location.pathname
 }

@@ -6,7 +6,7 @@ import { configure } from '@testing-library/react'
 import { mockAnimationsApi } from 'jsdom-testing-mocks'
 
 // Silence HeadlessUI animation warning
-mockAnimationsApi()
+if (typeof window !== 'undefined') mockAnimationsApi()
 
 configure({
   // throw helpful errors for act() warnings
