@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.23.1 (2026-12-12)</small>
+
+* Merge pull request #61 from PrabhuKathiresan/docs/site-refresh ([274781cee74a54cbe45393a090ed2889a37654a8](https://github.com/PrabhuKathiresan/react-tailwind/commit/274781cee74a54cbe45393a090ed2889a37654a8)), closes [#61](https://github.com/PrabhuKathiresan/react-tailwind/issues/61)
+* docs(site): new home, installation and colours pages ([9b9303e3f68132febc1c01913e0945cba7d1f6e4](https://github.com/PrabhuKathiresan/react-tailwind/commit/9b9303e3f68132febc1c01913e0945cba7d1f6e4))
+* fix(Toast): fill the width on phones and cap the height ([c3eef9ddf9693233b4c2af55e8de0a6c2ef54aff](https://github.com/PrabhuKathiresan/react-tailwind/commit/c3eef9ddf9693233b4c2af55e8de0a6c2ef54aff))
+
 ## 1.23.0 (2026-12-12)
 
 * Merge pull request #60 from PrabhuKathiresan/feat/deprecate-segmented-control ([fedd5a0777d2dee3c510c7bbb4ccf7cce3805438](https://github.com/PrabhuKathiresan/react-tailwind/commit/fedd5a0777d2dee3c510c7bbb4ccf7cce3805438)), closes [#60](https://github.com/PrabhuKathiresan/react-tailwind/issues/60)
