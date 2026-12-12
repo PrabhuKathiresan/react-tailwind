@@ -18,16 +18,16 @@ const SIZE_CONTAINER_CLASS: Record<RadioSwitchSize, string> = {
 
 const SIZE_ITEM_CLASS: Record<RadioSwitchSize, string> = {
   xs: 'px-2.5 py-1 text-xs rounded',
-  sm: 'px-4 py-[7px] text-xs rounded-md min-w-[64px]',
-  md: 'px-5 py-2.5 text-sm rounded-lg min-w-[76px]',
-  lg: 'px-7 py-3 text-base rounded-xl min-w-[92px]',
+  sm: 'px-1.5 sm:px-4 py-[7px] text-xs rounded-md min-w-[64px]',
+  md: 'px-1.5 sm:px-5 py-2.5 text-sm rounded-lg min-w-[76px]',
+  lg: 'px-2 sm:px-7 py-3 text-base rounded-xl min-w-[92px]',
 }
 
 const SIZE_ITEM_DESC_CLASS: Record<RadioSwitchSize, string> = {
   xs: 'px-2.5 py-1 text-xs rounded',
-  sm: 'px-4 py-2.5 text-xs rounded-md min-w-[80px]',
-  md: 'px-5 py-3 text-sm rounded-lg min-w-[96px]',
-  lg: 'px-7 py-3.5 text-base rounded-xl min-w-[112px]',
+  sm: 'px-1.5 sm:px-4 py-2.5 text-xs rounded-md min-w-[80px]',
+  md: 'px-1.5 sm:px-5 py-3 text-sm rounded-lg min-w-[96px]',
+  lg: 'px-2 sm:px-7 py-3.5 text-base rounded-xl min-w-[112px]',
 }
 
 const SIZE_RADIUS_CLASS: Record<RadioSwitchSize, string> = {
@@ -258,16 +258,16 @@ export const RadioSwitch = <T extends string = string>({
             {getDescription(item) ? (
               <div
                 className={buildClassName(
-                  'flex flex-col items-center justify-center gap-1',
+                  'flex flex-col items-center justify-center gap-1 max-w-full',
                   contentClass,
                 )}
               >
-                <span className="font-semibold leading-tight text-center truncate">
+                <span className="font-semibold leading-tight text-center max-w-full break-words">
                   {getLabel(item)}
                 </span>
                 <span
                   className={buildClassName(
-                    'text-[12px] leading-tight opacity-80 font-normal text-center truncate',
+                    'text-[12px] leading-tight opacity-80 font-normal text-center max-w-full break-words',
                     descriptionClass,
                   )}
                 >
@@ -275,7 +275,12 @@ export const RadioSwitch = <T extends string = string>({
                 </span>
               </div>
             ) : (
-              <span className={buildClassName('truncate leading-tight text-center', contentClass)}>
+              <span
+                className={buildClassName(
+                  'max-w-full break-words leading-tight text-center',
+                  contentClass,
+                )}
+              >
                 {getLabel(item)}
               </span>
             )}
