@@ -20,7 +20,7 @@ export interface ListViewLoadMore {
 export interface ListViewProps<T> {
   /** The records to show, in order. */
   items: T[]
-  /** While the first page loads: a spinner instead of rows. */
+  /** While the first page loads: placeholder rows on the list's surface, announced as "Loading…". */
   isLoading: boolean
   /** Shown when there are no records, e.g. "No invoices yet" or "No invoices found". */
   emptyTitle: string
