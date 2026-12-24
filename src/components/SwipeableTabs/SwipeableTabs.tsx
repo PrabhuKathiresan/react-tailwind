@@ -29,8 +29,10 @@ export function SwipeableTabs({
   const tabId = (id: string) => `${baseId}-tab-${id}`
   const panelId = (id: string) => `${baseId}-panel-${id}`
   // A panel mounts the first time it's opened and then stays, so its state survives a switch.
-  const opened = useRef(new Set<string>())
-  opened.current.add(items[activeIndex]?.id ?? '')
+  const openId = items[activeIndex]?.id ?? ''
+  const [opened, setOpened] = useState(() => new Set([openId]))
+  // Adjusted while rendering (React's pattern for state that follows a prop), so the panel shows at once.
+  if (!opened.has(openId)) setOpened(new Set(opened).add(openId))
 
   const touchStartX = useRef<number>(0)
   const touchStartY = useRef<number>(0)
@@ -240,7 +242,7 @@ export function SwipeableTabs({
                 )}
                 data-testid={`swipeable-tab-panel-${item.id}`}
               >
-                {opened.current.has(item.id) && item.content}
+                {opened.has(item.id) && item.content}
               </div>
             )
           })}
