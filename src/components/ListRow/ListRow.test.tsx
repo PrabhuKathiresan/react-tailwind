@@ -92,4 +92,12 @@ describe('ListRow', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Edit Freight' }))
     expect(onOpen).toHaveBeenCalled()
   })
+
+  it('cuts a long title short, unless it may wrap', () => {
+    const { rerender } = renderRow({})
+    expect(screen.getByText('Sharma Traders')).toHaveClass('truncate')
+    rerender(<ListRow title="Sharma Traders" wrapTitle />)
+    expect(screen.getByText('Sharma Traders')).not.toHaveClass('truncate')
+    expect(screen.getByText('Sharma Traders')).toHaveClass('break-words')
+  })
 })
