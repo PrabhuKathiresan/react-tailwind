@@ -42,6 +42,8 @@ export interface ListRowProps {
   openLabel?: string
   /** Main line, e.g. the document number. */
   title: ReactNode
+  /** Lets a long title run onto more lines instead of being cut short with an ellipsis. */
+  wrapTitle?: boolean
   /** Shown after the title, e.g. a status pill. */
   titleAdornment?: ReactNode
   /** Second line, e.g. "Customer · date". Wraps to two lines rather than truncating. */

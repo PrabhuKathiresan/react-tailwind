@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react'
+import React, { useId, useState, useRef } from 'react'
 import type { SwipeableTabsProps, SwipeableTabItem } from './SwipeableTabs.types'
 import { buildClassName } from '../../utils/build-classname'
 
@@ -10,6 +10,7 @@ export function SwipeableTabs({
   swipeable = true,
   threshold = 50,
   headerVariant = 'default',
+  stretch = false,
   containerClass = '',
   headerClass = '',
   contentClass = '',
@@ -23,6 +24,15 @@ export function SwipeableTabs({
     0,
     items.findIndex((item) => item.id === activeId),
   )
+
+  const baseId = useId()
+  const tabId = (id: string) => `${baseId}-tab-${id}`
+  const panelId = (id: string) => `${baseId}-panel-${id}`
+  // A panel mounts the first time it's opened and then stays, so its state survives a switch.
+  const openId = items[activeIndex]?.id ?? ''
+  const [opened, setOpened] = useState(() => new Set([openId]))
+  // Adjusted while rendering (React's pattern for state that follows a prop), so the panel shows at once.
+  if (!opened.has(openId)) setOpened(new Set(opened).add(openId))
 
   const touchStartX = useRef<number>(0)
   const touchStartY = useRef<number>(0)
@@ -98,15 +108,24 @@ export function SwipeableTabs({
             'p-1 bg-gray-100 dark:bg-gray-800/80 rounded-2xl border-none gap-0',
           headerClass,
         )}
+        role="tablist"
         data-testid="swipeable-tabs-header"
       >
-        {items.map((item) => {
-          const isActive = item.id === activeId
+        {items.map((item, index) => {
+          const isActive = index === activeIndex
+          const tabProps = {
+            id: tabId(item.id),
+            role: 'tab',
+            'aria-selected': isActive,
+            'aria-controls': panelId(item.id),
+            tabIndex: isActive ? 0 : -1,
+          } as const
 
           if (headerVariant === 'segmented') {
             return (
               <button
                 key={item.id}
+                {...tabProps}
                 type="button"
                 disabled={item.disabled}
                 onClick={() => handleTabChange(item)}
@@ -134,11 +153,13 @@ export function SwipeableTabs({
             return (
               <button
                 key={item.id}
+                {...tabProps}
                 type="button"
                 disabled={item.disabled}
                 onClick={() => handleTabChange(item)}
                 className={buildClassName(
                   'flex items-center justify-center gap-1.5 py-1.5 px-3.5 rounded-full text-xs font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap',
+                  stretch && 'flex-1',
                   item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
                   isActive
                     ? 'bg-primary text-white shadow-xs'
@@ -161,11 +182,14 @@ export function SwipeableTabs({
           return (
             <button
               key={item.id}
+              {...tabProps}
               type="button"
               disabled={item.disabled}
               onClick={() => handleTabChange(item)}
               className={buildClassName(
-                'flex items-center justify-center gap-1.5 py-2.5 px-4 text-xs font-semibold transition-all duration-150 cursor-pointer relative whitespace-nowrap border-b-2 -mb-px',
+                // Sized as Tabs' labels, so the two read alike side by side.
+                'flex items-center justify-center gap-1.5 py-2.5 px-4 text-sm font-medium transition-all duration-150 cursor-pointer relative whitespace-nowrap border-b-2 -mb-px',
+                stretch && 'flex-1',
                 item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
                 isActive
                   ? 'border-primary text-primary-fg'
@@ -194,19 +218,34 @@ export function SwipeableTabs({
         data-testid="swipeable-tabs-viewport"
       >
         <div
-          className="flex w-full transition-transform duration-300 ease-out"
+          // Each panel at its own height, so the strip is as tall as the open one.
+          className="flex w-full items-start transition-transform duration-300 ease-out"
           style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           data-testid="swipeable-tabs-track"
         >
-          {items.map((item) => (
-            <div
-              key={item.id}
-              className="w-full shrink-0 min-w-full"
-              data-testid={`swipeable-tab-panel-${item.id}`}
-            >
-              {item.content}
-            </div>
-          ))}
+          {items.map((item, index) => {
+            const isActive = index === activeIndex
+            return (
+              <div
+                key={item.id}
+                id={panelId(item.id)}
+                role="tabpanel"
+                aria-labelledby={tabId(item.id)}
+                // Off screen: no height, and inert keeps Tab and screen readers out. Set on the
+                // element, since React 18 and 19 treat the inert prop differently.
+                ref={(element) => {
+                  element?.toggleAttribute('inert', !isActive)
+                }}
+                className={buildClassName(
+                  'w-full shrink-0 min-w-full',
+                  !isActive && 'h-0 overflow-hidden',
+                )}
+                data-testid={`swipeable-tab-panel-${item.id}`}
+              >
+                {opened.has(item.id) && item.content}
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>

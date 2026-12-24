@@ -196,6 +196,7 @@ export default function SwipeableTabsDocsPage() {
         initialProps: {
           headerVariant: 'default',
           swipeable: true,
+          stretch: false,
         },
       }}
       examples={examples}
