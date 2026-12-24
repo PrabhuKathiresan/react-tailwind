@@ -42,6 +42,7 @@ export const ListRow = ({
   onOpen,
   openLabel,
   title,
+  wrapTitle = false,
   titleAdornment,
   meta,
   trailing,
@@ -54,9 +55,14 @@ export const ListRow = ({
 }: ListRowProps) => {
   const content = (
     <>
-      <div className="flex items-center justify-between gap-3">
+      <div
+        className={buildClassName(
+          'flex justify-between gap-3',
+          wrapTitle ? 'items-start' : 'items-center',
+        )}
+      >
         <div className="flex min-w-0 items-center gap-2">
-          <TextContent strong className="truncate">
+          <TextContent strong className={wrapTitle ? 'break-words' : 'truncate'}>
             {title}
           </TextContent>
           {titleAdornment}
