@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.25.1 (2026-12-24)</small>
+
+* Merge pull request #67 from PrabhuKathiresan/fix/swipeable-tabs-stretch-fit ([82bbf5cd525afbc078e28277bffe2522e1b5c93b](https://github.com/PrabhuKathiresan/react-tailwind/commit/82bbf5cd525afbc078e28277bffe2522e1b5c93b)), closes [#67](https://github.com/PrabhuKathiresan/react-tailwind/issues/67)
+* fix(swipeable-tabs): stretched tabs fit narrow screens ([c3702fd0f05fdaf76b9c373cff2f2635f8865975](https://github.com/PrabhuKathiresan/react-tailwind/commit/c3702fd0f05fdaf76b9c373cff2f2635f8865975))
+
 ## 1.25.0 (2026-12-24)
 
 * Merge pull request #65 from PrabhuKathiresan/feat/swipeable-tabs-lazy-panels ([b9e461304a722b81e8b45f22aed69e560f40e39a](https://github.com/PrabhuKathiresan/react-tailwind/commit/b9e461304a722b81e8b45f22aed69e560f40e39a)), closes [#65](https://github.com/PrabhuKathiresan/react-tailwind/issues/65)
