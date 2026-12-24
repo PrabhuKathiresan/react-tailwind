@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented here.
 
+## 1.25.0 (2026-12-24)
+
+* Merge pull request #65 from PrabhuKathiresan/feat/swipeable-tabs-lazy-panels ([b9e461304a722b81e8b45f22aed69e560f40e39a](https://github.com/PrabhuKathiresan/react-tailwind/commit/b9e461304a722b81e8b45f22aed69e560f40e39a)), closes [#65](https://github.com/PrabhuKathiresan/react-tailwind/issues/65)
+* feat(list-row): wrapTitle lets a long title run onto more lines ([26a0a4bedb2ce0d569b3acf91979d09eb7493d07](https://github.com/PrabhuKathiresan/react-tailwind/commit/26a0a4bedb2ce0d569b3acf91979d09eb7493d07))
+* feat(swipeable-tabs): mount panels on first open, size to the open panel ([9a1f719fbff27aa2045839ea2fb2bfeed30e49b7](https://github.com/PrabhuKathiresan/react-tailwind/commit/9a1f719fbff27aa2045839ea2fb2bfeed30e49b7))
+* fix(swipeable-tabs): keep opened panels in state, not a ref read in render ([8a03103d814eacfbd43f1b0b0d15b742d66962e5](https://github.com/PrabhuKathiresan/react-tailwind/commit/8a03103d814eacfbd43f1b0b0d15b742d66962e5))
+
 ## 1.24.0 (2026-12-12)
 
 * Merge pull request #63 from PrabhuKathiresan/chore/google-site-verification ([b9c75f5bcf7d008be2f966b728e6b01cd9559226](https://github.com/PrabhuKathiresan/react-tailwind/commit/b9c75f5bcf7d008be2f966b728e6b01cd9559226)), closes [#63](https://github.com/PrabhuKathiresan/react-tailwind/issues/63)
