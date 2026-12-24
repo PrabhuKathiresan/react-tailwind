@@ -56,4 +56,33 @@ describe('SwipeableTabs', () => {
 
     expect(onChangeMock).toHaveBeenCalledWith('tab1')
   })
+
+  test('mounts a panel the first time it opens, and keeps it', () => {
+    render(<SwipeableTabs items={items} defaultActiveId="tab1" />)
+
+    expect(screen.queryByTestId('panel-2')).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: 'Tab 2' }))
+    expect(screen.getByTestId('panel-2')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('tab', { name: 'Tab 1' }))
+    expect(screen.getByTestId('panel-2')).toBeInTheDocument()
+  })
+
+  test('names its tabs and panels, and keeps closed panels out of reach', () => {
+    render(<SwipeableTabs items={items} defaultActiveId="tab1" />)
+
+    const tab = screen.getByRole('tab', { name: 'Tab 1' })
+    expect(tab).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'false')
+    const panel = screen.getByRole('tabpanel', { name: 'Tab 1' })
+    expect(tab).toHaveAttribute('aria-controls', panel.id)
+    expect(panel).not.toHaveAttribute('inert')
+    expect(screen.getByTestId('swipeable-tab-panel-tab2')).toHaveAttribute('inert')
+    expect(screen.getByTestId('swipeable-tab-panel-tab2')).toHaveClass('h-0')
+  })
+
+  test('spreads the tabs across the header when stretched', () => {
+    render(<SwipeableTabs items={items} stretch />)
+
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveClass('flex-1')
+  })
 })

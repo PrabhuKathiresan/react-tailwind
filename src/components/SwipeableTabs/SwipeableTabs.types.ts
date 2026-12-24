@@ -32,6 +32,8 @@ export interface SwipeableTabsProps {
   threshold?: number
   /** Visual tab header variant ('default' | 'pills' | 'segmented', default: 'default') */
   headerVariant?: SwipeableTabsHeaderVariant
+  /** Spreads the tabs evenly across the header (default: false) */
+  stretch?: boolean
   /** Outer container class string */
   containerClass?: string
   /** Tab header row class string */
