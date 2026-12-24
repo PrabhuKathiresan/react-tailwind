@@ -103,7 +103,9 @@ export function SwipeableTabs({
       {/* Header Tabs Navigation Bar */}
       <div
         className={buildClassName(
-          'w-full flex items-center gap-1 border-b border-line overflow-x-auto no-scrollbar select-none',
+          'w-full flex items-center border-b border-line overflow-x-auto no-scrollbar select-none',
+          // Stretched tabs share the width with no gaps, so five short labels fit a 320px screen.
+          stretch && headerVariant === 'default' ? 'gap-0' : 'gap-1',
           headerVariant === 'segmented' &&
             'p-1 bg-gray-100 dark:bg-gray-800/80 rounded-2xl border-none gap-0',
           headerClass,
@@ -188,8 +190,8 @@ export function SwipeableTabs({
               onClick={() => handleTabChange(item)}
               className={buildClassName(
                 // Sized as Tabs' labels, so the two read alike side by side.
-                'flex items-center justify-center gap-1.5 py-2.5 px-4 text-sm font-medium transition-all duration-150 cursor-pointer relative whitespace-nowrap border-b-2 -mb-px',
-                stretch && 'flex-1',
+                'flex items-center justify-center gap-1.5 py-2.5 text-sm font-medium transition-all duration-150 cursor-pointer relative whitespace-nowrap border-b-2 -mb-px',
+                stretch ? 'flex-1 px-2' : 'px-4',
                 item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
                 isActive
                   ? 'border-primary text-primary-fg'

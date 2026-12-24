@@ -83,6 +83,8 @@ describe('SwipeableTabs', () => {
   test('spreads the tabs across the header when stretched', () => {
     render(<SwipeableTabs items={items} stretch />)
 
-    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveClass('flex-1')
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toHaveClass('flex-1', 'px-2')
+    // No gaps between stretched tabs, so more fit a narrow screen.
+    expect(screen.getByRole('tablist')).toHaveClass('gap-0')
   })
 })
