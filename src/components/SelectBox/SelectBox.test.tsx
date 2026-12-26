@@ -8,7 +8,9 @@ jest.mock('@headlessui/react', () => {
   const actual = jest.requireActual('@headlessui/react')
   return {
     ...actual,
-    Transition: ({ children }: any) => children,
+    // The bottom sheet's Transition (the Drawer's, with `appear`) is the real one: its Dialog
+    // takes its open state from it.
+    Transition: (props: any) => (props.appear ? <actual.Transition {...props} /> : props.children),
   }
 })
 

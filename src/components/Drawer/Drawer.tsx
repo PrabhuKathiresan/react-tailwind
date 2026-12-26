@@ -1,5 +1,5 @@
 import React from 'react'
-import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle, Transition } from '@headlessui/react'
 import { buildClassName } from '../../utils/build-classname'
 import { Button } from '../Button'
 import ChevronLeftIcon from '../Icons/ChevronLeft.svg'
@@ -149,184 +149,183 @@ export const Drawer: React.FC<DrawerProps> = ({
   }
 
   return (
-    <Dialog
-      open={isOpen}
-      as="div"
-      className="relative z-50 focus:outline-none"
-      onClose={handleDialogClose}
-      transition
-    >
-      {backdrop && (
-        <DialogBackdrop className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200" />
-      )}
+    // Our own Transition rather than Dialog's `transition`, for `appear`: Dialog's skips its
+    // enter when it mounts already open, so a drawer rendered only while open (or remounted
+    // per opening) would appear without sliding in. Dialog takes its open state from it.
+    <Transition show={isOpen} appear>
+      <Dialog as="div" className="relative z-50 focus:outline-none" onClose={handleDialogClose}>
+        {backdrop && (
+          <DialogBackdrop className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200" />
+        )}
 
-      {/* Pinned to all four edges rather than given a height: mobile browsers
+        {/* Pinned to all four edges rather than given a height: mobile browsers
           move fixed edges with the URL bar on every frame, while 100dvh only
           updates once its animation ends (the drawer briefly came up short).
           With the keyboard open it takes the visible area's offset and height. */}
-      <div
-        className="fixed inset-0"
-        style={
-          keyboardViewport
-            ? {
-                top: `${keyboardViewport.top}px`,
-                height: `${keyboardViewport.height}px`,
-                bottom: 'auto',
-              }
-            : undefined
-        }
-        data-testid="drawer-viewport"
-      >
-        <div className={buildClassName('flex', fullscreen ? 'h-full' : alignmentMap[align])}>
-          <DialogPanel
-            transition
-            className={buildClassName(
-              'w-full max-w-full bg-surface-raised shadow-xl flex flex-col min-w-0',
-              'overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] duration-200 ease-out data-[closed]:opacity-0',
-              ...(fullscreen
-                ? [
-                    'h-full data-[closed]:translate-y-4',
-                    // Focusing a field scrolls it into view; without this the browser lines it up
-                    // with the panel's top, under the sticky bar. Clears the bar (3.5rem, its
-                    // border and the status bar) and leaves room for the field's label.
-                    'scroll-pt-[calc(3.5rem+1px+env(safe-area-inset-top,0px)+2.25rem)]',
-                  ]
-                : [panelAlignmentMap[align], panelSizeMap[size], panelClass]),
-            )}
-            data-layout={fullscreen ? 'fullscreen' : undefined}
-          >
-            {/* Top drag handle indicator for mobile bottom sheet */}
-            {shouldShowDragHandle && (
-              <div
-                className="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600 mx-auto my-2.5 shrink-0 cursor-grab"
-                data-testid="drawer-drag-handle"
-              />
-            )}
+        <div
+          className="fixed inset-0"
+          style={
+            keyboardViewport
+              ? {
+                  top: `${keyboardViewport.top}px`,
+                  height: `${keyboardViewport.height}px`,
+                  bottom: 'auto',
+                }
+              : undefined
+          }
+          data-testid="drawer-viewport"
+        >
+          <div className={buildClassName('flex', fullscreen ? 'h-full' : alignmentMap[align])}>
+            <DialogPanel
+              transition
+              className={buildClassName(
+                'w-full max-w-full bg-surface-raised shadow-xl flex flex-col min-w-0',
+                'overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] duration-200 ease-out data-[closed]:opacity-0',
+                ...(fullscreen
+                  ? [
+                      'h-full data-[closed]:translate-y-4',
+                      // Focusing a field scrolls it into view; without this the browser lines it up
+                      // with the panel's top, under the sticky bar. Clears the bar (3.5rem, its
+                      // border and the status bar) and leaves room for the field's label.
+                      'scroll-pt-[calc(3.5rem+1px+env(safe-area-inset-top,0px)+2.25rem)]',
+                    ]
+                  : [panelAlignmentMap[align], panelSizeMap[size], panelClass]),
+              )}
+              data-layout={fullscreen ? 'fullscreen' : undefined}
+            >
+              {/* Top drag handle indicator for mobile bottom sheet */}
+              {shouldShowDragHandle && (
+                <div
+                  className="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-600 mx-auto my-2.5 shrink-0 cursor-grab"
+                  data-testid="drawer-drag-handle"
+                />
+              )}
 
-            {/* Phone full-screen bar: the only fixed part, so the fields keep the room. */}
-            {fullscreen && (
-              <div className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-1 border-b border-line bg-white pl-1 pr-3 pt-[env(safe-area-inset-top,0px)] box-content dark:bg-gray-800">
-                <Button
-                  iconOnly
-                  aria-label="Close"
-                  variant="plain"
-                  theme="secondary"
-                  onClick={onClose}
-                  className="shrink-0"
-                >
-                  <XIcon className="size-5" />
-                </Button>
-                {title && (
-                  <DialogTitle
-                    as="h3"
-                    className="min-w-0 flex-1 truncate text-base font-semibold text-gray-900 dark:text-white"
+              {/* Phone full-screen bar: the only fixed part, so the fields keep the room. */}
+              {fullscreen && (
+                <div className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-1 border-b border-line bg-white pl-1 pr-3 pt-[env(safe-area-inset-top,0px)] box-content dark:bg-gray-800">
+                  <Button
+                    iconOnly
+                    aria-label="Close"
+                    variant="plain"
+                    theme="secondary"
+                    onClick={onClose}
+                    className="shrink-0"
                   >
-                    {title}
-                  </DialogTitle>
-                )}
-                {headerAction && <div className="ml-auto shrink-0">{headerAction}</div>}
-              </div>
-            )}
+                    <XIcon className="size-5" />
+                  </Button>
+                  {title && (
+                    <DialogTitle
+                      as="h3"
+                      className="min-w-0 flex-1 truncate text-base font-semibold text-gray-900 dark:text-white"
+                    >
+                      {title}
+                    </DialogTitle>
+                  )}
+                  {headerAction && <div className="ml-auto shrink-0">{headerAction}</div>}
+                </div>
+              )}
 
-            {/* Header Section */}
-            {!fullscreen && showTitleSection && (
-              <div
-                className={buildClassName(
-                  'space-y-1 py-3 px-4 md:px-6 flex flex-col border-b border-line shrink-0',
-                  titleSticky && 'sticky top-0 bg-surface-raised z-10',
-                )}
-              >
-                <div className="flex items-center justify-between gap-3 min-w-0">
-                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                    {showBackButton && (
+              {/* Header Section */}
+              {!fullscreen && showTitleSection && (
+                <div
+                  className={buildClassName(
+                    'space-y-1 py-3 px-4 md:px-6 flex flex-col border-b border-line shrink-0',
+                    titleSticky && 'sticky top-0 bg-surface-raised z-10',
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-3 min-w-0">
+                    <div className="flex items-center gap-2 min-w-0 flex-1">
+                      {showBackButton && (
+                        <Button
+                          iconOnly
+                          aria-label="Back"
+                          variant="plain"
+                          theme="secondary"
+                          size="xs"
+                          onClick={onClose}
+                        >
+                          <ChevronLeftIcon className="size-4" />
+                        </Button>
+                      )}
+                      {title && (
+                        <DialogTitle
+                          as="h3"
+                          className={buildClassName(
+                            'text-lg font-semibold text-gray-900 dark:text-white truncate tracking-tight min-w-0',
+                            titleClass,
+                          )}
+                        >
+                          {title}
+                        </DialogTitle>
+                      )}
+                    </div>
+
+                    {showCloseButton && (
                       <Button
                         iconOnly
-                        aria-label="Back"
+                        aria-label="Close drawer"
                         variant="plain"
                         theme="secondary"
                         size="xs"
                         onClick={onClose}
+                        className="rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 shrink-0"
                       >
-                        <ChevronLeftIcon className="size-4" />
+                        <XIcon className="size-4" />
                       </Button>
-                    )}
-                    {title && (
-                      <DialogTitle
-                        as="h3"
-                        className={buildClassName(
-                          'text-lg font-semibold text-gray-900 dark:text-white truncate tracking-tight min-w-0',
-                          titleClass,
-                        )}
-                      >
-                        {title}
-                      </DialogTitle>
                     )}
                   </div>
 
-                  {showCloseButton && (
-                    <Button
-                      iconOnly
-                      aria-label="Close drawer"
-                      variant="plain"
-                      theme="secondary"
-                      size="xs"
-                      onClick={onClose}
-                      className="rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 shrink-0"
+                  {description && (
+                    <p
+                      className={buildClassName(
+                        'text-sm text-gray-500 dark:text-gray-400 font-normal truncate',
+                        descriptionClass,
+                      )}
                     >
-                      <XIcon className="size-4" />
-                    </Button>
+                      {description}
+                    </p>
                   )}
                 </div>
+              )}
 
-                {description && (
+              {/* Content Body */}
+              <div
+                className={buildClassName(
+                  'flex-1 p-4 md:p-6 space-y-4 min-w-0',
+                  contentClass,
+                  fullscreen && 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))]',
+                )}
+              >
+                {fullscreen && description && (
                   <p
                     className={buildClassName(
-                      'text-sm text-gray-500 dark:text-gray-400 font-normal truncate',
+                      'text-sm text-gray-500 dark:text-gray-400',
                       descriptionClass,
                     )}
                   >
                     {description}
                   </p>
                 )}
+                {children}
               </div>
-            )}
 
-            {/* Content Body */}
-            <div
-              className={buildClassName(
-                'flex-1 p-4 md:p-6 space-y-4 min-w-0',
-                contentClass,
-                fullscreen && 'pb-[calc(1rem+env(safe-area-inset-bottom,0px))]',
-              )}
-            >
-              {fullscreen && description && (
-                <p
+              {/* Footer Section (the phone full-screen bar carries the action instead) */}
+              {!fullscreen && footer && (
+                <div
                   className={buildClassName(
-                    'text-sm text-gray-500 dark:text-gray-400',
-                    descriptionClass,
+                    'p-4 border-t border-line-muted bg-surface-raised shrink-0 min-w-0',
+                    footerSticky && 'sticky bottom-0 z-10',
                   )}
                 >
-                  {description}
-                </p>
+                  {footer}
+                </div>
               )}
-              {children}
-            </div>
-
-            {/* Footer Section (the phone full-screen bar carries the action instead) */}
-            {!fullscreen && footer && (
-              <div
-                className={buildClassName(
-                  'p-4 border-t border-line-muted bg-surface-raised shrink-0 min-w-0',
-                  footerSticky && 'sticky bottom-0 z-10',
-                )}
-              >
-                {footer}
-              </div>
-            )}
-          </DialogPanel>
+            </DialogPanel>
+          </div>
         </div>
-      </div>
-    </Dialog>
+      </Dialog>
+    </Transition>
   )
 }
 
