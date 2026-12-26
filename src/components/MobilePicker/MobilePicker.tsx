@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
-import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
+import { Dialog, DialogBackdrop, DialogPanel, DialogTitle, Transition } from '@headlessui/react'
 import { buildClassName } from '../../utils/build-classname'
 import { buildInputClass } from '../Input'
 import { Badge } from '../Badge'
@@ -485,338 +485,339 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
       )}
 
       {/* Mobile Bottom Sheet Drawer */}
-      <Dialog
-        open={isOpen}
-        as="div"
-        className="relative z-50 focus:outline-none"
-        onClose={() => setIsOpen(false)}
-        transition
-      >
-        <DialogBackdrop className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-200" />
-
-        <div
-          className="fixed left-0 top-0 w-full flex items-end justify-center pointer-events-none z-50"
-          style={{
-            height: viewportHeight ? `${viewportHeight}px` : '100dvh',
-          }}
+      {/* Our own Transition, for `appear` (Dialog's skips its enter when mounted open). */}
+      <Transition show={isOpen} appear>
+        <Dialog
+          as="div"
+          className="relative z-50 focus:outline-none"
+          onClose={() => setIsOpen(false)}
         >
-          <DialogPanel
-            transition
-            className={buildClassName(
-              'w-full max-w-full md:max-w-lg bg-surface shadow-2xl rounded-t-3xl max-h-[85vh] max-h-[85dvh] flex flex-col pointer-events-auto overscroll-contain touch-pan-y',
-              'duration-200 ease-out data-[closed]:translate-y-full data-[closed]:opacity-0',
-              sheetClass,
-            )}
+          <DialogBackdrop className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-200" />
+
+          <div
+            className="fixed left-0 top-0 w-full flex items-end justify-center pointer-events-none z-50"
             style={{
-              maxHeight: viewportHeight ? `${Math.floor(viewportHeight * 0.9)}px` : undefined,
+              height: viewportHeight ? `${viewportHeight}px` : '100dvh',
             }}
-            data-testid="mobile-picker-sheet"
           >
-            {/* Top drag handle indicator */}
-            <div className="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-700 mx-auto my-2.5 shrink-0" />
-
-            {/* Sheet Header */}
-            <div className="px-4 pb-3 border-b border-line-muted flex items-center justify-between gap-3 shrink-0">
-              <div className="min-w-0 flex-1">
-                <DialogTitle
-                  as="h3"
-                  className="text-base md:text-lg font-bold text-gray-900 dark:text-white truncate"
-                >
-                  {title || label || 'Select Option'}
-                </DialogTitle>
-                {description && (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
-                    {description}
-                  </p>
-                )}
-              </div>
-
-              <Button
-                iconOnly
-                aria-label="Close picker"
-                variant="plain"
-                theme="secondary"
-                size="xs"
-                onClick={() => setIsOpen(false)}
-                className="rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 shrink-0"
-              >
-                <XIcon className="size-4" />
-              </Button>
-            </div>
-
-            {/* Optional Search Bar */}
-            {searchable && (
-              <div className="p-3 border-b border-line-muted bg-gray-50 dark:bg-gray-800/50 shrink-0">
-                <div className="relative">
-                  <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
-                  <input
-                    type="text"
-                    value={query}
-                    onChange={(e) => setQuery(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (allowFreeText && e.key === 'Enter' && query.trim()) {
-                        e.preventDefault()
-                        handleCommitFreeText(query)
-                      }
-                    }}
-                    placeholder={searchPlaceholder}
-                    aria-label={searchPlaceholder || 'Search'}
-                    // The sheet's dialog focuses this when it opens, instead of
-                    // its first button (Close).
-                    data-autofocus={autoFocusSearch || undefined}
-                    enterKeyHint="search"
-                    // 16px text: iOS zooms the page into any field with smaller text.
-                    className="w-full pl-9 pr-10 py-2 text-base bg-surface-raised border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-focus-ring"
-                    data-testid="mobile-picker-search-input"
-                  />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                    {isAsyncLoading ? (
-                      <Loader size="xs" />
-                    ) : (
-                      query && (
-                        <button
-                          type="button"
-                          onClick={() => setQuery('')}
-                          aria-label="Clear search"
-                          className="p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-                        >
-                          <XIcon className="size-3.5" />
-                        </button>
-                      )
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Quick Choice Chips Row */}
-            {quickOptions && quickOptions.length > 0 && (
-              <div className="px-3 py-2 bg-surface-muted border-b border-line-muted shrink-0">
-                <div className="text-[11px] font-semibold text-muted uppercase tracking-wider mb-1.5 px-1">
-                  {quickOptionsTitle}
-                </div>
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                  {quickOptions.map((chip, cIdx) => {
-                    const isSelected = isOptionSelected(chip)
-                    return (
-                      <button
-                        key={cIdx}
-                        type="button"
-                        onClick={() => handleToggleOption(chip)}
-                        className={buildClassName(
-                          'px-3 py-1 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer border',
-                          isSelected
-                            ? 'bg-primary text-white border-primary'
-                            : 'bg-surface-raised text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700',
-                        )}
-                      >
-                        {getDisplayValue(chip)}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* Multi-Select Select All Toolbar */}
-            {multiple && showSelectAll && allOptions.length > 0 && (
-              <div className="px-4 py-2 bg-gray-50/80 dark:bg-gray-800/80 border-b border-line-muted flex items-center justify-between text-xs shrink-0">
-                <button
-                  type="button"
-                  onClick={handleToggleSelectAll}
-                  className="font-semibold text-primary-fg hover:underline cursor-pointer"
-                >
-                  {isAllSelected ? 'Deselect All' : 'Select All'}
-                </button>
-                <span className="text-gray-500 dark:text-gray-400 font-medium">
-                  {Array.isArray(normalizedDraft) ? normalizedDraft.length : 0} of{' '}
-                  {allOptions.length}
-                </span>
-              </div>
-            )}
-
-            {/* Sheet Scrollable Option List */}
-            <div
-              onScroll={(e) => {
-                const el = e.currentTarget
-                if (el.scrollTop === 0) {
-                  el.scrollTop = 1
-                } else if (el.scrollTop + el.clientHeight >= el.scrollHeight) {
-                  el.scrollTop = el.scrollHeight - el.clientHeight - 1
-                }
+            <DialogPanel
+              transition
+              className={buildClassName(
+                'w-full max-w-full md:max-w-lg bg-surface shadow-2xl rounded-t-3xl max-h-[85vh] max-h-[85dvh] flex flex-col pointer-events-auto overscroll-contain touch-pan-y',
+                'duration-200 ease-out data-[closed]:translate-y-full data-[closed]:opacity-0',
+                sheetClass,
+              )}
+              style={{
+                maxHeight: viewportHeight ? `${Math.floor(viewportHeight * 0.9)}px` : undefined,
               }}
-              className="flex-1 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] p-2 space-y-1 divide-y divide-gray-100 dark:divide-gray-800/60"
+              data-testid="mobile-picker-sheet"
             >
-              {/* Free-Text Action Item */}
-              {allowFreeText &&
-                query.trim() &&
-                !allOptions.some(
-                  (opt) => getDisplayValue(opt).toLowerCase() === query.trim().toLowerCase(),
-                ) && (
-                  <button
-                    type="button"
-                    onClick={() => handleCommitFreeText(query)}
-                    className="w-full text-left flex items-center justify-between p-3.5 rounded-2xl bg-primary-subtle text-primary-fg font-medium hover:bg-primary-subtle/70 cursor-pointer"
-                    data-testid="mobile-picker-freetext-item"
+              {/* Top drag handle indicator */}
+              <div className="w-12 h-1.5 rounded-full bg-gray-300 dark:bg-gray-700 mx-auto my-2.5 shrink-0" />
+
+              {/* Sheet Header */}
+              <div className="px-4 pb-3 border-b border-line-muted flex items-center justify-between gap-3 shrink-0">
+                <div className="min-w-0 flex-1">
+                  <DialogTitle
+                    as="h3"
+                    className="text-base md:text-lg font-bold text-gray-900 dark:text-white truncate"
                   >
-                    <span className="text-sm font-medium">Use "{query.trim()}"</span>
-                    <ChevronDownIcon className="size-4 rotate-[-90deg]" />
-                  </button>
-                )}
-
-              {/* Loading State Body */}
-              {isAsyncLoading && allOptions.length === 0 ? (
-                <div className="py-12 flex flex-col items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400 select-none">
-                  <Loader size="md" />
-                  <span>Loading options...</span>
+                    {title || label || 'Select Option'}
+                  </DialogTitle>
+                  {description && (
+                    <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
+                      {description}
+                    </p>
+                  )}
                 </div>
-              ) : shouldShowTypeToSearch ? (
-                <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400 select-none">
-                  {typeToSearchText}
-                </div>
-              ) : filteredGroups ? (
-                filteredGroups.map((grp, gIdx) => (
-                  <div key={gIdx} className="pt-2">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-muted px-3 py-1.5 select-none">
-                      {grp.group}
-                    </div>
-                    <div className="space-y-1">
-                      {grp.options.map((option) => {
-                        const optVal = getValue(option)
-                        const isSelected = isOptionSelected(option)
-                        const optDisabled = (option as BaseOption).disabled
-                        const optDesc =
-                          typeof option === 'object'
-                            ? option?.description || option?.subtitle
-                            : null
 
-                        return (
-                          <div
-                            key={optVal}
-                            onClick={() => !optDisabled && handleToggleOption(option)}
-                            className={buildClassName(
-                              'w-full flex items-center justify-between p-3.5 rounded-2xl transition-colors cursor-pointer select-none',
-                              isSelected
-                                ? 'bg-primary-subtle text-primary-fg font-semibold'
-                                : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/70',
-                              optDisabled && 'opacity-50 pointer-events-none',
-                            )}
-                          >
-                            <div className="flex-1 min-w-0 pr-3">
-                              <div className="text-sm/6 truncate">
-                                {renderOption
-                                  ? renderOption(option, isSelected)
-                                  : getDisplayValue(option)}
-                              </div>
-                              {optDesc && (
-                                <div
-                                  className={buildClassName(
-                                    'text-xs font-normal truncate mt-0.5',
-                                    isSelected ? 'text-primary-fg/75' : 'text-muted',
-                                  )}
-                                >
-                                  {optDesc}
-                                </div>
-                              )}
-                            </div>
-                            {isSelected && (
-                              <CheckIcon className="size-5 stroke-primary-fg shrink-0" />
-                            )}
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
-                ))
-              ) : filteredOptions.length > 0 ? (
-                filteredOptions.map((option) => {
-                  const optVal = getValue(option)
-                  const isSelected = isOptionSelected(option)
-                  const optDisabled = (option as BaseOption).disabled
-                  const optDesc =
-                    typeof option === 'object' ? option?.description || option?.subtitle : null
-
-                  return (
-                    <div
-                      key={optVal}
-                      onClick={() => !optDisabled && handleToggleOption(option)}
-                      className={buildClassName(
-                        'w-full flex items-center justify-between p-3.5 rounded-2xl transition-colors cursor-pointer select-none',
-                        isSelected
-                          ? 'bg-primary-subtle text-primary-fg font-semibold'
-                          : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/70',
-                        optDisabled && 'opacity-50 pointer-events-none',
-                      )}
-                    >
-                      <div className="flex-1 min-w-0 pr-3">
-                        <div className="text-sm/6 truncate">
-                          {renderOption
-                            ? renderOption(option, isSelected)
-                            : getDisplayValue(option)}
-                        </div>
-                        {optDesc && (
-                          <div
-                            className={buildClassName(
-                              'text-xs font-normal truncate mt-0.5',
-                              isSelected ? 'text-primary-fg/75' : 'text-muted',
-                            )}
-                          >
-                            {optDesc}
-                          </div>
-                        )}
-                      </div>
-                      {isSelected && <CheckIcon className="size-5 stroke-primary-fg shrink-0" />}
-                    </div>
-                  )
-                })
-              ) : (
-                !allowFreeText &&
-                !(allowAdd && query.trim()) && (
-                  <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400 select-none">
-                    {query
-                      ? noOptionsText !== 'No options available'
-                        ? noOptionsText
-                        : `No results found for "${query}"`
-                      : noOptionsText}
-                  </div>
-                )
-              )}
-
-              {/* Creatable option card */}
-              {!allowFreeText && allowAdd && Boolean(query.trim()) && (
-                <button
-                  type="button"
-                  onClick={() => handleAddAndSelect(query.trim())}
-                  className="w-full flex items-center gap-2.5 p-3.5 rounded-2xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
-                >
-                  <CirclePlusIcon className="size-5 text-primary-fg" />
-                  <span className="text-sm font-medium">
-                    {addNewText} "{query.trim()}"
-                  </span>
-                </button>
-              )}
-            </div>
-
-            {/* Sticky Footer for Multi-Select Confirmation */}
-            {multiple && (
-              <div className="p-4 border-t border-line-muted bg-surface shrink-0">
                 <Button
-                  fullWidth
-                  theme="primary"
-                  size="md"
-                  onClick={handleConfirmMultiSelect}
-                  data-testid="mobile-picker-confirm-button"
+                  iconOnly
+                  aria-label="Close picker"
+                  variant="plain"
+                  theme="secondary"
+                  size="xs"
+                  onClick={() => setIsOpen(false)}
+                  className="rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 shrink-0"
                 >
-                  {confirmText}{' '}
-                  {Array.isArray(normalizedDraft) && normalizedDraft.length > 0
-                    ? `(${normalizedDraft.length})`
-                    : ''}
+                  <XIcon className="size-4" />
                 </Button>
               </div>
-            )}
-          </DialogPanel>
-        </div>
-      </Dialog>
+
+              {/* Optional Search Bar */}
+              {searchable && (
+                <div className="p-3 border-b border-line-muted bg-gray-50 dark:bg-gray-800/50 shrink-0">
+                  <div className="relative">
+                    <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-400" />
+                    <input
+                      type="text"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (allowFreeText && e.key === 'Enter' && query.trim()) {
+                          e.preventDefault()
+                          handleCommitFreeText(query)
+                        }
+                      }}
+                      placeholder={searchPlaceholder}
+                      aria-label={searchPlaceholder || 'Search'}
+                      // The sheet's dialog focuses this when it opens, instead of
+                      // its first button (Close).
+                      data-autofocus={autoFocusSearch || undefined}
+                      enterKeyHint="search"
+                      // 16px text: iOS zooms the page into any field with smaller text.
+                      className="w-full pl-9 pr-10 py-2 text-base bg-surface-raised border border-gray-300 dark:border-gray-700 rounded-xl text-gray-900 dark:text-white placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-focus-ring"
+                      data-testid="mobile-picker-search-input"
+                    />
+                    <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                      {isAsyncLoading ? (
+                        <Loader size="xs" />
+                      ) : (
+                        query && (
+                          <button
+                            type="button"
+                            onClick={() => setQuery('')}
+                            aria-label="Clear search"
+                            className="p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                          >
+                            <XIcon className="size-3.5" />
+                          </button>
+                        )
+                      )}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Quick Choice Chips Row */}
+              {quickOptions && quickOptions.length > 0 && (
+                <div className="px-3 py-2 bg-surface-muted border-b border-line-muted shrink-0">
+                  <div className="text-[11px] font-semibold text-muted uppercase tracking-wider mb-1.5 px-1">
+                    {quickOptionsTitle}
+                  </div>
+                  <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    {quickOptions.map((chip, cIdx) => {
+                      const isSelected = isOptionSelected(chip)
+                      return (
+                        <button
+                          key={cIdx}
+                          type="button"
+                          onClick={() => handleToggleOption(chip)}
+                          className={buildClassName(
+                            'px-3 py-1 rounded-full text-xs font-medium shrink-0 transition-colors cursor-pointer border',
+                            isSelected
+                              ? 'bg-primary text-white border-primary'
+                              : 'bg-surface-raised text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700',
+                          )}
+                        >
+                          {getDisplayValue(chip)}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Multi-Select Select All Toolbar */}
+              {multiple && showSelectAll && allOptions.length > 0 && (
+                <div className="px-4 py-2 bg-gray-50/80 dark:bg-gray-800/80 border-b border-line-muted flex items-center justify-between text-xs shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleToggleSelectAll}
+                    className="font-semibold text-primary-fg hover:underline cursor-pointer"
+                  >
+                    {isAllSelected ? 'Deselect All' : 'Select All'}
+                  </button>
+                  <span className="text-gray-500 dark:text-gray-400 font-medium">
+                    {Array.isArray(normalizedDraft) ? normalizedDraft.length : 0} of{' '}
+                    {allOptions.length}
+                  </span>
+                </div>
+              )}
+
+              {/* Sheet Scrollable Option List */}
+              <div
+                onScroll={(e) => {
+                  const el = e.currentTarget
+                  if (el.scrollTop === 0) {
+                    el.scrollTop = 1
+                  } else if (el.scrollTop + el.clientHeight >= el.scrollHeight) {
+                    el.scrollTop = el.scrollHeight - el.clientHeight - 1
+                  }
+                }}
+                className="flex-1 overflow-y-auto overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] p-2 space-y-1 divide-y divide-gray-100 dark:divide-gray-800/60"
+              >
+                {/* Free-Text Action Item */}
+                {allowFreeText &&
+                  query.trim() &&
+                  !allOptions.some(
+                    (opt) => getDisplayValue(opt).toLowerCase() === query.trim().toLowerCase(),
+                  ) && (
+                    <button
+                      type="button"
+                      onClick={() => handleCommitFreeText(query)}
+                      className="w-full text-left flex items-center justify-between p-3.5 rounded-2xl bg-primary-subtle text-primary-fg font-medium hover:bg-primary-subtle/70 cursor-pointer"
+                      data-testid="mobile-picker-freetext-item"
+                    >
+                      <span className="text-sm font-medium">Use "{query.trim()}"</span>
+                      <ChevronDownIcon className="size-4 rotate-[-90deg]" />
+                    </button>
+                  )}
+
+                {/* Loading State Body */}
+                {isAsyncLoading && allOptions.length === 0 ? (
+                  <div className="py-12 flex flex-col items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-400 select-none">
+                    <Loader size="md" />
+                    <span>Loading options...</span>
+                  </div>
+                ) : shouldShowTypeToSearch ? (
+                  <div className="py-12 text-center text-sm text-gray-500 dark:text-gray-400 select-none">
+                    {typeToSearchText}
+                  </div>
+                ) : filteredGroups ? (
+                  filteredGroups.map((grp, gIdx) => (
+                    <div key={gIdx} className="pt-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-muted px-3 py-1.5 select-none">
+                        {grp.group}
+                      </div>
+                      <div className="space-y-1">
+                        {grp.options.map((option) => {
+                          const optVal = getValue(option)
+                          const isSelected = isOptionSelected(option)
+                          const optDisabled = (option as BaseOption).disabled
+                          const optDesc =
+                            typeof option === 'object'
+                              ? option?.description || option?.subtitle
+                              : null
+
+                          return (
+                            <div
+                              key={optVal}
+                              onClick={() => !optDisabled && handleToggleOption(option)}
+                              className={buildClassName(
+                                'w-full flex items-center justify-between p-3.5 rounded-2xl transition-colors cursor-pointer select-none',
+                                isSelected
+                                  ? 'bg-primary-subtle text-primary-fg font-semibold'
+                                  : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/70',
+                                optDisabled && 'opacity-50 pointer-events-none',
+                              )}
+                            >
+                              <div className="flex-1 min-w-0 pr-3">
+                                <div className="text-sm/6 truncate">
+                                  {renderOption
+                                    ? renderOption(option, isSelected)
+                                    : getDisplayValue(option)}
+                                </div>
+                                {optDesc && (
+                                  <div
+                                    className={buildClassName(
+                                      'text-xs font-normal truncate mt-0.5',
+                                      isSelected ? 'text-primary-fg/75' : 'text-muted',
+                                    )}
+                                  >
+                                    {optDesc}
+                                  </div>
+                                )}
+                              </div>
+                              {isSelected && (
+                                <CheckIcon className="size-5 stroke-primary-fg shrink-0" />
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  ))
+                ) : filteredOptions.length > 0 ? (
+                  filteredOptions.map((option) => {
+                    const optVal = getValue(option)
+                    const isSelected = isOptionSelected(option)
+                    const optDisabled = (option as BaseOption).disabled
+                    const optDesc =
+                      typeof option === 'object' ? option?.description || option?.subtitle : null
+
+                    return (
+                      <div
+                        key={optVal}
+                        onClick={() => !optDisabled && handleToggleOption(option)}
+                        className={buildClassName(
+                          'w-full flex items-center justify-between p-3.5 rounded-2xl transition-colors cursor-pointer select-none',
+                          isSelected
+                            ? 'bg-primary-subtle text-primary-fg font-semibold'
+                            : 'text-gray-800 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800/70',
+                          optDisabled && 'opacity-50 pointer-events-none',
+                        )}
+                      >
+                        <div className="flex-1 min-w-0 pr-3">
+                          <div className="text-sm/6 truncate">
+                            {renderOption
+                              ? renderOption(option, isSelected)
+                              : getDisplayValue(option)}
+                          </div>
+                          {optDesc && (
+                            <div
+                              className={buildClassName(
+                                'text-xs font-normal truncate mt-0.5',
+                                isSelected ? 'text-primary-fg/75' : 'text-muted',
+                              )}
+                            >
+                              {optDesc}
+                            </div>
+                          )}
+                        </div>
+                        {isSelected && <CheckIcon className="size-5 stroke-primary-fg shrink-0" />}
+                      </div>
+                    )
+                  })
+                ) : (
+                  !allowFreeText &&
+                  !(allowAdd && query.trim()) && (
+                    <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400 select-none">
+                      {query
+                        ? noOptionsText !== 'No options available'
+                          ? noOptionsText
+                          : `No results found for "${query}"`
+                        : noOptionsText}
+                    </div>
+                  )
+                )}
+
+                {/* Creatable option card */}
+                {!allowFreeText && allowAdd && Boolean(query.trim()) && (
+                  <button
+                    type="button"
+                    onClick={() => handleAddAndSelect(query.trim())}
+                    className="w-full flex items-center gap-2.5 p-3.5 rounded-2xl text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer"
+                  >
+                    <CirclePlusIcon className="size-5 text-primary-fg" />
+                    <span className="text-sm font-medium">
+                      {addNewText} "{query.trim()}"
+                    </span>
+                  </button>
+                )}
+              </div>
+
+              {/* Sticky Footer for Multi-Select Confirmation */}
+              {multiple && (
+                <div className="p-4 border-t border-line-muted bg-surface shrink-0">
+                  <Button
+                    fullWidth
+                    theme="primary"
+                    size="md"
+                    onClick={handleConfirmMultiSelect}
+                    data-testid="mobile-picker-confirm-button"
+                  >
+                    {confirmText}{' '}
+                    {Array.isArray(normalizedDraft) && normalizedDraft.length > 0
+                      ? `(${normalizedDraft.length})`
+                      : ''}
+                  </Button>
+                </div>
+              )}
+            </DialogPanel>
+          </div>
+        </Dialog>
+      </Transition>
     </div>
   )
 }

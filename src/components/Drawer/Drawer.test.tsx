@@ -5,7 +5,8 @@ import { mockViewport } from '../../test-utils/mock-viewport'
 
 // Minimal mock for Headless UI transitions
 jest.mock('@headlessui/react', () => ({
-  Dialog: ({ open, onClose, children }: any) =>
+  Transition: ({ show, children }: any) => (show ? children : null),
+  Dialog: ({ open = true, onClose, children }: any) =>
     open ? (
       <div data-testid="dialog" onClick={() => onClose()}>
         {children}
