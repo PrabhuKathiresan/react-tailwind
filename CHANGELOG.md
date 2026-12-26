@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.25.2 (2026-12-26)</small>
+
+* Merge pull request #68 from PrabhuKathiresan/fix/drawer-appear ([f9344f22dc36771a46815834b2c26f7a49f09055](https://github.com/PrabhuKathiresan/react-tailwind/commit/f9344f22dc36771a46815834b2c26f7a49f09055)), closes [#68](https://github.com/PrabhuKathiresan/react-tailwind/issues/68)
+* fix(drawer): play the enter transition when mounted open ([c8e94103a1d33a9238106fe3af3accf53b1f500b](https://github.com/PrabhuKathiresan/react-tailwind/commit/c8e94103a1d33a9238106fe3af3accf53b1f500b))
+
 ## <small>1.25.1 (2026-12-24)</small>
 
 * Merge pull request #67 from PrabhuKathiresan/fix/swipeable-tabs-stretch-fit ([82bbf5cd525afbc078e28277bffe2522e1b5c93b](https://github.com/PrabhuKathiresan/react-tailwind/commit/82bbf5cd525afbc078e28277bffe2522e1b5c93b)), closes [#67](https://github.com/PrabhuKathiresan/react-tailwind/issues/67)
