@@ -155,7 +155,10 @@ export const Drawer: React.FC<DrawerProps> = ({
     <Transition show={isOpen} appear>
       <Dialog as="div" className="relative z-50 focus:outline-none" onClose={handleDialogClose}>
         {backdrop && (
-          <DialogBackdrop className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200" />
+          <DialogBackdrop
+            transition
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-200 ease-out data-[closed]:opacity-0"
+          />
         )}
 
         {/* Pinned to all four edges rather than given a height: mobile browsers
