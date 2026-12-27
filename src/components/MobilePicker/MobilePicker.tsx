@@ -492,7 +492,10 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
           className="relative z-50 focus:outline-none"
           onClose={() => setIsOpen(false)}
         >
-          <DialogBackdrop className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-200" />
+          <DialogBackdrop
+            transition
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity duration-200 ease-out data-[closed]:opacity-0"
+          />
 
           <div
             className="fixed left-0 top-0 w-full flex items-end justify-center pointer-events-none z-50"

@@ -12,7 +12,9 @@ jest.mock('@headlessui/react', () => ({
         {children}
       </div>
     ) : null,
-  DialogBackdrop: ({ children, ...rest }: any) => <div data-testid="backdrop" {...rest} />,
+  DialogBackdrop: ({ children, transition, ...rest }: any) => (
+    <div data-testid="backdrop" data-transition={transition ? 'true' : undefined} {...rest} />
+  ),
   DialogPanel: ({ children, className }: any) => (
     <div data-testid="panel" className={className} onClick={(e) => e.stopPropagation()}>
       {children}
@@ -127,6 +129,13 @@ describe('Drawer Component', () => {
   it('renders backdrop when enabled', () => {
     render(<Drawer {...basicProps} backdrop />)
     expect(screen.getByTestId('backdrop')).toBeInTheDocument()
+  })
+
+  it('fades the backdrop in and out with the panel', () => {
+    render(<Drawer {...basicProps} backdrop />)
+    const backdrop = screen.getByTestId('backdrop')
+    expect(backdrop).toHaveAttribute('data-transition', 'true')
+    expect(backdrop.className).toContain('data-[closed]:opacity-0')
   })
 
   it('calls onClose when clicking back button', () => {
