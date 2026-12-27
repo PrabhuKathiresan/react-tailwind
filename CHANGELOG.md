@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.25.3 (2026-12-27)</small>
+
+* Merge pull request #69 from PrabhuKathiresan/fix/backdrop-fade ([7b57721d74840495300855f9901c3f261f2d113d](https://github.com/PrabhuKathiresan/react-tailwind/commit/7b57721d74840495300855f9901c3f261f2d113d)), closes [#69](https://github.com/PrabhuKathiresan/react-tailwind/issues/69)
+* fix(drawer): fade the backdrop in and out with the panel ([3a3d71058cef5ad0e469d6948b1b8e0058e0145d](https://github.com/PrabhuKathiresan/react-tailwind/commit/3a3d71058cef5ad0e469d6948b1b8e0058e0145d))
+
 ## <small>1.25.2 (2026-12-26)</small>
 
 * Merge pull request #68 from PrabhuKathiresan/fix/drawer-appear ([f9344f22dc36771a46815834b2c26f7a49f09055](https://github.com/PrabhuKathiresan/react-tailwind/commit/f9344f22dc36771a46815834b2c26f7a49f09055)), closes [#68](https://github.com/PrabhuKathiresan/react-tailwind/issues/68)
