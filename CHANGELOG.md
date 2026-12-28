@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## 1.29.0 (2026-12-28)
+
+* Merge pull request #73 from PrabhuKathiresan/feat/labels-provider ([81b14735438371388ec203e9b232fb81e47815fc](https://github.com/PrabhuKathiresan/react-tailwind/commit/81b14735438371388ec203e9b232fb81e47815fc)), closes [#73](https://github.com/PrabhuKathiresan/react-tailwind/issues/73)
+* feat(labels): translate the components' own text with LabelsProvider ([c78b6d6b9ec5cb852ea5b04cd57d5d8ed4782eab](https://github.com/PrabhuKathiresan/react-tailwind/commit/c78b6d6b9ec5cb852ea5b04cd57d5d8ed4782eab))
+
 ## 1.28.0 (2026-12-28)
 
 * Merge pull request #72 from PrabhuKathiresan/feat/fab-collapsed ([f5ad5b407f9bdd45932dc320fbcc3afbece4f477](https://github.com/PrabhuKathiresan/react-tailwind/commit/f5ad5b407f9bdd45932dc320fbcc3afbece4f477)), closes [#72](https://github.com/PrabhuKathiresan/react-tailwind/issues/72)
