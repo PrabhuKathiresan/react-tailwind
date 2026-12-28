@@ -9,6 +9,7 @@ import AlertTriangle from '../Icons/TriangleAlert.svg'
 import { Button } from '../Button'
 import { TextContent } from '../TextContent'
 import { buildClassName } from '../../utils/build-classname'
+import { REDUCED_MOTION_FADE } from '../../utils/reduced-motion'
 
 import type { ToastProps, ToastType, ToastVariant } from './Toast.types'
 
@@ -135,6 +136,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
         className={buildClassName(
           // Never wider than the viewport minus a 16px gutter each side; the container sets a phone's width.
           'relative overflow-hidden flex items-start gap-3 rounded-xl px-4 py-3.5 min-w-[min(280px,calc(100vw-2rem))] max-w-[min(28rem,calc(100vw-2rem))] max-sm:max-w-none transition-all',
+          REDUCED_MOTION_FADE,
           variantStyleMap[variant][type],
           className,
         )}

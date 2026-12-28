@@ -113,6 +113,9 @@ export function FloatingActionButton({
             isOpen
               ? 'scale-100 opacity-100 pointer-events-auto'
               : 'scale-90 opacity-0 pointer-events-none',
+            // Reduce motion: fades without the zoom. Not REDUCED_MOTION_FADE: bottom-center centres
+            // the menu with a translate.
+            'motion-reduce:scale-100',
           )}
           data-testid="fab-speed-dial-menu"
         >
