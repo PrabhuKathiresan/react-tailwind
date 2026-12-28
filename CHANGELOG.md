@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## 1.27.0 (2026-12-28)
+
+* Merge pull request #71 from PrabhuKathiresan/feat/reduced-motion ([288234205a45fbf341be1774ac39ee24ad4d900a](https://github.com/PrabhuKathiresan/react-tailwind/commit/288234205a45fbf341be1774ac39ee24ad4d900a)), closes [#71](https://github.com/PrabhuKathiresan/react-tailwind/issues/71)
+* feat(motion): fade instead of slide with reduced motion ([5ab5b579f76c515dc55ced236c02a4e8fc9ac35a](https://github.com/PrabhuKathiresan/react-tailwind/commit/5ab5b579f76c515dc55ced236c02a4e8fc9ac35a))
+
 ## 1.26.0 (2026-12-28)
 
 * Merge pull request #70 from PrabhuKathiresan/feat/touch-targets ([ac674da087aaad25e71314a9bd6e386c7edb82c2](https://github.com/PrabhuKathiresan/react-tailwind/commit/ac674da087aaad25e71314a9bd6e386c7edb82c2)), closes [#70](https://github.com/PrabhuKathiresan/react-tailwind/issues/70)
