@@ -1,0 +1,2 @@
+const e="LabelsProvider",t=`Sets the text the components write themselves (Close, Search, Select All, …) for everything
+inside it, e.g. in the app's language. A component's own label prop still wins.`,s=[{name:"labels",type:"Partial<Labels>",raw:"Partial<Labels>",enumValues:null,required:!0,defaultValue:null,description:"Translations for any of the components' own text; the rest stay English."}],n={name:e,description:t,props:s};export{n as default,t as description,e as name,s as props};

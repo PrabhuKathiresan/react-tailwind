@@ -186,7 +186,7 @@
         "type": "string",
         "required": false,
         "description": "Custom text for Cancel button (default: \"Cancel\")",
-        "defaultValue": "Cancel"
+        "defaultValue": null
       },
       {
         "name": "onCancel",
@@ -756,7 +756,7 @@
         "type": "string",
         "required": false,
         "description": "Accessible name of the navigation landmark.",
-        "defaultValue": "Bottom Navigation"
+        "defaultValue": "'Bottom Navigation'"
       },
       {
         "name": "hidden",
@@ -2004,7 +2004,7 @@
         "type": "string",
         "required": false,
         "description": "The way out.",
-        "defaultValue": "Cancel"
+        "defaultValue": "'Cancel'"
       },
       {
         "name": "danger",
@@ -2237,7 +2237,7 @@
         "type": "ReactNode",
         "required": false,
         "description": "Empty state message",
-        "defaultValue": "No items found"
+        "defaultValue": null
       },
       {
         "name": "pagination",
@@ -2445,7 +2445,7 @@
         "type": "ReactNode",
         "required": false,
         "description": "Message or node shown when the items array is empty",
-        "defaultValue": "No data found"
+        "defaultValue": null
       },
       {
         "name": "onSort",
@@ -4706,6 +4706,31 @@
     "url": "/label"
   },
   {
+    "name": "LabelsProvider",
+    "description": "Sets the text the components write themselves (Close, Search, Select All, …) for everything\ninside it, e.g. in the app's language. A component's own label prop still wins.",
+    "props": [
+      {
+        "name": "labels",
+        "type": "Partial<Labels>",
+        "required": true,
+        "description": "Translations for any of the components' own text; the rest stay English.",
+        "defaultValue": null
+      }
+    ],
+    "keywords": [
+      "labelsprovider",
+      "labels",
+      "partial",
+      "translations",
+      "components",
+      "text",
+      "rest",
+      "stay",
+      "english"
+    ],
+    "url": "/labels-provider"
+  },
+  {
     "name": "ListRow",
     "description": "One record in a phone list: a divided row, not a card. The content is a\nreal link (or, for records edited in place, a button); actions sit beside\nit, never inside, so no control is nested in another. Two lines, each with\nits own right side, so the second line gets the full width when there's\nnothing to its right.",
     "props": [
@@ -5107,7 +5132,7 @@
         "type": "string",
         "required": false,
         "description": "Back button accessible label (default: \"Back\")",
-        "defaultValue": "Back"
+        "defaultValue": null
       },
       {
         "name": "leading",
@@ -5135,7 +5160,7 @@
         "type": "string",
         "required": false,
         "description": "Accessible label of the overflow button.",
-        "defaultValue": "More actions"
+        "defaultValue": "'More actions'"
       },
       {
         "name": "trailing",
@@ -5778,14 +5803,14 @@
         "type": "ReactNode",
         "required": false,
         "description": "Back button label, also its accessible name (default: \"Back\")",
-        "defaultValue": "Back"
+        "defaultValue": null
       },
       {
         "name": "nextLabel",
         "type": "ReactNode",
         "required": false,
         "description": "Next button label, also its accessible name, e.g. \"Create account\" on the last step (default: \"Next\")",
-        "defaultValue": "Next"
+        "defaultValue": null
       },
       {
         "name": "stepTitle",
@@ -6432,28 +6457,28 @@
         "type": "string",
         "required": false,
         "description": "Indicator text before the threshold is reached (`push` variant)",
-        "defaultValue": "Pull down to refresh"
+        "defaultValue": "'Pull down to refresh'"
       },
       {
         "name": "releaseLabel",
         "type": "string",
         "required": false,
         "description": "Indicator text once releasing will refresh (`push` variant)",
-        "defaultValue": "Release to refresh"
+        "defaultValue": "'Release to refresh'"
       },
       {
         "name": "refreshingLabel",
         "type": "string",
         "required": false,
         "description": "Indicator text and screen-reader announcement while refreshing",
-        "defaultValue": "Refreshing..."
+        "defaultValue": "'Refreshing...'"
       },
       {
         "name": "refreshedLabel",
         "type": "string",
         "required": false,
         "description": "Screen-reader announcement once a refresh finishes",
-        "defaultValue": "Content refreshed"
+        "defaultValue": "'Content refreshed'"
       },
       {
         "name": "contentClass",
@@ -9577,7 +9602,7 @@
         "type": "ReactNode",
         "required": false,
         "description": "Message or node shown when the items array is empty",
-        "defaultValue": "No data available"
+        "defaultValue": null
       },
       {
         "name": "onSort",
