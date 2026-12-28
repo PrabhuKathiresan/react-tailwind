@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## 1.28.0 (2026-12-28)
+
+* Merge pull request #72 from PrabhuKathiresan/feat/fab-collapsed ([f5ad5b407f9bdd45932dc320fbcc3afbece4f477](https://github.com/PrabhuKathiresan/react-tailwind/commit/f5ad5b407f9bdd45932dc320fbcc3afbece4f477)), closes [#72](https://github.com/PrabhuKathiresan/react-tailwind/issues/72)
+* feat(fab): collapsed prop folds an extended FAB to its icon ([a5f58253decdfe737fd57db63bdc6a2b1b6529b0](https://github.com/PrabhuKathiresan/react-tailwind/commit/a5f58253decdfe737fd57db63bdc6a2b1b6529b0))
+
 ## 1.27.0 (2026-12-28)
 
 * Merge pull request #71 from PrabhuKathiresan/feat/reduced-motion ([288234205a45fbf341be1774ac39ee24ad4d900a](https://github.com/PrabhuKathiresan/react-tailwind/commit/288234205a45fbf341be1774ac39ee24ad4d900a)), closes [#71](https://github.com/PrabhuKathiresan/react-tailwind/issues/71)
