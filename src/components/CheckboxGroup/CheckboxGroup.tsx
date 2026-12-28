@@ -5,6 +5,7 @@ import { BodyText } from '../BodyText'
 import { TextContent } from '../TextContent'
 import { buildClassName } from '../../utils/build-classname'
 import type { CheckboxGroupItem, CheckboxGroupProps } from './CheckboxGroup.types'
+import { useLabels } from '../LabelsProvider'
 
 const columnClasses: Record<number, string> = {
   1: 'grid grid-cols-1 gap-3',
@@ -14,6 +15,7 @@ const columnClasses: Record<number, string> = {
 }
 
 export const CheckboxGroup = <T,>(props: CheckboxGroupProps<T>) => {
+  const labels = useLabels()
   const {
     name,
     options,
@@ -30,7 +32,7 @@ export const CheckboxGroup = <T,>(props: CheckboxGroupProps<T>) => {
     size = 'md',
     variant = 'default',
     showSelectAll = false,
-    selectAllLabel = 'Select All',
+    selectAllLabel = labels.selectAll,
     error,
     helperText,
     disabled = false,

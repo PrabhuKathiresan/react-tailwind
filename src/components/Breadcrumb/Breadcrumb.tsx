@@ -2,6 +2,7 @@ import { forwardRef, useState } from 'react'
 import { buildClassName } from '../../utils/build-classname'
 import SlashIcon from '../Icons/Slash.svg'
 import type { BreadcrumbProps } from './Breadcrumb.types'
+import { useLabels } from '../LabelsProvider'
 
 const SIZE_CONTAINER_CLASS: Record<string, string> = {
   sm: 'text-xs gap-1.5',
@@ -80,6 +81,7 @@ function RenderSeparator({
 }
 
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>((props, ref) => {
+  const labels = useLabels()
   const {
     items = [],
     render,
@@ -102,7 +104,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>((props, ref) 
   return (
     <nav
       ref={ref}
-      aria-label="Breadcrumb"
+      aria-label={labels.breadcrumb}
       data-testid="breadcrumb-container"
       className={buildClassName(
         'flex flex-wrap items-center text-gray-600 dark:text-gray-300 font-medium',
@@ -127,8 +129,8 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>((props, ref) 
                   type="button"
                   onClick={() => setExpanded(true)}
                   className="px-1.5 py-0.5 rounded-md text-xs font-semibold bg-surface-sunken hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300 transition-colors cursor-pointer"
-                  aria-label={`Expand ${hiddenItems.length} hidden breadcrumbs`}
-                  title={`Show ${hiddenItems.length} hidden levels`}
+                  aria-label={labels.expandBreadcrumbs(hiddenItems.length)}
+                  title={labels.showHiddenLevels(hiddenItems.length)}
                 >
                   •••
                 </button>

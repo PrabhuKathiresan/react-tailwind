@@ -5,6 +5,7 @@ import { get } from '../../utils/get'
 import type { DataTableColumn, DataTableDensity } from '../DataTable'
 import { Checkbox } from '../Checkbox'
 import type { VirtualizedRowProps } from './VirtualizedDataTable.types'
+import { useLabels } from '../LabelsProvider'
 
 const DENSITY_CELL_CLASS: Record<DataTableDensity, string> = {
   compact: 'px-2 py-1.5',
@@ -17,6 +18,7 @@ export const VirtualizedRow = ({
   style,
   data,
 }: ListChildComponentProps<VirtualizedRowProps>) => {
+  const labels = useLabels()
   const {
     items,
     columns,
@@ -78,7 +80,7 @@ export const VirtualizedRow = ({
           onClick={(e) => e.stopPropagation()}
         >
           <Checkbox
-            aria-label="Select row"
+            aria-label={labels.selectRow}
             checked={isSelected?.(key) ?? false}
             disabled={!rowSelectable}
             onChange={() => toggleRow?.(key)}
@@ -86,7 +88,7 @@ export const VirtualizedRow = ({
         </div>
       )}
       {columns.map((col: DataTableColumn) => {
-        const content = col.render ? col.render(item) : (get(item, col.name) ?? 'Not set')
+        const content = col.render ? col.render(item) : (get(item, col.name) ?? labels.notSet)
 
         return (
           <div

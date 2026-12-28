@@ -1,6 +1,7 @@
 import React, { type ElementType } from 'react'
 import type { BottomNavigationProps, BottomNavigationItem } from './BottomNavigation.types'
 import { buildClassName } from '../../utils/build-classname'
+import { useLabels } from '../LabelsProvider'
 
 export function BottomNavigation({
   items,
@@ -14,10 +15,12 @@ export function BottomNavigation({
   itemClass = '',
   linkAs = 'a',
   linkHrefProp = 'href',
-  ariaLabel = 'Bottom Navigation',
+  ariaLabel: ariaLabelProp,
   hidden = false,
   rounded = false,
 }: BottomNavigationProps) {
+  const labels = useLabels()
+  const ariaLabel = ariaLabelProp ?? labels.bottomNavigation
   const handleTabClick = (item: BottomNavigationItem) => {
     if (item.disabled) return
     item.onClick?.()

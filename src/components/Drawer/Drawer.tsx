@@ -9,6 +9,7 @@ import { useBreakpoint, useResponsiveValue } from '../../hooks/use-breakpoint'
 import { useCloseOnBack } from '../../hooks/use-close-on-back'
 import { useHeldWhileClosing } from '../../hooks/use-held-while-closing'
 import type { AlignmentMap, DrawerProps, SizeMap } from './Drawer.types'
+import { useLabels } from '../LabelsProvider'
 
 const alignmentMap: AlignmentMap = {
   center: 'items-center justify-center h-full',
@@ -76,6 +77,7 @@ export const Drawer: React.FC<DrawerProps> = ({
   phoneLayout = 'default',
   headerAction: headerActionProp,
 }) => {
+  const labels = useLabels()
   // Shown as they were while open until it has faded out, not as the caller has since reset them.
   const { title, description, children, footer, headerAction } = useHeldWhileClosing(isOpen, {
     title: titleProp,
@@ -211,7 +213,7 @@ export const Drawer: React.FC<DrawerProps> = ({
                 <div className="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-1 border-b border-line bg-white pl-1 pr-3 pt-[env(safe-area-inset-top,0px)] box-content dark:bg-gray-800">
                   <Button
                     iconOnly
-                    aria-label="Close"
+                    aria-label={labels.close}
                     variant="plain"
                     theme="secondary"
                     onClick={onClose}
@@ -244,7 +246,7 @@ export const Drawer: React.FC<DrawerProps> = ({
                       {showBackButton && (
                         <Button
                           iconOnly
-                          aria-label="Back"
+                          aria-label={labels.back}
                           variant="plain"
                           theme="secondary"
                           size="xs"
@@ -269,7 +271,7 @@ export const Drawer: React.FC<DrawerProps> = ({
                     {showCloseButton && (
                       <Button
                         iconOnly
-                        aria-label="Close drawer"
+                        aria-label={labels.closeDrawer}
                         variant="plain"
                         theme="secondary"
                         size="xs"

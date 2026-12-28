@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react'
 import type { FloatingActionButtonProps, FABSpeedDialAction } from './FloatingActionButton.types'
 import { buildClassName } from '../../utils/build-classname'
+import { useLabels } from '../LabelsProvider'
 
 export function FloatingActionButton({
   icon,
@@ -19,6 +20,7 @@ export function FloatingActionButton({
   containerClass = '',
   className = '',
 }: FloatingActionButtonProps) {
+  const labels = useLabels()
   const [internalIsOpen, setInternalIsOpen] = useState(false)
 
   const isSpeedDial = Array.isArray(speedDialActions) && speedDialActions.length > 0
@@ -157,7 +159,7 @@ export function FloatingActionButton({
         type="button"
         disabled={disabled}
         onClick={handleMainClick}
-        aria-label={ariaLabel || (typeof label === 'string' ? label : 'Floating action')}
+        aria-label={ariaLabel || (typeof label === 'string' ? label : labels.floatingAction)}
         ref={mainRef}
         aria-expanded={isSpeedDial ? isOpen : undefined}
         aria-controls={isSpeedDial ? menuId : undefined}

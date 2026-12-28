@@ -37,6 +37,7 @@ import CirclePlusIcon from '../Icons/CirclePlus.svg'
 import type { BaseOption, SelectBoxProps, SelectBoxSize } from './SelectBox.types'
 import { buildInputClass } from '../Input'
 import { BodyText } from '../BodyText'
+import { useLabels } from '../LabelsProvider'
 
 const NOOP = () => {}
 const EMPTY_ARRAY: any[] = []
@@ -77,6 +78,7 @@ export const SelectBox = forwardRef(
     props: SelectBoxProps<T>,
     forwardedRef: React.Ref<HTMLInputElement | HTMLDivElement | null>,
   ) => {
+    const labels = useLabels()
     const {
       labelKey = 'label',
       valueKey = 'value',
@@ -113,12 +115,12 @@ export const SelectBox = forwardRef(
       searchable = true,
       required = false,
       allowAdd = false,
-      addNewText = 'Create',
+      addNewText = labels.create,
       onAdd = NOOP,
       allowClear = false,
       allowFreeText = false,
       modalDropdown = false,
-      noOptionsText = 'No options available',
+      noOptionsText = labels.noOptions,
     } = props
     // Without an id (or a name to use), the label still names the field.
     const generatedId = useId()
@@ -165,7 +167,9 @@ export const SelectBox = forwardRef(
 
     // The arrow that opens the list is a button of its own, so it needs a name: the field's
     // label when it's text, else its name, else a generic one.
-    const toggleLabel = `Show ${typeof label === 'string' && label ? `${label} ` : typeof name === 'string' && name ? `${name} ` : ''}options`
+    const toggleLabel = labels.showOptions(
+      typeof label === 'string' && label ? label : typeof name === 'string' && name ? name : '',
+    )
     const chevronIconClass = useMemo(
       () =>
         buildClassName(
@@ -723,7 +727,7 @@ export const SelectBox = forwardRef(
                   <Button
                     size="xs"
                     iconOnly
-                    aria-label="Clear selection"
+                    aria-label={labels.clearSelection}
                     theme="secondary"
                     variant="plain"
                     className="group absolute inset-y-0 right-8 h-6 top-2"
@@ -774,7 +778,7 @@ export const SelectBox = forwardRef(
                     onClick={handleToggleSelectAll}
                     className="text-xs font-semibold text-primary-fg hover:underline cursor-pointer"
                   >
-                    {isAllSelected ? 'Deselect All' : 'Select All'}
+                    {isAllSelected ? labels.deselectAll : labels.selectAll}
                   </button>
                   <span className="text-[11px] font-medium text-muted">
                     {Array.isArray(normalizedSelected) ? normalizedSelected.length : 0} of{' '}
@@ -792,7 +796,7 @@ export const SelectBox = forwardRef(
                 </BodyText>
               ) : shouldShowTypeToSearch ? (
                 <BodyText className="flex items-center justify-between py-2 px-3 select-none">
-                  Type to search...
+                  {labels.typeToSearch}
                 </BodyText>
               ) : (
                 <div>

@@ -4,6 +4,7 @@ import { Drawer } from '../Drawer'
 import { Button } from '../Button'
 import { buildClassName } from '../../utils/build-classname'
 import { useResponsiveValue } from '../../hooks/use-breakpoint'
+import { useLabels } from '../LabelsProvider'
 
 export function ActionSheet({
   isOpen,
@@ -12,13 +13,15 @@ export function ActionSheet({
   description,
   actions,
   showCancelButton = true,
-  cancelLabel = 'Cancel',
+  cancelLabel: cancelLabelProp,
   onCancel,
   closeOnBackdropClick = true,
   dragHandle = true,
   panelClass = '',
   containerClass = '',
 }: ActionSheetProps) {
+  const labels = useLabels()
+  const cancelLabel = cancelLabelProp ?? labels.cancel
   // A sheet from the bottom on phones, where a thumb reaches it; from tablets up, where it
   // would stretch along the screen's foot, a dialog in the middle, without a drag handle.
   const sheet = useResponsiveValue({ base: true, md: false })

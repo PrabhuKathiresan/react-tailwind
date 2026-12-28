@@ -3,6 +3,7 @@ import { buildClassName } from '../../utils/build-classname'
 import XIcon from '../Icons/X.svg'
 import { BadgeProps } from './Badge.types'
 import { TextContent } from '../TextContent'
+import { useLabels } from '../LabelsProvider'
 
 const ThemeClassMap: Record<string, string> = {
   success: 'bg-success-subtle text-success-fg ring-success-ring-subtle',
@@ -20,6 +21,7 @@ const SIZE_CLASS = {
 }
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
+  const labels = useLabels()
   const {
     theme = 'info',
     className,
@@ -54,7 +56,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>((props, ref) => {
           className="size-4 shrink-0 hover:bg-black/10 dark:hover:bg-white/10 rounded-sm cursor-pointer"
           role="button"
           tabIndex={0}
-          aria-label="Remove"
+          aria-label={labels.remove}
           onClick={() => onRemove?.()}
           onKeyDown={(e: React.KeyboardEvent) => {
             if (e.key === 'Enter' || e.key === ' ') {

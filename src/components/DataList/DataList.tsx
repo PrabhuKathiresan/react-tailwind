@@ -8,6 +8,7 @@ import { Drawer } from '../Drawer'
 import { Button } from '../Button'
 import { get } from '../../utils/get'
 import { buildClassName } from '../../utils/build-classname'
+import { useLabels } from '../LabelsProvider'
 
 function SearchIcon() {
   return (
@@ -88,7 +89,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
   onSelectionChange,
   onItemClick,
   loading = false,
-  emptyMessage = 'No items found',
+  emptyMessage: emptyMessageProp,
   pagination,
   setPagination,
   paginationClass,
@@ -98,6 +99,8 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
   containerClass = '',
   itemClass = '',
 }: DataListProps<T>) {
+  const labels = useLabels()
+  const emptyMessage = emptyMessageProp ?? labels.noItemsFound
   // Internal Search State
   const [internalSearchQuery, setInternalSearchQuery] = useState('')
   const searchQuery = externalSearchQuery !== undefined ? externalSearchQuery : internalSearchQuery
@@ -163,26 +166,28 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
   const sortableColumns = useMemo(() => columns?.filter((c) => c.sortable) || [], [columns])
 
   const sortOptions = useMemo(() => {
-    const opts: Array<{ label: string; value: string }> = [{ label: 'Default Order', value: '' }]
+    const opts: Array<{ label: string; value: string }> = [
+      { label: labels.defaultOrder, value: '' },
+    ]
     sortableColumns.forEach((col) => {
       const isNum = col.type === 'number'
       const isDate = col.type === 'date'
       const lowHigh = isNum
-        ? `${col.label} (Low to High)`
+        ? labels.lowToHigh(String(col.label))
         : isDate
-          ? `${col.label} (Oldest First)`
-          : `${col.label} (A to Z)`
+          ? labels.oldestFirst(String(col.label))
+          : labels.aToZ(String(col.label))
       const highLow = isNum
-        ? `${col.label} (High to Low)`
+        ? labels.highToLow(String(col.label))
         : isDate
-          ? `${col.label} (Newest First)`
-          : `${col.label} (Z to A)`
+          ? labels.newestFirst(String(col.label))
+          : labels.zToA(String(col.label))
 
       opts.push({ label: lowHigh, value: `${col.name}:asc` })
       opts.push({ label: highLow, value: `${col.name}:desc` })
     })
     return opts
-  }, [sortableColumns])
+  }, [labels, sortableColumns])
 
   const handleSortSelect = (val: string) => {
     if (!val) {
@@ -197,10 +202,10 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
   }
 
   const activeSortLabel = useMemo(() => {
-    if (!activeSort) return 'Sort'
+    if (!activeSort) return labels.sort
     const currVal = `${activeSort.field}:${activeSort.dir}`
     const match = sortOptions.find((o) => o.value === currVal)
-    if (!match || !match.value) return 'Sort'
+    if (!match || !match.value) return labels.sort
     return `Sort: ${match.label}`
   }, [activeSort, sortOptions])
 
@@ -332,7 +337,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
             <Input
               value={searchQuery}
               onChange={(e) => handleSearchInput(e.target.value)}
-              placeholder="Search items..."
+              placeholder={labels.searchItems}
               leftGroup={<SearchIcon />}
               clearable
               onClear={() => handleSearchInput('')}
@@ -387,7 +392,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
           isOpen={isFilterSheetOpen}
           onClose={() => setIsFilterSheetOpen(false)}
           align="bottom"
-          title="Filter Items"
+          title={labels.filterItems}
           dragHandle
           panelClass="max-h-[85vh] rounded-t-2xl"
           footer={
@@ -470,7 +475,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
           isOpen={isSortSheetOpen}
           onClose={() => setIsSortSheetOpen(false)}
           align="bottom"
-          title="Sort Items By"
+          title={labels.sortItemsBy}
           dragHandle
           panelClass="max-h-[70vh] rounded-t-2xl"
         >
@@ -523,7 +528,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
       <div className="space-y-3">
         {loading ? (
           <div className="p-8 text-center text-sm text-muted bg-surface-raised rounded-xl border border-line">
-            Loading items...
+            {labels.loadingItems}
           </div>
         ) : processedItems.length === 0 ? (
           <div className="p-8 text-center text-sm text-muted bg-surface-raised rounded-xl border border-line">
@@ -556,7 +561,7 @@ export function DataList<T extends Record<string, any> = Record<string, any>>({
                       <Checkbox
                         checked={selected}
                         onChange={() => toggleItemSelect(key)}
-                        aria-label={`Select item ${key}`}
+                        aria-label={labels.selectItem(String(key))}
                         label={
                           <span className="font-bold text-sm text-gray-900 dark:text-white truncate block">
                             {columns && columns[0]?.render

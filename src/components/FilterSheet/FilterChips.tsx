@@ -1,5 +1,6 @@
 import { Button } from '../Button'
 import type { FilterChipsProps } from './FilterSheet.types'
+import { useLabels } from '../LabelsProvider'
 
 const XIcon = () => (
   <svg
@@ -22,9 +23,10 @@ const XIcon = () => (
  * one can show them on their own.
  */
 export const FilterChips = ({ chips }: FilterChipsProps) => {
+  const labels = useLabels()
   if (chips.length === 0) return null
   return (
-    <div className="flex flex-wrap gap-2" aria-label="Filters in effect" role="group">
+    <div className="flex flex-wrap gap-2" aria-label={labels.filtersInEffect} role="group">
       {chips.map((chip) => (
         <Button
           key={chip.key}
@@ -32,7 +34,7 @@ export const FilterChips = ({ chips }: FilterChipsProps) => {
           variant="outlined"
           size="xs"
           rounded
-          aria-label={`Remove filter: ${chip.label}`}
+          aria-label={labels.removeFilter(chip.label)}
           onClick={chip.onRemove}
         >
           {chip.label}

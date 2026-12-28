@@ -3,6 +3,7 @@ import { buildClassName } from '../../utils/build-classname'
 import { Drawer } from '../Drawer'
 import { useKeyboardInset } from '../../hooks/use-keyboard-inset'
 import type { StickyActionBarProps } from './StickyActionBar.types'
+import { useLabels } from '../LabelsProvider'
 
 const ChevronUpIcon = ({ className }: { className?: string }) => (
   <svg
@@ -20,11 +21,12 @@ const ChevronUpIcon = ({ className }: { className?: string }) => (
 )
 
 export const StickyActionBar = forwardRef<HTMLDivElement, StickyActionBarProps>((props, ref) => {
+  const labels = useLabels()
   const {
     summaryContent,
     actionsContent,
     drawerContent,
-    drawerTitle = 'Summary Details',
+    drawerTitle = labels.summaryDetails,
     position = 'fixed',
     containerMaxWidth = 'max-w-5xl',
     safeArea = true,

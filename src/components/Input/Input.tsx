@@ -13,6 +13,7 @@ import { buildClassName } from '../../utils/build-classname'
 import type { InputProps, InputSize } from './Input.types'
 import { buildInputClass, sizeClasses } from './input-class'
 import { TextContent } from '../TextContent'
+import { useLabels } from '../LabelsProvider'
 
 // A native date or time field is its own control, styled differently by each browser.
 // Android Chrome puts a margin around the value, making the field taller than the text
@@ -32,6 +33,7 @@ const NATIVE_PICKER_TYPES = ['date', 'month', 'week', 'datetime-local', 'time']
 const CALENDAR_TYPES = ['date', 'month', 'week', 'datetime-local']
 
 export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
+  const labels = useLabels()
   const {
     name,
     id: idProp,
@@ -132,8 +134,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
           type="button"
           onClick={handleClear}
           className="p-1 rounded-full text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors cursor-pointer"
-          aria-label="Clear input text"
-          title="Clear text"
+          aria-label={labels.clearInputText}
+          title={labels.clearText}
           tabIndex={-1}
         >
           <svg

@@ -3,6 +3,7 @@ import { buildClassName } from '../../utils/build-classname'
 import { Label } from '../Label'
 import { TextContent } from '../TextContent'
 import type { QuantityStepperProps, QuantityStepperSize } from './QuantityStepper.types'
+import { useLabels } from '../LabelsProvider'
 
 const MinusIcon = ({ className }: { className?: string }) => (
   <svg
@@ -64,6 +65,7 @@ const INPUT_TEXT_CLASS: Record<QuantityStepperSize, string> = {
 }
 
 export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps>((props, ref) => {
+  const labels = useLabels()
   const {
     value,
     onChange,
@@ -150,7 +152,7 @@ export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps
           disabled={isAtMin}
           onClick={handleDecrement}
           tabIndex={-1}
-          aria-label="Decrease quantity"
+          aria-label={labels.decreaseQuantity}
           className={buildClassName(
             'flex items-center justify-center rounded-l-lg text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white transition-colors shrink-0',
             BUTTON_SIZE_CLASS[size],
@@ -197,7 +199,7 @@ export const QuantityStepper = forwardRef<HTMLInputElement, QuantityStepperProps
           disabled={isAtMax}
           onClick={handleIncrement}
           tabIndex={-1}
-          aria-label="Increase quantity"
+          aria-label={labels.increaseQuantity}
           className={buildClassName(
             'flex items-center justify-center rounded-r-lg text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white transition-colors shrink-0',
             BUTTON_SIZE_CLASS[size],

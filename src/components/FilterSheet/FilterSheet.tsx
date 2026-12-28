@@ -3,6 +3,7 @@ import { Drawer } from '../Drawer'
 import { TextContent } from '../TextContent'
 import { FilterChips } from './FilterChips'
 import type { FilterSheetProps } from './FilterSheet.types'
+import { useLabels } from '../LabelsProvider'
 
 const FilterIcon = () => (
   <svg
@@ -36,55 +37,58 @@ export const FilterSheet = ({
   actions,
   chips = [],
   children,
-}: FilterSheetProps) => (
-  <>
-    {/* With page actions beside Filters the row can run out of room; the count
+}: FilterSheetProps) => {
+  const labels = useLabels()
+  return (
+    <>
+      {/* With page actions beside Filters the row can run out of room; the count
         then drops to its own line, left-aligned, rather than wrapping. */}
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <div className="flex items-center gap-2">
-        <Button theme="secondary" variant="outlined" size="sm" rounded onClick={onOpen}>
-          <FilterIcon />
-          {`Filters${activeCount > 0 ? ` (${activeCount})` : ''}`}
-        </Button>
-        {actions}
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+        <div className="flex items-center gap-2">
+          <Button theme="secondary" variant="outlined" size="sm" rounded onClick={onOpen}>
+            <FilterIcon />
+            {`Filters${activeCount > 0 ? ` (${activeCount})` : ''}`}
+          </Button>
+          {actions}
+        </div>
+        {resultCount !== undefined && (
+          <TextContent small muted className="whitespace-nowrap">
+            {resultCount} {resultLabel}
+            {resultCount === 1 ? '' : 's'}
+          </TextContent>
+        )}
       </div>
-      {resultCount !== undefined && (
-        <TextContent small muted className="whitespace-nowrap">
-          {resultCount} {resultLabel}
-          {resultCount === 1 ? '' : 's'}
-        </TextContent>
-      )}
-    </div>
-    <FilterChips chips={chips} />
-    <Drawer
-      isOpen={isOpen}
-      onClose={onClose}
-      align="bottom"
-      size="full"
-      // A bottom sheet's panel isn't height-bounded, so overflow alone never
-      // clips; `svh` (not `dvh`, which mobile Safari mis-tracks in fixed
-      // elements) caps it for the worst case, browser chrome showing.
-      contentClass="max-h-[calc(100svh-6rem)] overflow-y-auto px-4 pb-6"
-      title="Filters"
-      titleClass="pt-2 items-center justify-between"
-    >
-      {children}
-      <div className="mt-5 flex gap-3">
-        <Button
-          type="button"
-          theme="secondary"
-          variant="outlined"
-          className="flex-1"
-          onClick={onClear}
-        >
-          Clear filters
-        </Button>
-        <Button type="button" className="flex-1" onClick={onClose}>
-          Done
-        </Button>
-      </div>
-    </Drawer>
-  </>
-)
+      <FilterChips chips={chips} />
+      <Drawer
+        isOpen={isOpen}
+        onClose={onClose}
+        align="bottom"
+        size="full"
+        // A bottom sheet's panel isn't height-bounded, so overflow alone never
+        // clips; `svh` (not `dvh`, which mobile Safari mis-tracks in fixed
+        // elements) caps it for the worst case, browser chrome showing.
+        contentClass="max-h-[calc(100svh-6rem)] overflow-y-auto px-4 pb-6"
+        title={labels.filters}
+        titleClass="pt-2 items-center justify-between"
+      >
+        {children}
+        <div className="mt-5 flex gap-3">
+          <Button
+            type="button"
+            theme="secondary"
+            variant="outlined"
+            className="flex-1"
+            onClick={onClear}
+          >
+            Clear filters
+          </Button>
+          <Button type="button" className="flex-1" onClick={onClose}>
+            Done
+          </Button>
+        </div>
+      </Drawer>
+    </>
+  )
+}
 
 FilterSheet.displayName = 'FilterSheet'

@@ -25,6 +25,7 @@ import { Button } from '../Button'
 import { get } from '../../utils/get'
 import { updateSortQuery, useRowSelection } from './DataTable.utils'
 import { getSortIcon } from './DataTable.icons'
+import { useLabels } from '../LabelsProvider'
 
 const OVERFLOW_REGEX = /\boverflow-(x-|y-)?(auto|hidden|scroll|visible|clip)\b/
 const NOOP = () => {}
@@ -78,7 +79,7 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
   loading,
   pagination,
   setPagination = NOOP,
-  emptyMessage = 'No data found',
+  emptyMessage: emptyMessageProp,
   containerClass = '',
   wrapperClass = '',
   tableClass = '',
@@ -108,6 +109,8 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
   paginationProps,
   renderPagination,
 }: DataTableProps<T>) {
+  const labels = useLabels()
+  const emptyMessage = emptyMessageProp ?? labels.noDataFound
   const [internalSortingState, setInternalSortingState] = useState<SortQuery>({})
 
   const handleSort = useCallback(
@@ -236,7 +239,7 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
                 )}
               >
                 <Checkbox
-                  aria-label="Select all rows"
+                  aria-label={labels.selectAllRows}
                   checked={allSelected}
                   ref={(el) => {
                     if (el) el.indeterminate = someSelected
@@ -276,7 +279,7 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
                   <TextContent
                     role={column.sortable ? 'button' : undefined}
                     tabIndex={column.sortable ? 0 : undefined}
-                    aria-label={column.sortable ? `Sort by ${column.label}` : undefined}
+                    aria-label={column.sortable ? labels.sortBy(String(column.label)) : undefined}
                     className={buildClassName(
                       'group',
                       column.sortable &&
@@ -350,7 +353,7 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
                       >
                         <span onClick={(e) => e.stopPropagation()}>
                           <Checkbox
-                            aria-label="Select row"
+                            aria-label={labels.selectRow}
                             checked={isSelected(key)}
                             disabled={!rowSelectable}
                             onChange={() => toggleRow(key)}
@@ -374,7 +377,7 @@ export function DataTable<T extends Record<string, any> = Record<string, any>>({
                       >
                         {column.render
                           ? column.render(item)
-                          : ((get(item, column.name) as any) ?? 'Not set')}
+                          : ((get(item, column.name) as any) ?? labels.notSet)}
                       </TableCell>
                     ))}
                     {isInlineMode && (

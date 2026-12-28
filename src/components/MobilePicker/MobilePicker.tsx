@@ -16,6 +16,7 @@ import SearchIcon from '../Icons/Search.svg'
 import XIcon from '../Icons/X.svg'
 import type { BaseOption, SelectBoxSize } from '../SelectBox/SelectBox.types'
 import type { MobilePickerProps } from './MobilePicker.types'
+import { useLabels } from '../LabelsProvider'
 
 const sizeConfigMap: Record<
   SelectBoxSize,
@@ -49,6 +50,7 @@ const sizeConfigMap: Record<
 export function MobilePicker<T extends BaseOption | string = BaseOption>(
   props: MobilePickerProps<T>,
 ) {
+  const labels = useLabels()
   const {
     options = [],
     groups,
@@ -65,36 +67,37 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
     labelHint,
     title,
     description,
-    placeholder = 'Choose an option...',
+    placeholder = labels.chooseOption,
     disabled = false,
     multiple = false,
     maxSelection,
     showSelectAll = false,
-    confirmText = 'Apply Selection',
+    confirmText = labels.applySelection,
     searchable = true,
-    searchPlaceholder = 'Search options...',
+    searchPlaceholder = labels.searchOptions,
     autoFocusSearch = true,
     async = false,
     onSearch,
     loading = false,
-    typeToSearchText = 'Type to search options...',
+    typeToSearchText = labels.typeToSearchOptions,
     filterOption,
     quickOptions,
-    quickOptionsTitle = 'Quick Picks',
+    quickOptionsTitle = labels.quickPicks,
     allowClear = false,
     allowFreeText = false,
     allowAdd = false,
-    addNewText = 'Create',
+    addNewText = labels.create,
     onAdd = () => {},
     leftGroup,
     error,
     showErrorMessage = true,
     helperText,
-    noOptionsText = 'No options available',
+    noOptionsText: noOptionsTextProp,
     renderOption,
     containerClass,
     sheetClass,
   } = props
+  const noOptionsText = noOptionsTextProp ?? labels.noOptions
 
   const [isOpen, setIsOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -453,7 +456,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
           {allowClear && !multiple && normalizedSelected && (
             <span
               role="button"
-              aria-label="Clear selection"
+              aria-label={labels.clearSelection}
               tabIndex={0}
               onClick={handleClearSingleSelect}
               className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full cursor-pointer z-10"
@@ -527,7 +530,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                     as="h3"
                     className="text-base md:text-lg font-bold text-gray-900 dark:text-white truncate"
                   >
-                    {title || label || 'Select Option'}
+                    {title || label || labels.selectOption}
                   </DialogTitle>
                   {description && (
                     <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">
@@ -538,7 +541,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
 
                 <Button
                   iconOnly
-                  aria-label="Close picker"
+                  aria-label={labels.closePicker}
                   variant="plain"
                   theme="secondary"
                   size="xs"
@@ -565,7 +568,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                         }
                       }}
                       placeholder={searchPlaceholder}
-                      aria-label={searchPlaceholder || 'Search'}
+                      aria-label={searchPlaceholder || labels.search}
                       // The sheet's dialog focuses this when it opens, instead of
                       // its first button (Close).
                       data-autofocus={autoFocusSearch || undefined}
@@ -582,7 +585,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                           <button
                             type="button"
                             onClick={() => setQuery('')}
-                            aria-label="Clear search"
+                            aria-label={labels.clearSearch}
                             className="p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
                           >
                             <XIcon className="size-3.5" />
@@ -631,7 +634,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                     onClick={handleToggleSelectAll}
                     className="font-semibold text-primary-fg hover:underline cursor-pointer"
                   >
-                    {isAllSelected ? 'Deselect All' : 'Select All'}
+                    {isAllSelected ? labels.deselectAll : labels.selectAll}
                   </button>
                   <span className="text-gray-500 dark:text-gray-400 font-medium">
                     {Array.isArray(normalizedDraft) ? normalizedDraft.length : 0} of{' '}
@@ -778,11 +781,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
                   !allowFreeText &&
                   !(allowAdd && query.trim()) && (
                     <div className="py-8 text-center text-sm text-gray-500 dark:text-gray-400 select-none">
-                      {query
-                        ? noOptionsText !== 'No options available'
-                          ? noOptionsText
-                          : `No results found for "${query}"`
-                        : noOptionsText}
+                      {query ? (noOptionsTextProp ?? labels.noResultsFor(query)) : noOptionsText}
                     </div>
                   )
                 )}

@@ -3,6 +3,7 @@ import type { MobileHeaderProps, MobileHeaderAction } from './MobileHeader.types
 import { buildClassName } from '../../utils/build-classname'
 import { TOUCH_TARGET_CLASS } from '../../utils/touch-target'
 import { ActionSheet } from '../ActionSheet'
+import { useLabels } from '../LabelsProvider'
 
 function ChevronLeftIcon() {
   return (
@@ -49,11 +50,11 @@ export function MobileHeader({
   subtitle,
   titleAlign = 'center',
   onBack,
-  backLabel = 'Back',
+  backLabel: backLabelProp,
   leading,
   actions,
   maxVisibleActions,
-  overflowLabel = 'More actions',
+  overflowLabel: overflowLabelProp,
   trailing,
   searchable = false,
   searchValue: externalSearchValue,
@@ -64,6 +65,9 @@ export function MobileHeader({
   bottomSlot,
   className = '',
 }: MobileHeaderProps) {
+  const labels = useLabels()
+  const backLabel = backLabelProp ?? labels.back
+  const overflowLabel = overflowLabelProp ?? labels.moreActions
   const [isSearchActive, setIsSearchActive] = useState(false)
   const searchToggleRef = useRef<HTMLButtonElement>(null)
   // Leaving search puts focus back on the search button, rather than losing
@@ -135,7 +139,7 @@ export function MobileHeader({
                 value={searchValue}
                 onChange={handleSearchInput}
                 placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder || 'Search'}
+                aria-label={searchPlaceholder || labels.search}
                 enterKeyHint="search"
                 onKeyDown={(event) => {
                   if (event.key === 'Escape') closeSearch()
@@ -149,7 +153,7 @@ export function MobileHeader({
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  aria-label="Clear search"
+                  aria-label={labels.clearSearch}
                   className="absolute right-2.5 p-0.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer"
                 >
                   <ClearIcon />
@@ -240,7 +244,7 @@ export function MobileHeader({
                   type="button"
                   ref={searchToggleRef}
                   onClick={() => setIsSearchActive(true)}
-                  aria-label="Search"
+                  aria-label={labels.search}
                   className={buildClassName(
                     'relative p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-xl transition-colors cursor-pointer',
                     TOUCH_TARGET_CLASS,
