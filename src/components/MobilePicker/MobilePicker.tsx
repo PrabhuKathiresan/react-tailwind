@@ -32,7 +32,7 @@ const sizeConfigMap: Record<
     group: 'w-8',
   },
   md: {
-    input: 'h-10 text-sm px-3',
+    input: 'h-10 pointer-coarse:h-11 text-sm px-3',
     icon: 'size-4',
     badgeSize: 'md',
     group: 'w-10',

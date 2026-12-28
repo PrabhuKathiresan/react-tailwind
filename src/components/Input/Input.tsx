@@ -20,7 +20,7 @@ import { TextContent } from '../TextContent'
 // height, rather than setting a minimum, and clear what surrounds the value.
 const nativePickerClasses: Record<InputSize, string> = {
   sm: 'h-8',
-  md: 'h-10',
+  md: 'h-10 pointer-coarse:h-11',
   lg: 'h-12',
 }
 const NATIVE_PICKER_BASE =

@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { buildClassName } from '../../utils/build-classname'
+import { TOUCH_TARGET_CLASS } from '../../utils/touch-target'
 import type {
   RadioSwitchItem,
   RadioSwitchProps,
@@ -250,6 +251,7 @@ export const RadioSwitch = <T extends string = string>({
             }}
             className={buildClassName(
               'relative z-10 appearance-none m-0 select-none group flex flex-col items-center justify-center w-full text-center font-semibold',
+              TOUCH_TARGET_CLASS,
               'transition-[color,background-color,transform] duration-200 ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none',
               // The label changes colour as the highlight passes under it: sooner or later, it's
               // briefly unreadable.

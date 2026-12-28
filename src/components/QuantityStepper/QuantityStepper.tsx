@@ -37,7 +37,7 @@ const PlusIcon = ({ className }: { className?: string }) => (
 
 const CONTAINER_SIZE_CLASS: Record<QuantityStepperSize, string> = {
   sm: 'h-8 text-xs',
-  md: 'h-10 text-sm',
+  md: 'h-10 pointer-coarse:h-11 text-sm',
   lg: 'h-12 text-base',
 }
 

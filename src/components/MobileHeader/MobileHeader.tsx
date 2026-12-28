@@ -183,10 +183,13 @@ export function MobileHeader({
                     type="button"
                     onClick={onBack}
                     aria-label={backLabel}
-                    // 40px-tall touch target hanging into the row padding: the chevron
-                    // sits on the content edge, with no right padding, so the title
-                    // follows ~10px after it.
-                    className="flex min-h-10 min-w-8 items-center justify-start gap-0.5 pl-2.5 pr-0 sm:pr-2 -ml-2.5 text-primary-fg rounded-xl transition-colors cursor-pointer"
+                    // 40px tall, hanging into the row padding: the chevron sits on the content
+                    // edge, with no right padding, so the title follows ~10px after it. On touch
+                    // screens the tap layer makes it 44px.
+                    className={buildClassName(
+                      'relative flex min-h-10 min-w-8 items-center justify-start gap-0.5 pl-2.5 pr-0 sm:pr-2 -ml-2.5 text-primary-fg rounded-xl transition-colors cursor-pointer',
+                      TOUCH_TARGET_CLASS,
+                    )}
                     data-testid="mobile-header-back-btn"
                   >
                     <ChevronLeftIcon />
