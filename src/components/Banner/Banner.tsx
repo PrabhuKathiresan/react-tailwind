@@ -7,6 +7,7 @@ import XIcon from '../Icons/X.svg'
 import { buildClassName } from '../../utils/build-classname'
 import { Button } from '../Button'
 import { BannerProps } from './Banner.types'
+import { useLabels } from '../LabelsProvider'
 
 const sizeMap = {
   xs: 'size-4',
@@ -31,6 +32,7 @@ const TypeClassMap = {
 }
 
 export const Banner = forwardRef<HTMLDivElement, BannerProps>((props, ref) => {
+  const labels = useLabels()
   const {
     type = 'info',
     iconSize = 'sm',
@@ -69,7 +71,7 @@ export const Banner = forwardRef<HTMLDivElement, BannerProps>((props, ref) => {
       {removable && (
         <Button
           iconOnly
-          aria-label="Dismiss banner"
+          aria-label={labels.dismissBanner}
           size="xs"
           variant="plain"
           className="text-current focus-visible:outline-current shrink-0"

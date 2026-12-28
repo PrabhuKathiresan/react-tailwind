@@ -12,6 +12,7 @@ import { buildClassName } from '../../utils/build-classname'
 import { REDUCED_MOTION_FADE } from '../../utils/reduced-motion'
 
 import type { ToastProps, ToastType, ToastVariant } from './Toast.types'
+import { useLabels } from '../LabelsProvider'
 
 /**
  * Icons for each toast type
@@ -93,6 +94,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
   className,
   isTop = true,
 }) => {
+  const labels = useLabels()
   const [progress, setProgress] = useState(100)
 
   useEffect(() => {
@@ -195,7 +197,7 @@ export const Toast: React.FC<ToastProps & { isTop?: boolean }> = ({
         {/* Close button */}
         <Button
           onClick={onClose}
-          aria-label="Close toast"
+          aria-label={labels.closeToast}
           className={buildClassName(
             'shrink-0 mt-0.5 opacity-60 hover:opacity-100 focus-visible:opacity-100 transition',
             variant === 'filled' && 'text-current hover:text-current focus-visible:outline-current',

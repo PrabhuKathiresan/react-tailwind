@@ -3,8 +3,10 @@ import { Input } from '../Input'
 import { Button } from '../Button'
 import type { PasswordInputProps } from './PasswordInput.types'
 import { PASSWORD_PLACEHOLDER, PASSWORD_TYPE, evaluatePasswordStrength } from './password-strength'
+import { useLabels } from '../LabelsProvider'
 
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>((props, ref) => {
+  const labels = useLabels()
   const {
     showStrength = false,
     placeholder = PASSWORD_PLACEHOLDER,
@@ -48,7 +50,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>((p
             type="button"
             onClick={() => setShowPassword((prev) => !prev)}
             tabIndex={-1}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={showPassword ? labels.hidePassword : labels.showPassword}
           >
             {showPassword ? (
               <svg

@@ -11,6 +11,7 @@ import {
   useRowSelection,
 } from '../DataTable'
 import type { VirtualizedDataTableProps } from './VirtualizedDataTable.types'
+import { useLabels } from '../LabelsProvider'
 
 const SELECTION_COLUMN_WIDTH = '44px'
 
@@ -34,7 +35,7 @@ export function VirtualizedDataTable<T extends Record<string, any> = Record<stri
   sorting = {},
   onSort,
   loading = false,
-  emptyMessage = 'No data available',
+  emptyMessage: emptyMessageProp,
   containerClass = '',
   wrapperClass = '',
   onRowClick,
@@ -51,6 +52,8 @@ export function VirtualizedDataTable<T extends Record<string, any> = Record<stri
   onSelectionChange,
   isRowSelectable,
 }: VirtualizedDataTableProps<T>) {
+  const labels = useLabels()
+  const emptyMessage = emptyMessageProp ?? labels.noData
   const scrollRef = useRef<any>(null)
   const outerRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement | null>(null)
@@ -150,7 +153,7 @@ export function VirtualizedDataTable<T extends Record<string, any> = Record<stri
             )}
           >
             <Checkbox
-              aria-label="Select all rows"
+              aria-label={labels.selectAllRows}
               checked={allSelected}
               ref={(el) => {
                 if (el) el.indeterminate = someSelected

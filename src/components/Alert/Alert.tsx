@@ -7,6 +7,7 @@ import InfoIcon from '../Icons/Info.svg'
 import XIcon from '../Icons/X.svg'
 import { Button } from '../Button'
 import type { AlertProps } from './Alert.types'
+import { useLabels } from '../LabelsProvider'
 
 const AlertTypeIconMap = {
   success: BadgeCheckIcon,
@@ -23,6 +24,7 @@ const TypeClassMap = {
 }
 
 export const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
+  const labels = useLabels()
   const {
     type = 'info',
     className,
@@ -63,7 +65,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>((props, ref) => {
       {removable && (
         <Button
           iconOnly
-          aria-label="Dismiss alert"
+          aria-label={labels.dismissAlert}
           size="xs"
           variant="plain"
           theme="secondary"

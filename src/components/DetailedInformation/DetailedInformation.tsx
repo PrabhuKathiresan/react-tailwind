@@ -2,6 +2,7 @@ import { forwardRef, useState, type ReactNode } from 'react'
 import { buildClassName } from '../../utils/build-classname'
 import { HeadingText } from '../HeadingText'
 import type { DetailedInformationProps } from './DetailedInformation.types'
+import { useLabels } from '../LabelsProvider'
 
 const COLUMN_GRID_CLASS: Record<number, string> = {
   1: 'grid-cols-1',
@@ -11,6 +12,7 @@ const COLUMN_GRID_CLASS: Record<number, string> = {
 }
 
 function CopyableValue({ text, children }: { text: string; children: ReactNode }) {
+  const labels = useLabels()
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async (e: React.MouseEvent) => {
@@ -31,8 +33,8 @@ function CopyableValue({ text, children }: { text: string; children: ReactNode }
         type="button"
         onClick={handleCopy}
         className="opacity-0 group-hover/copy:opacity-100 focus:opacity-100 transition-opacity p-0.5 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 cursor-pointer"
-        title="Copy to clipboard"
-        aria-label="Copy to clipboard"
+        title={labels.copyToClipboard}
+        aria-label={labels.copyToClipboard}
       >
         {copied ? (
           <svg

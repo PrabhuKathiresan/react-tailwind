@@ -5,8 +5,10 @@ import { buildClassName } from '../../utils/build-classname'
 import ChevronLeftIcon from '../Icons/ChevronLeft.svg'
 import ChevronRightIcon from '../Icons/ChevronRight.svg'
 import type { PaginationProps } from './Pagination.types'
+import { useLabels } from '../LabelsProvider'
 
 export const Pagination: React.FC<PaginationProps> = (props) => {
+  const labels = useLabels()
   const {
     className,
     ellipsis = true,
@@ -56,10 +58,10 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
           className="flex items-center gap-1 font-medium"
         >
           <ChevronLeftIcon className="size-4" />
-          <span>Previous</span>
+          <span>{labels.previous}</span>
         </Button>
         <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-          Page {currentPage} of {totalPages}
+          {labels.pageOf(currentPage, totalPages)}
         </span>
         <Button
           size="xs"
@@ -70,7 +72,7 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
           data-testid={ellipsis ? 'ellipsis-mobile-next-btn' : 'mobile-next-btn'}
           className="flex items-center gap-1 font-medium"
         >
-          <span>Next</span>
+          <span>{labels.next}</span>
           <ChevronRightIcon className="size-4" />
         </Button>
       </div>
@@ -98,10 +100,10 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
           className="flex items-center gap-1"
         >
           <ChevronLeftIcon className="size-4" />
-          <span>Previous</span>
+          <span>{labels.previous}</span>
         </Button>
         <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
-          Page {currentPage} of {totalPages}
+          {labels.pageOf(currentPage, totalPages)}
         </span>
         <Button
           size="xs"
@@ -112,7 +114,7 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
           data-testid={ellipsis ? 'ellipsis-mobile-next-btn' : 'mobile-next-btn'}
           className="flex items-center gap-1"
         >
-          <span>Next</span>
+          <span>{labels.next}</span>
           <ChevronRightIcon className="size-4" />
         </Button>
       </div>
@@ -124,13 +126,13 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
             data-testid="pagination-summary"
             className="text-sm text-gray-600 dark:text-gray-400 flex items-center gap-1"
           >
-            Showing
+            {labels.paginationSummary.showing}
             <span className="font-medium">{startResult}</span>
-            to
+            {labels.paginationSummary.to}
             <span className="font-medium">{endResult}</span>
-            of
+            {labels.paginationSummary.of}
             <span className="font-medium">{total}</span>
-            results
+            {labels.paginationSummary.results}
           </p>
         )}
 
@@ -145,7 +147,7 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
                 onClick={() => handlePageChange(currentPage - 1)}
                 data-testid={ellipsis ? 'ellipsis-prev-btn' : 'prev-btn'}
               >
-                {ellipsis ? 'Prev' : 'Previous'}
+                {ellipsis ? labels.previousShort : labels.previous}
               </Button>
             </li>
             {ellipsis
@@ -198,7 +200,7 @@ export const Pagination: React.FC<PaginationProps> = (props) => {
                 onClick={() => handlePageChange(currentPage + 1)}
                 data-testid={ellipsis ? 'ellipsis-next-btn' : 'next-btn'}
               >
-                {ellipsis ? 'Next' : 'Next'}
+                {labels.next}
               </Button>
             </li>
           </ul>

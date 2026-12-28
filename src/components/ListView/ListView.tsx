@@ -7,6 +7,7 @@ import { EmptyState } from '../EmptyState'
 import { ListRow } from '../ListRow'
 import { Skeleton } from '../Skeleton'
 import type { ListViewLoadMore, ListViewProps } from './ListView.types'
+import { useLabels } from '../LabelsProvider'
 
 const SURFACE_CLASS =
   'divide-y divide-slate-200 border-y border-slate-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900'
@@ -59,21 +60,24 @@ const Bar = ({ className }: { className: string }) => (
   <Skeleton as="span" className={buildClassName('my-0 inline-block h-3 align-middle', className)} />
 )
 
-const LoadingRows = ({ bleed }: { bleed: boolean }) => (
-  <div role="status">
-    <span className="sr-only">Loading…</span>
-    <div aria-hidden="true" className={buildClassName(SURFACE_CLASS, bleed && '-mx-4')}>
-      {SKELETON_ROWS.map(([title, meta], index) => (
-        <ListRow
-          key={index}
-          title={<Bar className={title} />}
-          meta={<Bar className={meta} />}
-          trailing={<Bar className="w-16" />}
-        />
-      ))}
+const LoadingRows = ({ bleed }: { bleed: boolean }) => {
+  const labels = useLabels()
+  return (
+    <div role="status">
+      <span className="sr-only">{labels.loading}</span>
+      <div aria-hidden="true" className={buildClassName(SURFACE_CLASS, bleed && '-mx-4')}>
+        {SKELETON_ROWS.map(([title, meta], index) => (
+          <ListRow
+            key={index}
+            title={<Bar className={title} />}
+            meta={<Bar className={meta} />}
+            trailing={<Bar className="w-16" />}
+          />
+        ))}
+      </div>
     </div>
-  </div>
-)
+  )
+}
 
 const LoadMoreFooter = ({
   shown,
@@ -84,14 +88,14 @@ const LoadMoreFooter = ({
   onLoadMore,
   noun,
 }: ListViewLoadMore) => {
-  const plural = (count: number) => `${noun}${count === 1 ? '' : 's'}`
+  const labels = useLabels()
   const next = Math.min(pageSize, Math.max(total - shown, 0))
 
   return (
     <div className="flex flex-col items-center gap-3 pt-4">
       {/* Announced, so screen reader users hear the new rows arrive. */}
       <BodyText small muted aria-live="polite">
-        {hasMore ? `${shown} of ${total} ${plural(total)}` : 'End of list'}
+        {hasMore ? labels.listCount(shown, total, noun) : labels.endOfList}
       </BodyText>
       {hasMore && (
         <Button
@@ -99,10 +103,10 @@ const LoadMoreFooter = ({
           variant="outlined"
           fullWidth
           loading={isLoadingMore}
-          loadingText="Loading…"
+          loadingText={labels.loading}
           onClick={onLoadMore}
         >
-          {next > 0 ? `Show ${next} more` : 'Show more'}
+          {next > 0 ? labels.showNMore(next) : labels.showMore}
         </Button>
       )}
     </div>

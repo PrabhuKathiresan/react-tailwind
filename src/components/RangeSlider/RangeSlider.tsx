@@ -4,6 +4,7 @@ import { buildClassName } from '../../utils/build-classname'
 import { isEmpty } from '../../utils/is-empty'
 import type { RangeSliderProps, RangeSliderSize } from './RangeSlider.types'
 import { TextContent } from '../TextContent'
+import { useLabels } from '../LabelsProvider'
 
 const sizeClasses: Record<
   RangeSliderSize,
@@ -49,6 +50,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
   helperText,
   showErrorMessage = true,
 }) => {
+  const labels = useLabels()
   const trackRef = useRef<HTMLDivElement | null>(null)
   const activeThumbRef = useRef<'min' | 'max' | null>(null)
   const [activeThumbState, setActiveThumbState] = useState<'min' | 'max' | null>(null)
@@ -219,7 +221,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
         <div
           role="slider"
           tabIndex={0}
-          aria-label="Minimum value"
+          aria-label={labels.minimumValue}
           aria-valuenow={valueMin}
           aria-valuemin={min}
           aria-valuemax={valueMax - step}
@@ -258,7 +260,7 @@ export const RangeSlider: React.FC<RangeSliderProps> = ({
         <div
           role="slider"
           tabIndex={0}
-          aria-label="Maximum value"
+          aria-label={labels.maximumValue}
           aria-valuenow={valueMax}
           aria-valuemin={valueMin + step}
           aria-valuemax={max}

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { PullToRefreshProps } from './PullToRefresh.types'
 import { Loader } from '../Loader'
 import { buildClassName } from '../../utils/build-classname'
+import { useLabels } from '../LabelsProvider'
 
 // Resistance applied to the finger's travel, so the pull feels elastic.
 const RESISTANCE = 0.45
@@ -43,14 +44,19 @@ export function PullToRefresh({
   refreshing: externalRefreshing,
   pullingContent,
   refreshingContent,
-  pullLabel = 'Pull down to refresh',
-  releaseLabel = 'Release to refresh',
-  refreshingLabel = 'Refreshing...',
-  refreshedLabel = 'Content refreshed',
+  pullLabel: pullLabelProp,
+  releaseLabel: releaseLabelProp,
+  refreshingLabel: refreshingLabelProp,
+  refreshedLabel: refreshedLabelProp,
   children,
   className = '',
   contentClass = '',
 }: PullToRefreshProps) {
+  const labels = useLabels()
+  const pullLabel = pullLabelProp ?? labels.pullToRefresh
+  const releaseLabel = releaseLabelProp ?? labels.releaseToRefresh
+  const refreshingLabel = refreshingLabelProp ?? labels.refreshing
+  const refreshedLabel = refreshedLabelProp ?? labels.contentRefreshed
   const containerRef = useRef<HTMLDivElement>(null)
   const [pullDistance, setPullDistance] = useState(0)
   const [isDragging, setIsDragging] = useState(false)

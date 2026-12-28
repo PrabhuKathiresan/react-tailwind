@@ -2,6 +2,7 @@ import React from 'react'
 import type { MobileStepperProps } from './MobileStepper.types'
 import { buildClassName } from '../../utils/build-classname'
 import { Button } from '../Button'
+import { useLabels } from '../LabelsProvider'
 
 function ChevronLeftIcon() {
   return (
@@ -25,14 +26,17 @@ export function MobileStepper({
   variant = 'dots',
   onBack,
   onNext,
-  backLabel = 'Back',
-  nextLabel = 'Next',
+  backLabel: backLabelProp,
+  nextLabel: nextLabelProp,
   stepTitle,
   nextDisabled = false,
   backDisabled = false,
   nextLoading = false,
   className = '',
 }: MobileStepperProps) {
+  const labels = useLabels()
+  const backLabel = backLabelProp ?? labels.back
+  const nextLabel = nextLabelProp ?? labels.next
   const isFirstStep = activeStep <= 0
   const isLastStep = activeStep >= steps - 1
 
