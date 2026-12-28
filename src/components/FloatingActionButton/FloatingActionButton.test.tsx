@@ -28,6 +28,19 @@ describe('FloatingActionButton', () => {
     expect(screen.getByText('New Order')).toBeInTheDocument()
   })
 
+  test('collapsed folds the label away and keeps it as the name', () => {
+    const { rerender } = render(
+      <FloatingActionButton icon={<span>+</span>} label="New Order" position="inline" collapsed />,
+    )
+    const button = screen.getByRole('button', { name: 'New Order' })
+    expect(screen.getByText('New Order')).toHaveAttribute('aria-hidden', 'true')
+    expect(button.className).toContain('p-3.5')
+
+    rerender(<FloatingActionButton icon={<span>+</span>} label="New Order" position="inline" />)
+    expect(screen.getByText('New Order')).not.toHaveAttribute('aria-hidden')
+    expect(button.className).toContain('px-5')
+  })
+
   test('expands speed dial menu sub-actions when clicked', () => {
     const action1OnClick = jest.fn()
     const actions: FABSpeedDialAction[] = [

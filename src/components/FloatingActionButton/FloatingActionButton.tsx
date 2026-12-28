@@ -6,6 +6,7 @@ export function FloatingActionButton({
   icon,
   activeIcon,
   label,
+  collapsed = false,
   variant = 'primary',
   size = 'md',
   position = 'bottom-right',
@@ -78,10 +79,11 @@ export function FloatingActionButton({
     dark: 'bg-gray-900 hover:bg-black active:bg-black dark:bg-gray-700 dark:hover:bg-gray-600 dark:active:bg-gray-600 dark:border dark:border-gray-500 text-white shadow-lg shadow-gray-900/40',
   }[variant]
 
+  const extended = Boolean(label) && !collapsed
   const sizeClasses = {
-    sm: label ? 'px-3.5 py-2 text-xs gap-2 rounded-full' : 'p-2.5 rounded-full',
-    md: label ? 'px-5 py-3 text-sm gap-2.5 rounded-full' : 'p-3.5 rounded-full',
-    lg: label ? 'px-6 py-4 text-base gap-3 rounded-full' : 'p-4 rounded-full',
+    sm: extended ? 'px-3.5 py-2 text-xs gap-2 rounded-full' : 'p-2.5 text-xs rounded-full',
+    md: extended ? 'px-5 py-3 text-sm gap-2.5 rounded-full' : 'p-3.5 text-sm rounded-full',
+    lg: extended ? 'px-6 py-4 text-base gap-3 rounded-full' : 'p-4 text-base rounded-full',
   }[size]
 
   return (
@@ -173,7 +175,18 @@ export function FloatingActionButton({
         >
           {isOpen && activeIcon ? activeIcon : icon}
         </span>
-        {label && <span className="whitespace-nowrap">{label}</span>}
+        {label && (
+          // Folds to nothing when collapsed, rather than unmounting, so the width animates.
+          <span
+            aria-hidden={collapsed || undefined}
+            className={buildClassName(
+              'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-200 motion-reduce:transition-none',
+              collapsed ? 'max-w-0 opacity-0' : 'max-w-48 opacity-100',
+            )}
+          >
+            {label}
+          </span>
+        )}
       </button>
     </div>
   )
