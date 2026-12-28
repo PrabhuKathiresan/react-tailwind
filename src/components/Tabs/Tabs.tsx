@@ -93,6 +93,9 @@ function buildTabClass({
     'focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus-ring',
     'disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none',
     stretch && !isVertical && 'flex-1 justify-center',
+    // 44px tall on touch screens. Not the invisible tap layer the other controls use: the
+    // underline variant draws its indicator with ::after.
+    !isVertical && 'pointer-coarse:min-h-11',
   )
 
   let variantClass: string

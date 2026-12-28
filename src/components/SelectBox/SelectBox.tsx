@@ -51,7 +51,7 @@ const sizeClasses: Record<
     badgeSize: 'sm',
   },
   md: {
-    input: 'px-3.5 py-2 text-base md:text-sm leading-6 min-h-[38px]',
+    input: 'px-3.5 py-2 pointer-coarse:py-2.5 text-base md:text-sm leading-6 min-h-[38px]',
     group: 'w-10 text-sm',
     icon: 'size-4',
     badgeSize: 'md',
