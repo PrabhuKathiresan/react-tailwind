@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## 1.26.0 (2026-12-28)
+
+* Merge pull request #70 from PrabhuKathiresan/feat/touch-targets ([ac674da087aaad25e71314a9bd6e386c7edb82c2](https://github.com/PrabhuKathiresan/react-tailwind/commit/ac674da087aaad25e71314a9bd6e386c7edb82c2)), closes [#70](https://github.com/PrabhuKathiresan/react-tailwind/issues/70)
+* feat(touch): 44px tap targets on touch screens ([8d9f8ed6c98dea8df59c8ba033cc4cbb3d7ed08c](https://github.com/PrabhuKathiresan/react-tailwind/commit/8d9f8ed6c98dea8df59c8ba033cc4cbb3d7ed08c))
+
 ## <small>1.25.3 (2026-12-27)</small>
 
 * Merge pull request #69 from PrabhuKathiresan/fix/backdrop-fade ([7b57721d74840495300855f9901c3f261f2d113d](https://github.com/PrabhuKathiresan/react-tailwind/commit/7b57721d74840495300855f9901c3f261f2d113d)), closes [#69](https://github.com/PrabhuKathiresan/react-tailwind/issues/69)
