@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle, Transition } from '@headlessui/react'
 import { buildClassName } from '../../utils/build-classname'
+import { REDUCED_MOTION_FADE } from '../../utils/reduced-motion'
 import { buildInputClass } from '../Input'
 import { Badge } from '../Badge'
 import { Button } from '../Button'
@@ -508,6 +509,7 @@ export function MobilePicker<T extends BaseOption | string = BaseOption>(
               className={buildClassName(
                 'w-full max-w-full md:max-w-lg bg-surface shadow-2xl rounded-t-3xl max-h-[85vh] max-h-[85dvh] flex flex-col pointer-events-auto overscroll-contain touch-pan-y',
                 'duration-200 ease-out data-[closed]:translate-y-full data-[closed]:opacity-0',
+                REDUCED_MOTION_FADE,
                 sheetClass,
               )}
               style={{

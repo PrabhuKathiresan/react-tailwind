@@ -1,6 +1,7 @@
 import React from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle, Transition } from '@headlessui/react'
 import { buildClassName } from '../../utils/build-classname'
+import { REDUCED_MOTION_FADE } from '../../utils/reduced-motion'
 import { Button } from '../Button'
 import ChevronLeftIcon from '../Icons/ChevronLeft.svg'
 import XIcon from '../Icons/X.svg'
@@ -184,6 +185,7 @@ export const Drawer: React.FC<DrawerProps> = ({
               className={buildClassName(
                 'w-full max-w-full bg-surface-raised shadow-xl flex flex-col min-w-0',
                 'overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y [-webkit-overflow-scrolling:touch] duration-200 ease-out data-[closed]:opacity-0',
+                REDUCED_MOTION_FADE,
                 ...(fullscreen
                   ? [
                       'h-full data-[closed]:translate-y-4',

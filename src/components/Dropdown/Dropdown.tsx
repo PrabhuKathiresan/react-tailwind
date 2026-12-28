@@ -2,6 +2,7 @@ import React, { Fragment, cloneElement, isValidElement } from 'react'
 import { Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import CheckIcon from '../Icons/Check.svg'
 import { buildClassName } from '../../utils/build-classname'
+import { REDUCED_MOTION_FADE } from '../../utils/reduced-motion'
 import type { DropdownItem, DropdownProps } from './Dropdown.types'
 
 const WIDTH_CLASS: Record<string, string> = {
@@ -67,6 +68,7 @@ export const Dropdown: React.FC<DropdownProps> = ({
           'flex flex-col gap-0.5 origin-top-right rounded-xl shadow-lg p-1.5 text-sm transition duration-100 ease-out z-50',
           'border border-line bg-surface-raised text-gray-800 dark:text-gray-200',
           'focus:outline-none data-[closed]:scale-95 data-[closed]:opacity-0',
+          REDUCED_MOTION_FADE,
           '[--anchor-gap:--spacing(1)]',
           widthClass,
           itemsContainerClass,

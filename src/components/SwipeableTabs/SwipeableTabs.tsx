@@ -221,7 +221,9 @@ export function SwipeableTabs({
       >
         <div
           // Each panel at its own height, so the strip is as tall as the open one.
-          className="flex w-full items-start transition-transform duration-300 ease-out"
+          // Reduce motion: a tapped tab's panel appears in place rather than sliding across.
+          // A swipe still follows the finger: that movement is the person's own.
+          className="flex w-full items-start transition-transform duration-300 ease-out motion-reduce:transition-none"
           style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           data-testid="swipeable-tabs-track"
         >

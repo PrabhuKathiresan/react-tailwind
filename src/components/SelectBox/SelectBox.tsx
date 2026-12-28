@@ -26,6 +26,7 @@ import { MobilePicker } from '../MobilePicker'
 
 import { isArray } from '../../utils/is-array'
 import { buildClassName } from '../../utils/build-classname'
+import { REDUCED_MOTION_FADE } from '../../utils/reduced-motion'
 import { isEmpty } from '../../utils/is-empty'
 import { useDebounce } from '../../hooks/use-debounce'
 
@@ -759,6 +760,7 @@ export const SelectBox = forwardRef(
                 'w-[var(--input-width)] rounded-lg border border-line bg-surface-raised p-1 shadow-lg max-h-80 overflow-y-auto z-50 [--anchor-gap:var(--spacing-1)]',
                 '[--anchor-max-height:20rem]',
                 'origin-top border transition duration-200 ease-[cubic-bezier(0.4, 0.0, 0.2, 1)] data-[closed]:translate-y-[-15%] data-[closed]:opacity-0',
+                REDUCED_MOTION_FADE,
                 dropdownContainerClass,
               )}
               transition
