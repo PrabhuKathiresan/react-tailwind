@@ -26,6 +26,11 @@ export interface FloatingActionButtonProps {
   activeIcon?: ReactNode
   /** Label text for Extended FAB (Icon + Text layout) */
   label?: ReactNode
+  /**
+   * An extended FAB shrinks to its icon, the label folding away (still its accessible name when
+   * it's a string), e.g. while the page scrolls down, so it covers less of the content.
+   */
+  collapsed?: boolean
   /** Color theme variant (default: 'primary') */
   variant?: FABVariant
   /** Button size scale (default: 'md') */
