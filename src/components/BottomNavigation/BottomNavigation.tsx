@@ -91,7 +91,8 @@ export function BottomNavigation({
             {...elementProps}
             onClick={() => handleTabClick(item)}
             className={buildClassName(
-              'flex-1 flex flex-col items-center justify-center pt-2 pb-1.5 px-1 transition-all duration-200 relative cursor-pointer group',
+              // Equal shares of the bar whatever the labels' length; a label too long for its share is cut short.
+              'flex-1 basis-0 min-w-0 flex flex-col items-center justify-center pt-2 pb-1.5 px-1 transition-all duration-200 relative cursor-pointer group',
               item.disabled && 'opacity-40 cursor-not-allowed pointer-events-none',
               isActive ? activeItemColor : inactiveItemColor,
               itemClass,
