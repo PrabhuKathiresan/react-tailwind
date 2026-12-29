@@ -134,4 +134,24 @@ describe('BottomNavigation', () => {
     )
     expect(screen.getByTestId('bottom-navigation')).toHaveClass('rounded-t-2xl')
   })
+
+  it('gives every item an equal share that can shrink below its label', () => {
+    render(
+      <BottomNavigation
+        items={[
+          { id: 'short', label: 'A', icon: <span /> },
+          { id: 'long', label: 'A much longer label than the others', icon: <span /> },
+        ]}
+        activeId="short"
+      />,
+    )
+    for (const id of ['short', 'long']) {
+      expect(screen.getByTestId(`bottom-nav-item-${id}`)).toHaveClass(
+        'flex-1',
+        'basis-0',
+        'min-w-0',
+      )
+    }
+    expect(screen.getByText('A much longer label than the others')).toHaveClass('truncate')
+  })
 })
