@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.29.1 (2026-12-29)</small>
+
+* Merge pull request #74 from PrabhuKathiresan/fix/bottom-navigation-equal-items ([ee14973cd9fb8db87ae7ec1b2204daf5023cd2f5](https://github.com/PrabhuKathiresan/react-tailwind/commit/ee14973cd9fb8db87ae7ec1b2204daf5023cd2f5)), closes [#74](https://github.com/PrabhuKathiresan/react-tailwind/issues/74)
+* fix(bottom-navigation): share the bar equally so long labels never overflow it ([8f712b256b7a416084eff79988362ac8e4ba9ff2](https://github.com/PrabhuKathiresan/react-tailwind/commit/8f712b256b7a416084eff79988362ac8e4ba9ff2))
+
 ## 1.29.0 (2026-12-28)
 
 * Merge pull request #73 from PrabhuKathiresan/feat/labels-provider ([81b14735438371388ec203e9b232fb81e47815fc](https://github.com/PrabhuKathiresan/react-tailwind/commit/81b14735438371388ec203e9b232fb81e47815fc)), closes [#73](https://github.com/PrabhuKathiresan/react-tailwind/issues/73)
