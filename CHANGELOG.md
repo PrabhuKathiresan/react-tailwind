@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented here.
 
+## <small>1.29.2 (2026-12-30)</small>
+
+* Merge pull request #75 from PrabhuKathiresan/feat/filter-sheet-labels ([e310926397c1ac830213a350d5e041ff48dbddde](https://github.com/PrabhuKathiresan/react-tailwind/commit/e310926397c1ac830213a350d5e041ff48dbddde)), closes [#75](https://github.com/PrabhuKathiresan/react-tailwind/issues/75)
+* fix(filter-sheet): take the button, actions and count text from labels ([3187beaa973f515ad51437455cd3d43258de97e3](https://github.com/PrabhuKathiresan/react-tailwind/commit/3187beaa973f515ad51437455cd3d43258de97e3))
+
 ## <small>1.29.1 (2026-12-29)</small>
 
 * Merge pull request #74 from PrabhuKathiresan/fix/bottom-navigation-equal-items ([ee14973cd9fb8db87ae7ec1b2204daf5023cd2f5](https://github.com/PrabhuKathiresan/react-tailwind/commit/ee14973cd9fb8db87ae7ec1b2204daf5023cd2f5)), closes [#74](https://github.com/PrabhuKathiresan/react-tailwind/issues/74)
