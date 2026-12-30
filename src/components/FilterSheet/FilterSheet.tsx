@@ -47,14 +47,13 @@ export const FilterSheet = ({
         <div className="flex items-center gap-2">
           <Button theme="secondary" variant="outlined" size="sm" rounded onClick={onOpen}>
             <FilterIcon />
-            {`Filters${activeCount > 0 ? ` (${activeCount})` : ''}`}
+            {`${labels.filters}${activeCount > 0 ? ` (${activeCount})` : ''}`}
           </Button>
           {actions}
         </div>
         {resultCount !== undefined && (
           <TextContent small muted className="whitespace-nowrap">
-            {resultCount} {resultLabel}
-            {resultCount === 1 ? '' : 's'}
+            {labels.resultCount(resultCount, resultLabel)}
           </TextContent>
         )}
       </div>
@@ -80,10 +79,10 @@ export const FilterSheet = ({
             className="flex-1"
             onClick={onClear}
           >
-            Clear filters
+            {labels.clearFilters}
           </Button>
           <Button type="button" className="flex-1" onClick={onClose}>
-            Done
+            {labels.done}
           </Button>
         </div>
       </Drawer>
