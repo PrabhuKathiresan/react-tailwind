@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { FilterSheet } from './FilterSheet'
 import { FilterChips } from './FilterChips'
 import type { FilterSheetProps } from './FilterSheet.types'
+import { LabelsProvider } from '../LabelsProvider'
 
 jest.mock('@headlessui/react', () => {
   const actual = jest.requireActual('@headlessui/react')
@@ -50,6 +51,34 @@ describe('FilterSheet', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Done' }))
     expect(onClear).toHaveBeenCalledTimes(1)
     expect(onClose).toHaveBeenCalled()
+  })
+
+  it('takes its text from the labels', () => {
+    render(
+      <LabelsProvider
+        labels={{
+          filters: 'Filtros',
+          clearFilters: 'Borrar filtros',
+          done: 'Listo',
+          resultCount: (count, noun) => `${count} ${noun}`,
+        }}
+      >
+        <FilterSheet
+          isOpen
+          activeCount={1}
+          resultCount={3}
+          resultLabel="factura"
+          onOpen={jest.fn()}
+          onClose={jest.fn()}
+          onClear={jest.fn()}
+        >
+          <span />
+        </FilterSheet>
+      </LabelsProvider>,
+    )
+    expect(screen.getByText('3 factura')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Borrar filtros' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Listo' })).toBeInTheDocument()
   })
 })
 

@@ -50,6 +50,10 @@ export interface Labels {
 
   filters: string
   filtersInEffect: string
+  clearFilters: string
+  done: string
+  /** A filtered list's count, e.g. "12 invoices". `noun` is singular. */
+  resultCount: (count: number, noun: string) => string
   removeFilter: (filter: string) => string
   actionsForSelected: (count: number) => string
 
@@ -142,6 +146,9 @@ export const DEFAULT_LABELS: Labels = {
 
   filters: 'Filters',
   filtersInEffect: 'Filters in effect',
+  clearFilters: 'Clear filters',
+  done: 'Done',
+  resultCount: (count, noun) => `${count} ${noun}${count === 1 ? '' : 's'}`,
   removeFilter: (filter) => `Remove filter: ${filter}`,
   actionsForSelected: (count) => `Actions for ${count} selected`,
 
